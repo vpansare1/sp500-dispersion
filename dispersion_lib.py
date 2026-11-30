@@ -664,7 +664,7 @@ def build_index_dashboard(ew: pd.DataFrame, cw: pd.DataFrame | None,
 <header>
   <h1>S&amp;P 500 Dispersion Monitor</h1>
   <div class="asof">Data through {asof.date()} &middot; {int(ew["n_stocks"].iloc[-1])} constituents</div>
-  <nav><a href="#summary">Summary</a>{''.join(nav)}</nav>
+  <nav><a href="#summary">Summary</a>{''.join(nav)}<a href="spike_attribution.html">Spike attribution</a></nav>
 </header>
 <main>
 <section id="summary">
@@ -677,6 +677,7 @@ def build_index_dashboard(ew: pd.DataFrame, cw: pd.DataFrame | None,
   <p class="dl">Datasets:
     <a href="../data/equal_weighted_dispersion.csv">equal_weighted_dispersion.csv</a>
     <a href="../data/capweighted_dispersion.csv">capweighted_dispersion.csv</a>
+    <a href="../data/spike_attribution.csv">spike_attribution.csv</a>
   </p>
 </section>
 {''.join(body)}

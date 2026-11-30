@@ -130,6 +130,35 @@ coverage + cross-section guards, above), which targets the true failure mode --
 thin/failed Yahoo pulls -- without touching legitimate returns. `dispersion_lib.
 clean_extreme_returns` remains only as an inf/NaN cleaner.
 
+## Spike attribution
+
+`spike_attribution.py` finds every dispersion spike and ranks what led and
+lagged around it: going **into** the peak (the 12 months ending at it, the
+window the 12M spread measures) and coming **out** of it (the 12 months after).
+
+- **Spikes**: stretches where the equal-weighted 12M decile spread ran above
+  its full-history 90th percentile, merged when less than 3 months apart,
+  dated at the peak.
+- **Sectors**: GICS sectors of today's S&P 500 members, equal-weighted (same
+  universe, and same survivorship bias, as the dispersion series).
+- **Industries**: Fama-French 49 industry portfolios (whole US market,
+  value-weighted, survivorship-free).
+- **Factors**: Fama-French market, size, value, profitability, investment
+  and momentum (long-short).
+- **Themes**: a fixed list of ETFs and indices (semis, Nasdaq-100, small caps,
+  biotech, miners, banks, bitcoin, oil, gold, Treasuries...), each where its
+  history covers the window.
+
+Each spike also gets a reversal check: how the three best and three worst
+groups going in did afterwards, and the rank correlation between into and
+out returns (negative = leadership flipped).
+
+It needs Yahoo, Wikipedia and the Ken French data library, so it runs in the
+**Spike attribution** GitHub Action (monthly, on demand, and whenever the
+script changes) and writes `output/spike_attribution.html` and
+`data/spike_attribution.csv`. Options: `--pctile`, `--window`, `--merge-gap`,
+`--top`.
+
 ## Caveats
 
 - **Survivorship bias** (equal-weighted backfill): using today's members over

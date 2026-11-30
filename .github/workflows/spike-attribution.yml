@@ -1,0 +1,54 @@
+name: Spike attribution
+
+# Ranks sectors, industries, factors and themes going into and coming out of
+# each dispersion spike (spike_attribution.py). Runs monthly, a few days into
+# the month so the Ken French library has published its monthly update; also
+# runs on demand and whenever the script or this workflow changes.
+on:
+  schedule:
+    - cron: "0 9 5 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - spike_attribution.py
+      - .github/workflows/spike-attribution.yml
+
+permissions:
+  contents: write
+
+# Shared with the daily job so the two never push at the same time.
+concurrency:
+  group: dispersion-snapshot
+  cancel-in-progress: false
+
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run spike attribution
+        run: python spike_attribution.py
+
+      - name: Commit & push results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/spike_attribution.csv output/spike_attribution.html
+          if git diff --staged --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "spike attribution $(date -u +%F)"
+          git pull --rebase
+          git push

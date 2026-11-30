@@ -1,0 +1,1150 @@
+spike_peak,family,group,window,start,end,return,n,partial
+1995-09-11,Benchmark,S&P 500 index,into,1994-09-12,1995-09-11,0.231012,,False
+1995-09-11,Benchmark,Average S&P 500 member,into,1994-09-12,1995-09-11,0.431383,279.0,False
+1995-09-11,Sector,Communication Services,into,1994-09-12,1995-09-11,0.299292,5.0,False
+1995-09-11,Sector,Consumer Discretionary,into,1994-09-12,1995-09-11,0.076178,23.0,False
+1995-09-11,Sector,Consumer Staples,into,1994-09-12,1995-09-11,0.224239,23.0,False
+1995-09-11,Sector,Energy,into,1994-09-12,1995-09-11,0.208862,15.0,False
+1995-09-11,Sector,Financials,into,1994-09-12,1995-09-11,0.344733,38.0,False
+1995-09-11,Sector,Health Care,into,1994-09-12,1995-09-11,0.670714,33.0,False
+1995-09-11,Sector,Industrials,into,1994-09-12,1995-09-11,0.446534,50.0,False
+1995-09-11,Sector,Information Technology,into,1994-09-12,1995-09-11,1.100615,38.0,False
+1995-09-11,Sector,Materials,into,1994-09-12,1995-09-11,0.175886,16.0,False
+1995-09-11,Sector,Real Estate,into,1994-09-12,1995-09-11,0.090047,14.0,False
+1995-09-11,Sector,Utilities,into,1994-09-12,1995-09-11,0.223273,24.0,False
+1995-09-11,Industry,Agriculture,into,1994-09-12,1995-09-11,0.26181,,False
+1995-09-11,Industry,Food products,into,1994-09-12,1995-09-11,0.24672,,False
+1995-09-11,Industry,Candy & soda,into,1994-09-12,1995-09-11,0.253733,,False
+1995-09-11,Industry,Beer & liquor,into,1994-09-12,1995-09-11,0.382122,,False
+1995-09-11,Industry,Tobacco,into,1994-09-12,1995-09-11,0.043402,,False
+1995-09-11,Industry,Recreation,into,1994-09-12,1995-09-11,0.051191,,False
+1995-09-11,Industry,Entertainment,into,1994-09-12,1995-09-11,0.316073,,False
+1995-09-11,Industry,Printing & publishing,into,1994-09-12,1995-09-11,0.191306,,False
+1995-09-11,Industry,Consumer goods,into,1994-09-12,1995-09-11,0.187744,,False
+1995-09-11,Industry,Apparel,into,1994-09-12,1995-09-11,0.089752,,False
+1995-09-11,Industry,Healthcare services,into,1994-09-12,1995-09-11,0.12927,,False
+1995-09-11,Industry,Medical equipment,into,1994-09-12,1995-09-11,0.51972,,False
+1995-09-11,Industry,Pharmaceuticals,into,1994-09-12,1995-09-11,0.40308,,False
+1995-09-11,Industry,Chemicals,into,1994-09-12,1995-09-11,0.219436,,False
+1995-09-11,Industry,Rubber & plastics,into,1994-09-12,1995-09-11,0.245023,,False
+1995-09-11,Industry,Textiles,into,1994-09-12,1995-09-11,0.016965,,False
+1995-09-11,Industry,Construction materials,into,1994-09-12,1995-09-11,0.179187,,False
+1995-09-11,Industry,Construction,into,1994-09-12,1995-09-11,0.171699,,False
+1995-09-11,Industry,Steel,into,1994-09-12,1995-09-11,0.116428,,False
+1995-09-11,Industry,Fabricated products,into,1994-09-12,1995-09-11,0.20486,,False
+1995-09-11,Industry,Machinery,into,1994-09-12,1995-09-11,0.339432,,False
+1995-09-11,Industry,Electrical equipment,into,1994-09-12,1995-09-11,0.205408,,False
+1995-09-11,Industry,Autos & trucks,into,1994-09-12,1995-09-11,0.091579,,False
+1995-09-11,Industry,Aircraft,into,1994-09-12,1995-09-11,0.492789,,False
+1995-09-11,Industry,Ships & railroad equipment,into,1994-09-12,1995-09-11,0.102689,,False
+1995-09-11,Industry,Defense,into,1994-09-12,1995-09-11,0.317228,,False
+1995-09-11,Industry,Precious metals,into,1994-09-12,1995-09-11,-0.05815,,False
+1995-09-11,Industry,Industrial metal mining,into,1994-09-12,1995-09-11,0.096537,,False
+1995-09-11,Industry,Coal,into,1994-09-12,1995-09-11,-0.118843,,False
+1995-09-11,Industry,Oil & gas,into,1994-09-12,1995-09-11,0.165851,,False
+1995-09-11,Industry,Utilities,into,1994-09-12,1995-09-11,0.206298,,False
+1995-09-11,Industry,Communication,into,1994-09-12,1995-09-11,0.18993,,False
+1995-09-11,Industry,Personal services,into,1994-09-12,1995-09-11,0.169836,,False
+1995-09-11,Industry,Business services,into,1994-09-12,1995-09-11,0.257782,,False
+1995-09-11,Industry,Computer hardware,into,1994-09-12,1995-09-11,0.654097,,False
+1995-09-11,Industry,Software,into,1994-09-12,1995-09-11,0.672154,,False
+1995-09-11,Industry,Electronic equipment & chips,into,1994-09-12,1995-09-11,0.795949,,False
+1995-09-11,Industry,Measuring & control equipment,into,1994-09-12,1995-09-11,0.450692,,False
+1995-09-11,Industry,Business supplies,into,1994-09-12,1995-09-11,0.21896,,False
+1995-09-11,Industry,Shipping containers,into,1994-09-12,1995-09-11,0.092136,,False
+1995-09-11,Industry,Transportation,into,1994-09-12,1995-09-11,0.301929,,False
+1995-09-11,Industry,Wholesale,into,1994-09-12,1995-09-11,0.213126,,False
+1995-09-11,Industry,Retail,into,1994-09-12,1995-09-11,0.063743,,False
+1995-09-11,Industry,Restaurants & hotels,into,1994-09-12,1995-09-11,0.205197,,False
+1995-09-11,Industry,Banking,into,1994-09-12,1995-09-11,0.303049,,False
+1995-09-11,Industry,Insurance,into,1994-09-12,1995-09-11,0.273445,,False
+1995-09-11,Industry,Real estate,into,1994-09-12,1995-09-11,0.17477,,False
+1995-09-11,Industry,Trading & asset management,into,1994-09-12,1995-09-11,0.332852,,False
+1995-09-11,Industry,Other,into,1994-09-12,1995-09-11,0.106468,,False
+1995-09-11,Factor,Market minus T-bills,into,1994-09-12,1995-09-11,0.210985,,False
+1995-09-11,Factor,Size: small minus big,into,1994-09-12,1995-09-11,-0.004357,,False
+1995-09-11,Factor,Value minus growth,into,1994-09-12,1995-09-11,-0.012044,,False
+1995-09-11,Factor,Profitability: robust minus weak,into,1994-09-12,1995-09-11,0.014089,,False
+1995-09-11,Factor,Investment: conservative minus aggressive,into,1994-09-12,1995-09-11,-0.039844,,False
+1995-09-11,Factor,Momentum: winners minus losers,into,1994-09-12,1995-09-11,0.119306,,False
+1995-09-11,Theme,US dollar index,into,1994-09-12,1995-09-11,-0.021172,,False
+1995-09-11,Theme,Banks (KBW Bank),into,1994-09-12,1995-09-11,0.275857,,False
+1995-09-11,Theme,Transports (Dow Transports),into,1994-09-12,1995-09-11,0.246393,,False
+1995-09-11,Theme,Utilities (Dow Utilities),into,1994-09-12,1995-09-11,0.141567,,False
+1995-09-11,Theme,Biotech (Nasdaq Biotech),into,1994-09-12,1995-09-11,0.54532,,False
+1995-09-11,Theme,Nasdaq-100,into,1994-09-12,1995-09-11,0.556795,,False
+1995-09-11,Theme,Small caps (Russell 2000),into,1994-09-12,1995-09-11,0.230703,,False
+1995-09-11,Theme,Semiconductors (PHLX SOX),into,1994-09-12,1995-09-11,1.306634,,False
+1995-09-11,Theme,Gold & silver miners (XAU),into,1994-09-12,1995-09-11,0.020198,,False
+1995-09-11,Benchmark,S&P 500 index,out,1995-09-11,1996-09-09,0.156558,,False
+1995-09-11,Benchmark,Average S&P 500 member,out,1995-09-11,1996-09-09,0.159563,292.0,False
+1995-09-11,Sector,Communication Services,out,1995-09-11,1996-09-09,0.036409,5.0,False
+1995-09-11,Sector,Consumer Discretionary,out,1995-09-11,1996-09-09,0.279579,24.0,False
+1995-09-11,Sector,Consumer Staples,out,1995-09-11,1996-09-09,0.156837,25.0,False
+1995-09-11,Sector,Energy,out,1995-09-11,1996-09-09,0.17387,15.0,False
+1995-09-11,Sector,Financials,out,1995-09-11,1996-09-09,0.223579,41.0,False
+1995-09-11,Sector,Health Care,out,1995-09-11,1996-09-09,0.277715,36.0,False
+1995-09-11,Sector,Industrials,out,1995-09-11,1996-09-09,0.184308,52.0,False
+1995-09-11,Sector,Information Technology,out,1995-09-11,1996-09-09,-0.103985,38.0,False
+1995-09-11,Sector,Materials,out,1995-09-11,1996-09-09,0.159535,17.0,False
+1995-09-11,Sector,Real Estate,out,1995-09-11,1996-09-09,0.191488,15.0,False
+1995-09-11,Sector,Utilities,out,1995-09-11,1996-09-09,0.116254,24.0,False
+1995-09-11,Industry,Agriculture,out,1995-09-11,1996-09-09,0.295854,,False
+1995-09-11,Industry,Food products,out,1995-09-11,1996-09-09,0.247988,,False
+1995-09-11,Industry,Candy & soda,out,1995-09-11,1996-09-09,0.470102,,False
+1995-09-11,Industry,Beer & liquor,out,1995-09-11,1996-09-09,0.482326,,False
+1995-09-11,Industry,Tobacco,out,1995-09-11,1996-09-09,0.050139,,False
+1995-09-11,Industry,Recreation,out,1995-09-11,1996-09-09,0.008087,,False
+1995-09-11,Industry,Entertainment,out,1995-09-11,1996-09-09,-0.079039,,False
+1995-09-11,Industry,Printing & publishing,out,1995-09-11,1996-09-09,0.143485,,False
+1995-09-11,Industry,Consumer goods,out,1995-09-11,1996-09-09,0.232455,,False
+1995-09-11,Industry,Apparel,out,1995-09-11,1996-09-09,0.312887,,False
+1995-09-11,Industry,Healthcare services,out,1995-09-11,1996-09-09,0.159016,,False
+1995-09-11,Industry,Medical equipment,out,1995-09-11,1996-09-09,0.134806,,False
+1995-09-11,Industry,Pharmaceuticals,out,1995-09-11,1996-09-09,0.337535,,False
+1995-09-11,Industry,Chemicals,out,1995-09-11,1996-09-09,0.138041,,False
+1995-09-11,Industry,Rubber & plastics,out,1995-09-11,1996-09-09,0.110484,,False
+1995-09-11,Industry,Textiles,out,1995-09-11,1996-09-09,0.02793,,False
+1995-09-11,Industry,Construction materials,out,1995-09-11,1996-09-09,0.146457,,False
+1995-09-11,Industry,Construction,out,1995-09-11,1996-09-09,0.096557,,False
+1995-09-11,Industry,Steel,out,1995-09-11,1996-09-09,-0.033784,,False
+1995-09-11,Industry,Fabricated products,out,1995-09-11,1996-09-09,0.280067,,False
+1995-09-11,Industry,Machinery,out,1995-09-11,1996-09-09,0.007619,,False
+1995-09-11,Industry,Electrical equipment,out,1995-09-11,1996-09-09,0.395688,,False
+1995-09-11,Industry,Autos & trucks,out,1995-09-11,1996-09-09,0.075681,,False
+1995-09-11,Industry,Aircraft,out,1995-09-11,1996-09-09,0.318753,,False
+1995-09-11,Industry,Ships & railroad equipment,out,1995-09-11,1996-09-09,0.145821,,False
+1995-09-11,Industry,Defense,out,1995-09-11,1996-09-09,0.231524,,False
+1995-09-11,Industry,Precious metals,out,1995-09-11,1996-09-09,0.117639,,False
+1995-09-11,Industry,Industrial metal mining,out,1995-09-11,1996-09-09,-0.023782,,False
+1995-09-11,Industry,Coal,out,1995-09-11,1996-09-09,0.154824,,False
+1995-09-11,Industry,Oil & gas,out,1995-09-11,1996-09-09,0.221826,,False
+1995-09-11,Industry,Utilities,out,1995-09-11,1996-09-09,0.132665,,False
+1995-09-11,Industry,Communication,out,1995-09-11,1996-09-09,0.034377,,False
+1995-09-11,Industry,Personal services,out,1995-09-11,1996-09-09,0.23161,,False
+1995-09-11,Industry,Business services,out,1995-09-11,1996-09-09,0.23226,,False
+1995-09-11,Industry,Computer hardware,out,1995-09-11,1996-09-09,0.137889,,False
+1995-09-11,Industry,Software,out,1995-09-11,1996-09-09,0.126221,,False
+1995-09-11,Industry,Electronic equipment & chips,out,1995-09-11,1996-09-09,-0.138174,,False
+1995-09-11,Industry,Measuring & control equipment,out,1995-09-11,1996-09-09,0.077269,,False
+1995-09-11,Industry,Business supplies,out,1995-09-11,1996-09-09,0.099027,,False
+1995-09-11,Industry,Shipping containers,out,1995-09-11,1996-09-09,0.146863,,False
+1995-09-11,Industry,Transportation,out,1995-09-11,1996-09-09,0.046174,,False
+1995-09-11,Industry,Wholesale,out,1995-09-11,1996-09-09,0.084403,,False
+1995-09-11,Industry,Retail,out,1995-09-11,1996-09-09,0.182755,,False
+1995-09-11,Industry,Restaurants & hotels,out,1995-09-11,1996-09-09,0.189859,,False
+1995-09-11,Industry,Banking,out,1995-09-11,1996-09-09,0.287055,,False
+1995-09-11,Industry,Insurance,out,1995-09-11,1996-09-09,0.159404,,False
+1995-09-11,Industry,Real estate,out,1995-09-11,1996-09-09,0.146986,,False
+1995-09-11,Industry,Trading & asset management,out,1995-09-11,1996-09-09,0.166542,,False
+1995-09-11,Industry,Other,out,1995-09-11,1996-09-09,0.10392,,False
+1995-09-11,Factor,Market minus T-bills,out,1995-09-11,1996-09-09,0.100961,,False
+1995-09-11,Factor,Size: small minus big,out,1995-09-11,1996-09-09,-0.048312,,False
+1995-09-11,Factor,Value minus growth,out,1995-09-11,1996-09-09,0.032221,,False
+1995-09-11,Factor,Profitability: robust minus weak,out,1995-09-11,1996-09-09,0.099518,,False
+1995-09-11,Factor,Investment: conservative minus aggressive,out,1995-09-11,1996-09-09,0.045875,,False
+1995-09-11,Factor,Momentum: winners minus losers,out,1995-09-11,1996-09-09,0.089877,,False
+1995-09-11,Theme,US dollar index,out,1995-09-11,1996-09-09,0.011746,,False
+1995-09-11,Theme,Banks (KBW Bank),out,1995-09-11,1996-09-09,0.255353,,False
+1995-09-11,Theme,Transports (Dow Transports),out,1995-09-11,1996-09-09,0.035631,,False
+1995-09-11,Theme,Utilities (Dow Utilities),out,1995-09-11,1996-09-09,0.057682,,False
+1995-09-11,Theme,Biotech (Nasdaq Biotech),out,1995-09-11,1996-09-09,0.089114,,False
+1995-09-11,Theme,Nasdaq-100,out,1995-09-11,1996-09-09,0.102058,,False
+1995-09-11,Theme,Small caps (Russell 2000),out,1995-09-11,1996-09-09,0.06583,,False
+1995-09-11,Theme,Semiconductors (PHLX SOX),out,1995-09-11,1996-09-09,-0.464976,,False
+1995-09-11,Theme,Gold & silver miners (XAU),out,1995-09-11,1996-09-09,-0.051099,,False
+1998-07-20,Benchmark,S&P 500 index,into,1997-07-18,1998-07-20,0.293674,,False
+1998-07-20,Benchmark,Average S&P 500 member,into,1997-07-18,1998-07-20,0.345742,314.0,False
+1998-07-20,Sector,Communication Services,into,1997-07-18,1998-07-20,0.51265,6.0,False
+1998-07-20,Sector,Consumer Discretionary,into,1997-07-18,1998-07-20,1.280482,26.0,False
+1998-07-20,Sector,Consumer Staples,into,1997-07-18,1998-07-20,0.457194,26.0,False
+1998-07-20,Sector,Energy,into,1997-07-18,1998-07-20,0.029808,15.0,False
+1998-07-20,Sector,Financials,into,1997-07-18,1998-07-20,0.469412,47.0,False
+1998-07-20,Sector,Health Care,into,1997-07-18,1998-07-20,0.374603,40.0,False
+1998-07-20,Sector,Industrials,into,1997-07-18,1998-07-20,0.145708,53.0,False
+1998-07-20,Sector,Information Technology,into,1997-07-18,1998-07-20,0.137907,40.0,False
+1998-07-20,Sector,Materials,into,1997-07-18,1998-07-20,0.044042,18.0,False
+1998-07-20,Sector,Real Estate,into,1997-07-18,1998-07-20,0.053429,19.0,False
+1998-07-20,Sector,Utilities,into,1997-07-18,1998-07-20,0.323631,24.0,False
+1998-07-20,Industry,Agriculture,into,1997-07-18,1998-07-20,0.440562,,False
+1998-07-20,Industry,Food products,into,1997-07-18,1998-07-20,0.137327,,False
+1998-07-20,Industry,Candy & soda,into,1997-07-18,1998-07-20,0.459112,,False
+1998-07-20,Industry,Beer & liquor,into,1997-07-18,1998-07-20,0.218454,,False
+1998-07-20,Industry,Tobacco,into,1997-07-18,1998-07-20,0.019433,,False
+1998-07-20,Industry,Recreation,into,1997-07-18,1998-07-20,0.174552,,False
+1998-07-20,Industry,Entertainment,into,1997-07-18,1998-07-20,0.471142,,False
+1998-07-20,Industry,Printing & publishing,into,1997-07-18,1998-07-20,0.443305,,False
+1998-07-20,Industry,Consumer goods,into,1997-07-18,1998-07-20,0.278126,,False
+1998-07-20,Industry,Apparel,into,1997-07-18,1998-07-20,0.026828,,False
+1998-07-20,Industry,Healthcare services,into,1997-07-18,1998-07-20,-0.025876,,False
+1998-07-20,Industry,Medical equipment,into,1997-07-18,1998-07-20,0.249521,,False
+1998-07-20,Industry,Pharmaceuticals,into,1997-07-18,1998-07-20,0.471661,,False
+1998-07-20,Industry,Chemicals,into,1997-07-18,1998-07-20,0.054656,,False
+1998-07-20,Industry,Rubber & plastics,into,1997-07-18,1998-07-20,0.249411,,False
+1998-07-20,Industry,Textiles,into,1997-07-18,1998-07-20,0.057001,,False
+1998-07-20,Industry,Construction materials,into,1997-07-18,1998-07-20,0.173804,,False
+1998-07-20,Industry,Construction,into,1997-07-18,1998-07-20,0.496818,,False
+1998-07-20,Industry,Steel,into,1997-07-18,1998-07-20,-0.097081,,False
+1998-07-20,Industry,Fabricated products,into,1997-07-18,1998-07-20,-0.051319,,False
+1998-07-20,Industry,Machinery,into,1997-07-18,1998-07-20,-0.096898,,False
+1998-07-20,Industry,Electrical equipment,into,1997-07-18,1998-07-20,0.29227,,False
+1998-07-20,Industry,Autos & trucks,into,1997-07-18,1998-07-20,0.5084,,False
+1998-07-20,Industry,Aircraft,into,1997-07-18,1998-07-20,0.035969,,False
+1998-07-20,Industry,Ships & railroad equipment,into,1997-07-18,1998-07-20,0.078461,,False
+1998-07-20,Industry,Defense,into,1997-07-18,1998-07-20,0.065905,,False
+1998-07-20,Industry,Precious metals,into,1997-07-18,1998-07-20,-0.367516,,False
+1998-07-20,Industry,Industrial metal mining,into,1997-07-18,1998-07-20,-0.043037,,False
+1998-07-20,Industry,Coal,into,1997-07-18,1998-07-20,-0.258255,,False
+1998-07-20,Industry,Oil & gas,into,1997-07-18,1998-07-20,0.038794,,False
+1998-07-20,Industry,Utilities,into,1997-07-18,1998-07-20,0.256325,,False
+1998-07-20,Industry,Communication,into,1997-07-18,1998-07-20,0.641627,,False
+1998-07-20,Industry,Personal services,into,1997-07-18,1998-07-20,0.086473,,False
+1998-07-20,Industry,Business services,into,1997-07-18,1998-07-20,0.27503,,False
+1998-07-20,Industry,Computer hardware,into,1997-07-18,1998-07-20,0.343235,,False
+1998-07-20,Industry,Software,into,1997-07-18,1998-07-20,0.484413,,False
+1998-07-20,Industry,Electronic equipment & chips,into,1997-07-18,1998-07-20,0.069297,,False
+1998-07-20,Industry,Measuring & control equipment,into,1997-07-18,1998-07-20,-0.03958,,False
+1998-07-20,Industry,Business supplies,into,1997-07-18,1998-07-20,-0.062517,,False
+1998-07-20,Industry,Shipping containers,into,1997-07-18,1998-07-20,-0.142374,,False
+1998-07-20,Industry,Transportation,into,1997-07-18,1998-07-20,0.130001,,False
+1998-07-20,Industry,Wholesale,into,1997-07-18,1998-07-20,0.178437,,False
+1998-07-20,Industry,Retail,into,1997-07-18,1998-07-20,0.621984,,False
+1998-07-20,Industry,Restaurants & hotels,into,1997-07-18,1998-07-20,0.207287,,False
+1998-07-20,Industry,Banking,into,1997-07-18,1998-07-20,0.460723,,False
+1998-07-20,Industry,Insurance,into,1997-07-18,1998-07-20,0.345145,,False
+1998-07-20,Industry,Real estate,into,1997-07-18,1998-07-20,0.041626,,False
+1998-07-20,Industry,Trading & asset management,into,1997-07-18,1998-07-20,0.661087,,False
+1998-07-20,Industry,Other,into,1997-07-18,1998-07-20,0.228678,,False
+1998-07-20,Factor,Market minus T-bills,into,1997-07-18,1998-07-20,0.236135,,False
+1998-07-20,Factor,Size: small minus big,into,1997-07-18,1998-07-20,-0.110787,,False
+1998-07-20,Factor,Value minus growth,into,1997-07-18,1998-07-20,0.076102,,False
+1998-07-20,Factor,Profitability: robust minus weak,into,1997-07-18,1998-07-20,0.010581,,False
+1998-07-20,Factor,Investment: conservative minus aggressive,into,1997-07-18,1998-07-20,-0.018144,,False
+1998-07-20,Factor,Momentum: winners minus losers,into,1997-07-18,1998-07-20,0.223067,,False
+1998-07-20,Theme,US dollar index,into,1997-07-18,1998-07-20,0.032049,,False
+1998-07-20,Theme,Banks (KBW Bank),into,1997-07-18,1998-07-20,0.406589,,False
+1998-07-20,Theme,Transports (Dow Transports),into,1997-07-18,1998-07-20,0.230461,,False
+1998-07-20,Theme,Utilities (Dow Utilities),into,1997-07-18,1998-07-20,0.257045,,False
+1998-07-20,Theme,Biotech (Nasdaq Biotech),into,1997-07-18,1998-07-20,0.074042,,False
+1998-07-20,Theme,Nasdaq-100,into,1997-07-18,1998-07-20,0.368724,,False
+1998-07-20,Theme,Small caps (Russell 2000),into,1997-07-18,1998-07-20,0.138042,,False
+1998-07-20,Theme,Semiconductors (PHLX SOX),into,1997-07-18,1998-07-20,-0.26341,,False
+1998-07-20,Theme,Gold & silver miners (XAU),into,1997-07-18,1998-07-20,-0.264188,,False
+1998-07-20,Benchmark,S&P 500 index,out,1998-07-20,1999-07-20,0.162993,,False
+1998-07-20,Benchmark,Average S&P 500 member,out,1998-07-20,1999-07-20,0.193437,329.0,False
+1998-07-20,Sector,Communication Services,out,1998-07-20,1999-07-20,0.319885,6.0,False
+1998-07-20,Sector,Consumer Discretionary,out,1998-07-20,1999-07-20,0.172427,28.0,False
+1998-07-20,Sector,Consumer Staples,out,1998-07-20,1999-07-20,0.10683,26.0,False
+1998-07-20,Sector,Energy,out,1998-07-20,1999-07-20,0.110873,15.0,False
+1998-07-20,Sector,Financials,out,1998-07-20,1999-07-20,0.048656,47.0,False
+1998-07-20,Sector,Health Care,out,1998-07-20,1999-07-20,0.117504,41.0,False
+1998-07-20,Sector,Industrials,out,1998-07-20,1999-07-20,0.135851,57.0,False
+1998-07-20,Sector,Information Technology,out,1998-07-20,1999-07-20,0.792488,42.0,False
+1998-07-20,Sector,Materials,out,1998-07-20,1999-07-20,0.043078,18.0,False
+1998-07-20,Sector,Real Estate,out,1998-07-20,1999-07-20,0.11237,22.0,False
+1998-07-20,Sector,Utilities,out,1998-07-20,1999-07-20,0.039736,27.0,False
+1998-07-20,Industry,Agriculture,out,1998-07-20,1999-07-20,-0.044909,,False
+1998-07-20,Industry,Food products,out,1998-07-20,1999-07-20,-0.073629,,False
+1998-07-20,Industry,Candy & soda,out,1998-07-20,1999-07-20,-0.249149,,False
+1998-07-20,Industry,Beer & liquor,out,1998-07-20,1999-07-20,-0.125656,,False
+1998-07-20,Industry,Tobacco,out,1998-07-20,1999-07-20,-0.02098,,False
+1998-07-20,Industry,Recreation,out,1998-07-20,1999-07-20,-0.232246,,False
+1998-07-20,Industry,Entertainment,out,1998-07-20,1999-07-20,-0.08969,,False
+1998-07-20,Industry,Printing & publishing,out,1998-07-20,1999-07-20,0.250419,,False
+1998-07-20,Industry,Consumer goods,out,1998-07-20,1999-07-20,0.040314,,False
+1998-07-20,Industry,Apparel,out,1998-07-20,1999-07-20,-0.066114,,False
+1998-07-20,Industry,Healthcare services,out,1998-07-20,1999-07-20,-0.387082,,False
+1998-07-20,Industry,Medical equipment,out,1998-07-20,1999-07-20,0.156334,,False
+1998-07-20,Industry,Pharmaceuticals,out,1998-07-20,1999-07-20,0.070584,,False
+1998-07-20,Industry,Chemicals,out,1998-07-20,1999-07-20,-0.002442,,False
+1998-07-20,Industry,Rubber & plastics,out,1998-07-20,1999-07-20,0.148128,,False
+1998-07-20,Industry,Textiles,out,1998-07-20,1999-07-20,-0.284864,,False
+1998-07-20,Industry,Construction materials,out,1998-07-20,1999-07-20,-0.080364,,False
+1998-07-20,Industry,Construction,out,1998-07-20,1999-07-20,0.091918,,False
+1998-07-20,Industry,Steel,out,1998-07-20,1999-07-20,0.088536,,False
+1998-07-20,Industry,Fabricated products,out,1998-07-20,1999-07-20,-0.054527,,False
+1998-07-20,Industry,Machinery,out,1998-07-20,1999-07-20,0.145727,,False
+1998-07-20,Industry,Electrical equipment,out,1998-07-20,1999-07-20,0.230554,,False
+1998-07-20,Industry,Autos & trucks,out,1998-07-20,1999-07-20,0.010274,,False
+1998-07-20,Industry,Aircraft,out,1998-07-20,1999-07-20,0.181444,,False
+1998-07-20,Industry,Ships & railroad equipment,out,1998-07-20,1999-07-20,0.251172,,False
+1998-07-20,Industry,Defense,out,1998-07-20,1999-07-20,-0.220034,,False
+1998-07-20,Industry,Precious metals,out,1998-07-20,1999-07-20,-0.268998,,False
+1998-07-20,Industry,Industrial metal mining,out,1998-07-20,1999-07-20,0.12129,,False
+1998-07-20,Industry,Coal,out,1998-07-20,1999-07-20,0.588718,,False
+1998-07-20,Industry,Oil & gas,out,1998-07-20,1999-07-20,0.150535,,False
+1998-07-20,Industry,Utilities,out,1998-07-20,1999-07-20,0.06829,,False
+1998-07-20,Industry,Communication,out,1998-07-20,1999-07-20,0.461608,,False
+1998-07-20,Industry,Personal services,out,1998-07-20,1999-07-20,-0.16476,,False
+1998-07-20,Industry,Business services,out,1998-07-20,1999-07-20,0.020759,,False
+1998-07-20,Industry,Computer hardware,out,1998-07-20,1999-07-20,0.680893,,False
+1998-07-20,Industry,Software,out,1998-07-20,1999-07-20,0.468443,,False
+1998-07-20,Industry,Electronic equipment & chips,out,1998-07-20,1999-07-20,0.580959,,False
+1998-07-20,Industry,Measuring & control equipment,out,1998-07-20,1999-07-20,0.217073,,False
+1998-07-20,Industry,Business supplies,out,1998-07-20,1999-07-20,0.146988,,False
+1998-07-20,Industry,Shipping containers,out,1998-07-20,1999-07-20,0.071985,,False
+1998-07-20,Industry,Transportation,out,1998-07-20,1999-07-20,0.014988,,False
+1998-07-20,Industry,Wholesale,out,1998-07-20,1999-07-20,-0.009879,,False
+1998-07-20,Industry,Retail,out,1998-07-20,1999-07-20,0.195552,,False
+1998-07-20,Industry,Restaurants & hotels,out,1998-07-20,1999-07-20,0.094486,,False
+1998-07-20,Industry,Banking,out,1998-07-20,1999-07-20,-0.040664,,False
+1998-07-20,Industry,Insurance,out,1998-07-20,1999-07-20,-0.021783,,False
+1998-07-20,Industry,Real estate,out,1998-07-20,1999-07-20,-0.248364,,False
+1998-07-20,Industry,Trading & asset management,out,1998-07-20,1999-07-20,0.043306,,False
+1998-07-20,Industry,Other,out,1998-07-20,1999-07-20,-0.151422,,False
+1998-07-20,Factor,Market minus T-bills,out,1998-07-20,1999-07-20,0.105953,,False
+1998-07-20,Factor,Size: small minus big,out,1998-07-20,1999-07-20,-0.130964,,False
+1998-07-20,Factor,Value minus growth,out,1998-07-20,1999-07-20,-0.127555,,False
+1998-07-20,Factor,Profitability: robust minus weak,out,1998-07-20,1999-07-20,-0.066139,,False
+1998-07-20,Factor,Investment: conservative minus aggressive,out,1998-07-20,1999-07-20,0.005571,,False
+1998-07-20,Factor,Momentum: winners minus losers,out,1998-07-20,1999-07-20,0.006973,,False
+1998-07-20,Theme,US dollar index,out,1998-07-20,1999-07-20,0.019309,,False
+1998-07-20,Theme,Banks (KBW Bank),out,1998-07-20,1999-07-20,-0.040093,,False
+1998-07-20,Theme,Transports (Dow Transports),out,1998-07-20,1999-07-20,-0.015695,,False
+1998-07-20,Theme,Utilities (Dow Utilities),out,1998-07-20,1999-07-20,0.108191,,False
+1998-07-20,Theme,Biotech (Nasdaq Biotech),out,1998-07-20,1999-07-20,0.627363,,False
+1998-07-20,Theme,Nasdaq-100,out,1998-07-20,1999-07-20,0.589014,,False
+1998-07-20,Theme,Small caps (Russell 2000),out,1998-07-20,1999-07-20,-0.01812,,False
+1998-07-20,Theme,Semiconductors (PHLX SOX),out,1998-07-20,1999-07-20,0.885002,,False
+1998-07-20,Theme,Gold & silver miners (XAU),out,1998-07-20,1999-07-20,-0.171613,,False
+2000-02-29,Benchmark,S&P 500 index,into,1999-03-02,2000-02-29,0.11499,,False
+2000-02-29,Benchmark,Average S&P 500 member,into,1999-03-02,2000-02-29,0.362765,332.0,False
+2000-02-29,Sector,Communication Services,into,1999-03-02,2000-02-29,0.09412,6.0,False
+2000-02-29,Sector,Consumer Discretionary,into,1999-03-02,2000-02-29,-0.156047,29.0,False
+2000-02-29,Sector,Consumer Staples,into,1999-03-02,2000-02-29,-0.125908,26.0,False
+2000-02-29,Sector,Energy,into,1999-03-02,2000-02-29,0.282966,15.0,False
+2000-02-29,Sector,Financials,into,1999-03-02,2000-02-29,-0.117687,47.0,False
+2000-02-29,Sector,Health Care,into,1999-03-02,2000-02-29,0.682429,41.0,False
+2000-02-29,Sector,Industrials,into,1999-03-02,2000-02-29,-0.048456,57.0,False
+2000-02-29,Sector,Information Technology,into,1999-03-02,2000-02-29,2.473538,43.0,False
+2000-02-29,Sector,Materials,into,1999-03-02,2000-02-29,-0.068654,18.0,False
+2000-02-29,Sector,Real Estate,into,1999-03-02,2000-02-29,0.100155,23.0,False
+2000-02-29,Sector,Utilities,into,1999-03-02,2000-02-29,-0.136615,27.0,False
+2000-02-29,Industry,Agriculture,into,1999-03-02,2000-02-29,0.173592,,False
+2000-02-29,Industry,Food products,into,1999-03-02,2000-02-29,-0.255087,,False
+2000-02-29,Industry,Candy & soda,into,1999-03-02,2000-02-29,-0.264122,,False
+2000-02-29,Industry,Beer & liquor,into,1999-03-02,2000-02-29,-0.18211,,False
+2000-02-29,Industry,Tobacco,into,1999-03-02,2000-02-29,-0.441039,,False
+2000-02-29,Industry,Recreation,into,1999-03-02,2000-02-29,-0.284845,,False
+2000-02-29,Industry,Entertainment,into,1999-03-02,2000-02-29,0.084422,,False
+2000-02-29,Industry,Printing & publishing,into,1999-03-02,2000-02-29,0.184898,,False
+2000-02-29,Industry,Consumer goods,into,1999-03-02,2000-02-29,-0.069582,,False
+2000-02-29,Industry,Apparel,into,1999-03-02,2000-02-29,-0.319733,,False
+2000-02-29,Industry,Healthcare services,into,1999-03-02,2000-02-29,-0.067134,,False
+2000-02-29,Industry,Medical equipment,into,1999-03-02,2000-02-29,0.164115,,False
+2000-02-29,Industry,Pharmaceuticals,into,1999-03-02,2000-02-29,0.005168,,False
+2000-02-29,Industry,Chemicals,into,1999-03-02,2000-02-29,-0.004274,,False
+2000-02-29,Industry,Rubber & plastics,into,1999-03-02,2000-02-29,0.030978,,False
+2000-02-29,Industry,Textiles,into,1999-03-02,2000-02-29,-0.237699,,False
+2000-02-29,Industry,Construction materials,into,1999-03-02,2000-02-29,-0.264211,,False
+2000-02-29,Industry,Construction,into,1999-03-02,2000-02-29,-0.098564,,False
+2000-02-29,Industry,Steel,into,1999-03-02,2000-02-29,0.752739,,False
+2000-02-29,Industry,Fabricated products,into,1999-03-02,2000-02-29,0.042394,,False
+2000-02-29,Industry,Machinery,into,1999-03-02,2000-02-29,0.509641,,False
+2000-02-29,Industry,Electrical equipment,into,1999-03-02,2000-02-29,0.326743,,False
+2000-02-29,Industry,Autos & trucks,into,1999-03-02,2000-02-29,-0.149695,,False
+2000-02-29,Industry,Aircraft,into,1999-03-02,2000-02-29,-0.017335,,False
+2000-02-29,Industry,Ships & railroad equipment,into,1999-03-02,2000-02-29,-0.185822,,False
+2000-02-29,Industry,Defense,into,1999-03-02,2000-02-29,-0.445841,,False
+2000-02-29,Industry,Precious metals,into,1999-03-02,2000-02-29,-0.024193,,False
+2000-02-29,Industry,Industrial metal mining,into,1999-03-02,2000-02-29,0.08744,,False
+2000-02-29,Industry,Coal,into,1999-03-02,2000-02-29,1.025016,,False
+2000-02-29,Industry,Oil & gas,into,1999-03-02,2000-02-29,0.22495,,False
+2000-02-29,Industry,Utilities,into,1999-03-02,2000-02-29,-0.067577,,False
+2000-02-29,Industry,Communication,into,1999-03-02,2000-02-29,0.208382,,False
+2000-02-29,Industry,Personal services,into,1999-03-02,2000-02-29,-0.318485,,False
+2000-02-29,Industry,Business services,into,1999-03-02,2000-02-29,0.240714,,False
+2000-02-29,Industry,Computer hardware,into,1999-03-02,2000-02-29,1.244872,,False
+2000-02-29,Industry,Software,into,1999-03-02,2000-02-29,0.703244,,False
+2000-02-29,Industry,Electronic equipment & chips,into,1999-03-02,2000-02-29,1.516892,,False
+2000-02-29,Industry,Measuring & control equipment,into,1999-03-02,2000-02-29,1.1144,,False
+2000-02-29,Industry,Business supplies,into,1999-03-02,2000-02-29,0.044931,,False
+2000-02-29,Industry,Shipping containers,into,1999-03-02,2000-02-29,-0.256971,,False
+2000-02-29,Industry,Transportation,into,1999-03-02,2000-02-29,-0.207354,,False
+2000-02-29,Industry,Wholesale,into,1999-03-02,2000-02-29,0.170315,,False
+2000-02-29,Industry,Retail,into,1999-03-02,2000-02-29,-0.036903,,False
+2000-02-29,Industry,Restaurants & hotels,into,1999-03-02,2000-02-29,-0.303341,,False
+2000-02-29,Industry,Banking,into,1999-03-02,2000-02-29,-0.17626,,False
+2000-02-29,Industry,Insurance,into,1999-03-02,2000-02-29,-0.235887,,False
+2000-02-29,Industry,Real estate,into,1999-03-02,2000-02-29,-0.088261,,False
+2000-02-29,Industry,Trading & asset management,into,1999-03-02,2000-02-29,0.2145,,False
+2000-02-29,Industry,Other,into,1999-03-02,2000-02-29,-0.1318,,False
+2000-02-29,Factor,Market minus T-bills,into,1999-03-02,2000-02-29,0.186249,,False
+2000-02-29,Factor,Size: small minus big,into,1999-03-02,2000-02-29,0.374528,,False
+2000-02-29,Factor,Value minus growth,into,1999-03-02,2000-02-29,-0.283396,,False
+2000-02-29,Factor,Profitability: robust minus weak,into,1999-03-02,2000-02-29,-0.341962,,False
+2000-02-29,Factor,Investment: conservative minus aggressive,into,1999-03-02,2000-02-29,-0.039545,,False
+2000-02-29,Factor,Momentum: winners minus losers,into,1999-03-02,2000-02-29,0.471336,,False
+2000-02-29,Theme,US dollar index,into,1999-03-02,2000-02-29,0.065915,,False
+2000-02-29,Theme,Banks (KBW Bank),into,1999-03-02,2000-02-29,-0.18663,,False
+2000-02-29,Theme,Transports (Dow Transports),into,1999-03-02,2000-02-29,-0.27148,,False
+2000-02-29,Theme,Utilities (Dow Utilities),into,1999-03-02,2000-02-29,-0.007705,,False
+2000-02-29,Theme,Biotech (Nasdaq Biotech),into,1999-03-02,2000-02-29,2.202226,,False
+2000-02-29,Theme,Nasdaq-100,into,1999-03-02,2000-02-29,1.259242,,False
+2000-02-29,Theme,Small caps (Russell 2000),into,1999-03-02,2000-02-29,0.464671,,False
+2000-02-29,Theme,Semiconductors (PHLX SOX),into,1999-03-02,2000-02-29,2.371432,,False
+2000-02-29,Theme,Gold & silver miners (XAU),into,1999-03-02,2000-02-29,-0.015486,,False
+2000-02-29,Benchmark,S&P 500 index,out,2000-02-29,2001-02-28,-0.092563,,False
+2000-02-29,Benchmark,Average S&P 500 member,out,2000-02-29,2001-02-28,0.300198,344.0,False
+2000-02-29,Sector,Communication Services,out,2000-02-29,2001-02-28,0.039847,7.0,False
+2000-02-29,Sector,Consumer Discretionary,out,2000-02-29,2001-02-28,0.284962,30.0,False
+2000-02-29,Sector,Consumer Staples,out,2000-02-29,2001-02-28,0.316863,26.0,False
+2000-02-29,Sector,Energy,out,2000-02-29,2001-02-28,0.457933,15.0,False
+2000-02-29,Sector,Financials,out,2000-02-29,2001-02-28,0.553451,49.0,False
+2000-02-29,Sector,Health Care,out,2000-02-29,2001-02-28,0.607832,42.0,False
+2000-02-29,Sector,Industrials,out,2000-02-29,2001-02-28,0.291466,59.0,False
+2000-02-29,Sector,Information Technology,out,2000-02-29,2001-02-28,-0.344789,46.0,False
+2000-02-29,Sector,Materials,out,2000-02-29,2001-02-28,0.161632,19.0,False
+2000-02-29,Sector,Real Estate,out,2000-02-29,2001-02-28,0.271035,24.0,False
+2000-02-29,Sector,Utilities,out,2000-02-29,2001-02-28,0.584179,27.0,False
+2000-02-29,Industry,Agriculture,out,2000-02-29,2001-02-28,-0.044105,,False
+2000-02-29,Industry,Food products,out,2000-02-29,2001-02-28,0.422023,,False
+2000-02-29,Industry,Candy & soda,out,2000-02-29,2001-02-28,0.26884,,False
+2000-02-29,Industry,Beer & liquor,out,2000-02-29,2001-02-28,0.218897,,False
+2000-02-29,Industry,Tobacco,out,2000-02-29,2001-02-28,1.533125,,False
+2000-02-29,Industry,Recreation,out,2000-02-29,2001-02-28,0.165143,,False
+2000-02-29,Industry,Entertainment,out,2000-02-29,2001-02-28,-0.070235,,False
+2000-02-29,Industry,Printing & publishing,out,2000-02-29,2001-02-28,0.024678,,False
+2000-02-29,Industry,Consumer goods,out,2000-02-29,2001-02-28,-0.040281,,False
+2000-02-29,Industry,Apparel,out,2000-02-29,2001-02-28,0.39462,,False
+2000-02-29,Industry,Healthcare services,out,2000-02-29,2001-02-28,1.049445,,False
+2000-02-29,Industry,Medical equipment,out,2000-02-29,2001-02-28,0.07057,,False
+2000-02-29,Industry,Pharmaceuticals,out,2000-02-29,2001-02-28,0.167648,,False
+2000-02-29,Industry,Chemicals,out,2000-02-29,2001-02-28,0.077565,,False
+2000-02-29,Industry,Rubber & plastics,out,2000-02-29,2001-02-28,-0.067877,,False
+2000-02-29,Industry,Textiles,out,2000-02-29,2001-02-28,0.160064,,False
+2000-02-29,Industry,Construction materials,out,2000-02-29,2001-02-28,0.141364,,False
+2000-02-29,Industry,Construction,out,2000-02-29,2001-02-28,0.459567,,False
+2000-02-29,Industry,Steel,out,2000-02-29,2001-02-28,-0.287074,,False
+2000-02-29,Industry,Fabricated products,out,2000-02-29,2001-02-28,-0.097321,,False
+2000-02-29,Industry,Machinery,out,2000-02-29,2001-02-28,-0.176035,,False
+2000-02-29,Industry,Electrical equipment,out,2000-02-29,2001-02-28,-0.142925,,False
+2000-02-29,Industry,Autos & trucks,out,2000-02-29,2001-02-28,-0.016025,,False
+2000-02-29,Industry,Aircraft,out,2000-02-29,2001-02-28,0.449008,,False
+2000-02-29,Industry,Ships & railroad equipment,out,2000-02-29,2001-02-28,0.565239,,False
+2000-02-29,Industry,Defense,out,2000-02-29,2001-02-28,1.000048,,False
+2000-02-29,Industry,Precious metals,out,2000-02-29,2001-02-28,-0.207851,,False
+2000-02-29,Industry,Industrial metal mining,out,2000-02-29,2001-02-28,0.049113,,False
+2000-02-29,Industry,Coal,out,2000-02-29,2001-02-28,0.804922,,False
+2000-02-29,Industry,Oil & gas,out,2000-02-29,2001-02-28,0.270735,,False
+2000-02-29,Industry,Utilities,out,2000-02-29,2001-02-28,0.465126,,False
+2000-02-29,Industry,Communication,out,2000-02-29,2001-02-28,-0.336459,,False
+2000-02-29,Industry,Personal services,out,2000-02-29,2001-02-28,0.321933,,False
+2000-02-29,Industry,Business services,out,2000-02-29,2001-02-28,-0.148573,,False
+2000-02-29,Industry,Computer hardware,out,2000-02-29,2001-02-28,-0.543338,,False
+2000-02-29,Industry,Software,out,2000-02-29,2001-02-28,-0.509753,,False
+2000-02-29,Industry,Electronic equipment & chips,out,2000-02-29,2001-02-28,-0.580924,,False
+2000-02-29,Industry,Measuring & control equipment,out,2000-02-29,2001-02-28,-0.30933,,False
+2000-02-29,Industry,Business supplies,out,2000-02-29,2001-02-28,0.240583,,False
+2000-02-29,Industry,Shipping containers,out,2000-02-29,2001-02-28,-0.100637,,False
+2000-02-29,Industry,Transportation,out,2000-02-29,2001-02-28,0.309574,,False
+2000-02-29,Industry,Wholesale,out,2000-02-29,2001-02-28,0.174809,,False
+2000-02-29,Industry,Retail,out,2000-02-29,2001-02-28,0.025179,,False
+2000-02-29,Industry,Restaurants & hotels,out,2000-02-29,2001-02-28,0.182329,,False
+2000-02-29,Industry,Banking,out,2000-02-29,2001-02-28,0.378173,,False
+2000-02-29,Industry,Insurance,out,2000-02-29,2001-02-28,0.553786,,False
+2000-02-29,Industry,Real estate,out,2000-02-29,2001-02-28,0.096312,,False
+2000-02-29,Industry,Trading & asset management,out,2000-02-29,2001-02-28,0.060425,,False
+2000-02-29,Industry,Other,out,2000-02-29,2001-02-28,0.125631,,False
+2000-02-29,Factor,Market minus T-bills,out,2000-02-29,2001-02-28,-0.205452,,False
+2000-02-29,Factor,Size: small minus big,out,2000-02-29,2001-02-28,-0.088334,,False
+2000-02-29,Factor,Value minus growth,out,2000-02-29,2001-02-28,0.767761,,False
+2000-02-29,Factor,Profitability: robust minus weak,out,2000-02-29,2001-02-28,0.626059,,False
+2000-02-29,Factor,Investment: conservative minus aggressive,out,2000-02-29,2001-02-28,0.373893,,False
+2000-02-29,Factor,Momentum: winners minus losers,out,2000-02-29,2001-02-28,-0.045547,,False
+2000-02-29,Theme,US dollar index,out,2000-02-29,2001-02-28,0.057496,,False
+2000-02-29,Theme,Banks (KBW Bank),out,2000-02-29,2001-02-28,0.305562,,False
+2000-02-29,Theme,Transports (Dow Transports),out,2000-02-29,2001-02-28,0.22445,,False
+2000-02-29,Theme,Utilities (Dow Utilities),out,2000-02-29,2001-02-28,0.33881,,False
+2000-02-29,Theme,Biotech (Nasdaq Biotech),out,2000-02-29,2001-02-28,-0.348143,,False
+2000-02-29,Theme,Nasdaq-100,out,2000-02-29,2001-02-28,-0.552766,,False
+2000-02-29,Theme,Small caps (Russell 2000),out,2000-02-29,2001-02-28,-0.178879,,False
+2000-02-29,Theme,Semiconductors (PHLX SOX),out,2000-02-29,2001-02-28,-0.537592,,False
+2000-02-29,Theme,Gold & silver miners (XAU),out,2000-02-29,2001-02-28,-0.121319,,False
+2003-10-09,Benchmark,S&P 500 index,into,2002-10-09,2003-10-09,0.33726,,False
+2003-10-09,Benchmark,Average S&P 500 member,into,2002-10-09,2003-10-09,0.79258,369.0,False
+2003-10-09,Sector,Communication Services,into,2002-10-09,2003-10-09,1.259051,8.0,False
+2003-10-09,Sector,Consumer Discretionary,into,2002-10-09,2003-10-09,0.967519,32.0,False
+2003-10-09,Sector,Consumer Staples,into,2002-10-09,2003-10-09,0.24679,28.0,False
+2003-10-09,Sector,Energy,into,2002-10-09,2003-10-09,0.716792,15.0,False
+2003-10-09,Sector,Financials,into,2002-10-09,2003-10-09,0.474729,56.0,False
+2003-10-09,Sector,Health Care,into,2002-10-09,2003-10-09,0.464183,50.0,False
+2003-10-09,Sector,Industrials,into,2002-10-09,2003-10-09,0.649999,60.0,False
+2003-10-09,Sector,Information Technology,into,2002-10-09,2003-10-09,1.410585,49.0,False
+2003-10-09,Sector,Materials,into,2002-10-09,2003-10-09,0.384906,19.0,False
+2003-10-09,Sector,Real Estate,into,2002-10-09,2003-10-09,1.879752,25.0,False
+2003-10-09,Sector,Utilities,into,2002-10-09,2003-10-09,0.798048,27.0,False
+2003-10-09,Industry,Agriculture,into,2002-10-09,2003-10-09,0.354204,,False
+2003-10-09,Industry,Food products,into,2002-10-09,2003-10-09,0.113211,,False
+2003-10-09,Industry,Candy & soda,into,2002-10-09,2003-10-09,-0.115632,,False
+2003-10-09,Industry,Beer & liquor,into,2002-10-09,2003-10-09,-0.083104,,False
+2003-10-09,Industry,Tobacco,into,2002-10-09,2003-10-09,0.325228,,False
+2003-10-09,Industry,Recreation,into,2002-10-09,2003-10-09,0.504032,,False
+2003-10-09,Industry,Entertainment,into,2002-10-09,2003-10-09,0.379826,,False
+2003-10-09,Industry,Printing & publishing,into,2002-10-09,2003-10-09,0.213479,,False
+2003-10-09,Industry,Consumer goods,into,2002-10-09,2003-10-09,0.155483,,False
+2003-10-09,Industry,Apparel,into,2002-10-09,2003-10-09,0.523397,,False
+2003-10-09,Industry,Healthcare services,into,2002-10-09,2003-10-09,-0.124158,,False
+2003-10-09,Industry,Medical equipment,into,2002-10-09,2003-10-09,0.3042,,False
+2003-10-09,Industry,Pharmaceuticals,into,2002-10-09,2003-10-09,0.206262,,False
+2003-10-09,Industry,Chemicals,into,2002-10-09,2003-10-09,0.272091,,False
+2003-10-09,Industry,Rubber & plastics,into,2002-10-09,2003-10-09,0.079689,,False
+2003-10-09,Industry,Textiles,into,2002-10-09,2003-10-09,0.58527,,False
+2003-10-09,Industry,Construction materials,into,2002-10-09,2003-10-09,0.322373,,False
+2003-10-09,Industry,Construction,into,2002-10-09,2003-10-09,0.978126,,False
+2003-10-09,Industry,Steel,into,2002-10-09,2003-10-09,0.769472,,False
+2003-10-09,Industry,Fabricated products,into,2002-10-09,2003-10-09,0.26719,,False
+2003-10-09,Industry,Machinery,into,2002-10-09,2003-10-09,0.592788,,False
+2003-10-09,Industry,Electrical equipment,into,2002-10-09,2003-10-09,0.438467,,False
+2003-10-09,Industry,Autos & trucks,into,2002-10-09,2003-10-09,0.563446,,False
+2003-10-09,Industry,Aircraft,into,2002-10-09,2003-10-09,0.458934,,False
+2003-10-09,Industry,Ships & railroad equipment,into,2002-10-09,2003-10-09,0.125292,,False
+2003-10-09,Industry,Defense,into,2002-10-09,2003-10-09,-0.195162,,False
+2003-10-09,Industry,Precious metals,into,2002-10-09,2003-10-09,0.617054,,False
+2003-10-09,Industry,Industrial metal mining,into,2002-10-09,2003-10-09,0.869787,,False
+2003-10-09,Industry,Coal,into,2002-10-09,2003-10-09,0.827845,,False
+2003-10-09,Industry,Oil & gas,into,2002-10-09,2003-10-09,0.216355,,False
+2003-10-09,Industry,Utilities,into,2002-10-09,2003-10-09,0.451452,,False
+2003-10-09,Industry,Communication,into,2002-10-09,2003-10-09,0.327921,,False
+2003-10-09,Industry,Personal services,into,2002-10-09,2003-10-09,0.456823,,False
+2003-10-09,Industry,Business services,into,2002-10-09,2003-10-09,0.453536,,False
+2003-10-09,Industry,Computer hardware,into,2002-10-09,2003-10-09,0.985405,,False
+2003-10-09,Industry,Software,into,2002-10-09,2003-10-09,0.657728,,False
+2003-10-09,Industry,Electronic equipment & chips,into,2002-10-09,2003-10-09,1.041763,,False
+2003-10-09,Industry,Measuring & control equipment,into,2002-10-09,2003-10-09,0.715368,,False
+2003-10-09,Industry,Business supplies,into,2002-10-09,2003-10-09,0.31229,,False
+2003-10-09,Industry,Shipping containers,into,2002-10-09,2003-10-09,0.23108,,False
+2003-10-09,Industry,Transportation,into,2002-10-09,2003-10-09,0.364207,,False
+2003-10-09,Industry,Wholesale,into,2002-10-09,2003-10-09,0.217279,,False
+2003-10-09,Industry,Retail,into,2002-10-09,2003-10-09,0.395901,,False
+2003-10-09,Industry,Restaurants & hotels,into,2002-10-09,2003-10-09,0.360633,,False
+2003-10-09,Industry,Banking,into,2002-10-09,2003-10-09,0.503393,,False
+2003-10-09,Industry,Insurance,into,2002-10-09,2003-10-09,0.230794,,False
+2003-10-09,Industry,Real estate,into,2002-10-09,2003-10-09,0.44882,,False
+2003-10-09,Industry,Trading & asset management,into,2002-10-09,2003-10-09,0.771679,,False
+2003-10-09,Industry,Other,into,2002-10-09,2003-10-09,0.415657,,False
+2003-10-09,Factor,Market minus T-bills,into,2002-10-09,2003-10-09,0.384711,,False
+2003-10-09,Factor,Size: small minus big,into,2002-10-09,2003-10-09,0.197412,,False
+2003-10-09,Factor,Value minus growth,into,2002-10-09,2003-10-09,-0.002823,,False
+2003-10-09,Factor,Profitability: robust minus weak,into,2002-10-09,2003-10-09,-0.232787,,False
+2003-10-09,Factor,Investment: conservative minus aggressive,into,2002-10-09,2003-10-09,0.132348,,False
+2003-10-09,Factor,Momentum: winners minus losers,into,2002-10-09,2003-10-09,-0.250762,,False
+2003-10-09,Theme,Crude oil,into,2002-10-09,2003-10-09,0.056559,,False
+2003-10-09,Theme,US dollar index,into,2002-10-09,2003-10-09,-0.139798,,False
+2003-10-09,Theme,Gold,into,2002-10-09,2003-10-09,0.155194,,False
+2003-10-09,Theme,Software (IGV),into,2002-10-09,2003-10-09,0.797703,,False
+2003-10-09,Theme,Long Treasuries (TLT),into,2002-10-09,2003-10-09,-0.017776,,False
+2003-10-09,Theme,Banks (KBW Bank),into,2002-10-09,2003-10-09,0.506153,,False
+2003-10-09,Theme,Transports (Dow Transports),into,2002-10-09,2003-10-09,0.416146,,False
+2003-10-09,Theme,Utilities (Dow Utilities),into,2002-10-09,2003-10-09,0.513159,,False
+2003-10-09,Theme,Biotech (Nasdaq Biotech),into,2002-10-09,2003-10-09,0.693154,,False
+2003-10-09,Theme,Nasdaq-100,into,2002-10-09,2003-10-09,0.73014,,False
+2003-10-09,Theme,Small caps (Russell 2000),into,2002-10-09,2003-10-09,0.594117,,False
+2003-10-09,Theme,Semiconductors (PHLX SOX),into,2002-10-09,2003-10-09,1.157386,,False
+2003-10-09,Theme,Gold & silver miners (XAU),into,2002-10-09,2003-10-09,0.477287,,False
+2003-10-09,Benchmark,S&P 500 index,out,2003-10-09,2004-10-11,0.082466,,False
+2003-10-09,Benchmark,Average S&P 500 member,out,2003-10-09,2004-10-11,0.235498,372.0,False
+2003-10-09,Sector,Communication Services,out,2003-10-09,2004-10-11,0.068846,8.0,False
+2003-10-09,Sector,Consumer Discretionary,out,2003-10-09,2004-10-11,0.240812,33.0,False
+2003-10-09,Sector,Consumer Staples,out,2003-10-09,2004-10-11,0.20287,28.0,False
+2003-10-09,Sector,Energy,out,2003-10-09,2004-10-11,0.532172,15.0,False
+2003-10-09,Sector,Financials,out,2003-10-09,2004-10-11,0.152261,57.0,False
+2003-10-09,Sector,Health Care,out,2003-10-09,2004-10-11,0.168132,50.0,False
+2003-10-09,Sector,Industrials,out,2003-10-09,2004-10-11,0.327714,60.0,False
+2003-10-09,Sector,Information Technology,out,2003-10-09,2004-10-11,0.157446,50.0,False
+2003-10-09,Sector,Materials,out,2003-10-09,2004-10-11,0.392033,19.0,False
+2003-10-09,Sector,Real Estate,out,2003-10-09,2004-10-11,0.334393,25.0,False
+2003-10-09,Sector,Utilities,out,2003-10-09,2004-10-11,0.185768,27.0,False
+2003-10-09,Industry,Agriculture,out,2003-10-09,2004-10-11,0.273445,,False
+2003-10-09,Industry,Food products,out,2003-10-09,2004-10-11,0.124421,,False
+2003-10-09,Industry,Candy & soda,out,2003-10-09,2004-10-11,0.146397,,False
+2003-10-09,Industry,Beer & liquor,out,2003-10-09,2004-10-11,-0.02835,,False
+2003-10-09,Industry,Tobacco,out,2003-10-09,2004-10-11,0.126666,,False
+2003-10-09,Industry,Recreation,out,2003-10-09,2004-10-11,0.066522,,False
+2003-10-09,Industry,Entertainment,out,2003-10-09,2004-10-11,0.161925,,False
+2003-10-09,Industry,Printing & publishing,out,2003-10-09,2004-10-11,0.058424,,False
+2003-10-09,Industry,Consumer goods,out,2003-10-09,2004-10-11,0.107386,,False
+2003-10-09,Industry,Apparel,out,2003-10-09,2004-10-11,0.16589,,False
+2003-10-09,Industry,Healthcare services,out,2003-10-09,2004-10-11,0.092856,,False
+2003-10-09,Industry,Medical equipment,out,2003-10-09,2004-10-11,0.195362,,False
+2003-10-09,Industry,Pharmaceuticals,out,2003-10-09,2004-10-11,-0.031017,,False
+2003-10-09,Industry,Chemicals,out,2003-10-09,2004-10-11,0.252512,,False
+2003-10-09,Industry,Rubber & plastics,out,2003-10-09,2004-10-11,0.046258,,False
+2003-10-09,Industry,Textiles,out,2003-10-09,2004-10-11,0.042508,,False
+2003-10-09,Industry,Construction materials,out,2003-10-09,2004-10-11,0.29465,,False
+2003-10-09,Industry,Construction,out,2003-10-09,2004-10-11,0.158055,,False
+2003-10-09,Industry,Steel,out,2003-10-09,2004-10-11,0.426374,,False
+2003-10-09,Industry,Fabricated products,out,2003-10-09,2004-10-11,0.071312,,False
+2003-10-09,Industry,Machinery,out,2003-10-09,2004-10-11,0.151127,,False
+2003-10-09,Industry,Electrical equipment,out,2003-10-09,2004-10-11,0.156304,,False
+2003-10-09,Industry,Autos & trucks,out,2003-10-09,2004-10-11,0.148799,,False
+2003-10-09,Industry,Aircraft,out,2003-10-09,2004-10-11,0.266275,,False
+2003-10-09,Industry,Ships & railroad equipment,out,2003-10-09,2004-10-11,0.264944,,False
+2003-10-09,Industry,Defense,out,2003-10-09,2004-10-11,0.234977,,False
+2003-10-09,Industry,Precious metals,out,2003-10-09,2004-10-11,0.193775,,False
+2003-10-09,Industry,Industrial metal mining,out,2003-10-09,2004-10-11,0.298602,,False
+2003-10-09,Industry,Coal,out,2003-10-09,2004-10-11,0.681009,,False
+2003-10-09,Industry,Oil & gas,out,2003-10-09,2004-10-11,0.458441,,False
+2003-10-09,Industry,Utilities,out,2003-10-09,2004-10-11,0.20787,,False
+2003-10-09,Industry,Communication,out,2003-10-09,2004-10-11,0.115822,,False
+2003-10-09,Industry,Personal services,out,2003-10-09,2004-10-11,0.025439,,False
+2003-10-09,Industry,Business services,out,2003-10-09,2004-10-11,0.094437,,False
+2003-10-09,Industry,Computer hardware,out,2003-10-09,2004-10-11,-0.034603,,False
+2003-10-09,Industry,Software,out,2003-10-09,2004-10-11,0.018958,,False
+2003-10-09,Industry,Electronic equipment & chips,out,2003-10-09,2004-10-11,-0.090076,,False
+2003-10-09,Industry,Measuring & control equipment,out,2003-10-09,2004-10-11,0.047958,,False
+2003-10-09,Industry,Business supplies,out,2003-10-09,2004-10-11,0.143965,,False
+2003-10-09,Industry,Shipping containers,out,2003-10-09,2004-10-11,0.288352,,False
+2003-10-09,Industry,Transportation,out,2003-10-09,2004-10-11,0.057669,,False
+2003-10-09,Industry,Wholesale,out,2003-10-09,2004-10-11,0.043819,,False
+2003-10-09,Industry,Retail,out,2003-10-09,2004-10-11,0.008733,,False
+2003-10-09,Industry,Restaurants & hotels,out,2003-10-09,2004-10-11,0.153571,,False
+2003-10-09,Industry,Banking,out,2003-10-09,2004-10-11,0.135101,,False
+2003-10-09,Industry,Insurance,out,2003-10-09,2004-10-11,0.175329,,False
+2003-10-09,Industry,Real estate,out,2003-10-09,2004-10-11,0.315752,,False
+2003-10-09,Industry,Trading & asset management,out,2003-10-09,2004-10-11,0.00715,,False
+2003-10-09,Industry,Other,out,2003-10-09,2004-10-11,0.139071,,False
+2003-10-09,Factor,Market minus T-bills,out,2003-10-09,2004-10-11,0.089198,,False
+2003-10-09,Factor,Size: small minus big,out,2003-10-09,2004-10-11,0.034624,,False
+2003-10-09,Factor,Value minus growth,out,2003-10-09,2004-10-11,0.102357,,False
+2003-10-09,Factor,Profitability: robust minus weak,out,2003-10-09,2004-10-11,0.098479,,False
+2003-10-09,Factor,Investment: conservative minus aggressive,out,2003-10-09,2004-10-11,-0.033156,,False
+2003-10-09,Factor,Momentum: winners minus losers,out,2003-10-09,2004-10-11,-0.021861,,False
+2003-10-09,Theme,Crude oil,out,2003-10-09,2004-10-11,0.729765,,False
+2003-10-09,Theme,US dollar index,out,2003-10-09,2004-10-11,-0.048375,,False
+2003-10-09,Theme,Emerging markets (EEM),out,2003-10-09,2004-10-11,0.216253,,False
+2003-10-09,Theme,Gold,out,2003-10-09,2004-10-11,0.143012,,False
+2003-10-09,Theme,Software (IGV),out,2003-10-09,2004-10-11,0.001945,,False
+2003-10-09,Theme,Long Treasuries (TLT),out,2003-10-09,2004-10-11,0.100657,,False
+2003-10-09,Theme,Banks (KBW Bank),out,2003-10-09,2004-10-11,0.081005,,False
+2003-10-09,Theme,Transports (Dow Transports),out,2003-10-09,2004-10-11,0.170286,,False
+2003-10-09,Theme,Utilities (Dow Utilities),out,2003-10-09,2004-10-11,0.183822,,False
+2003-10-09,Theme,Biotech (Nasdaq Biotech),out,2003-10-09,2004-10-11,-0.066592,,False
+2003-10-09,Theme,Nasdaq-100,out,2003-10-09,2004-10-11,0.029192,,False
+2003-10-09,Theme,Small caps (Russell 2000),out,2003-10-09,2004-10-11,0.107837,,False
+2003-10-09,Theme,Semiconductors (PHLX SOX),out,2003-10-09,2004-10-11,-0.152184,,False
+2003-10-09,Theme,Gold & silver miners (XAU),out,2003-10-09,2004-10-11,0.136723,,False
+2010-03-09,Benchmark,S&P 500 index,into,2009-03-09,2010-03-09,0.685734,,False
+2010-03-09,Benchmark,Average S&P 500 member,into,2009-03-09,2010-03-09,1.182993,413.0,False
+2010-03-09,Sector,Communication Services,into,2009-03-09,2010-03-09,1.099439,14.0,False
+2010-03-09,Sector,Consumer Discretionary,into,2009-03-09,2010-03-09,2.010898,39.0,False
+2010-03-09,Sector,Consumer Staples,into,2009-03-09,2010-03-09,0.569061,30.0,False
+2010-03-09,Sector,Energy,into,2009-03-09,2010-03-09,0.781465,15.0,False
+2010-03-09,Sector,Financials,into,2009-03-09,2010-03-09,1.494364,65.0,False
+2010-03-09,Sector,Health Care,into,2009-03-09,2010-03-09,0.916722,52.0,False
+2010-03-09,Sector,Industrials,into,2009-03-09,2010-03-09,1.177116,65.0,False
+2010-03-09,Sector,Information Technology,into,2009-03-09,2010-03-09,1.304007,55.0,False
+2010-03-09,Sector,Materials,into,2009-03-09,2010-03-09,1.106661,21.0,False
+2010-03-09,Sector,Real Estate,into,2009-03-09,2010-03-09,1.282169,28.0,False
+2010-03-09,Sector,Utilities,into,2009-03-09,2010-03-09,0.475458,29.0,False
+2010-03-09,Industry,Agriculture,into,2009-03-09,2010-03-09,0.02833,,False
+2010-03-09,Industry,Food products,into,2009-03-09,2010-03-09,0.524098,,False
+2010-03-09,Industry,Candy & soda,into,2009-03-09,2010-03-09,1.245538,,False
+2010-03-09,Industry,Beer & liquor,into,2009-03-09,2010-03-09,0.441163,,False
+2010-03-09,Industry,Tobacco,into,2009-03-09,2010-03-09,0.516079,,False
+2010-03-09,Industry,Recreation,into,2009-03-09,2010-03-09,1.223647,,False
+2010-03-09,Industry,Entertainment,into,2009-03-09,2010-03-09,1.85308,,False
+2010-03-09,Industry,Printing & publishing,into,2009-03-09,2010-03-09,1.46066,,False
+2010-03-09,Industry,Consumer goods,into,2009-03-09,2010-03-09,0.639542,,False
+2010-03-09,Industry,Apparel,into,2009-03-09,2010-03-09,1.298007,,False
+2010-03-09,Industry,Healthcare services,into,2009-03-09,2010-03-09,0.744147,,False
+2010-03-09,Industry,Medical equipment,into,2009-03-09,2010-03-09,0.684266,,False
+2010-03-09,Industry,Pharmaceuticals,into,2009-03-09,2010-03-09,0.41352,,False
+2010-03-09,Industry,Chemicals,into,2009-03-09,2010-03-09,1.0949,,False
+2010-03-09,Industry,Rubber & plastics,into,2009-03-09,2010-03-09,1.516304,,False
+2010-03-09,Industry,Textiles,into,2009-03-09,2010-03-09,2.855803,,False
+2010-03-09,Industry,Construction materials,into,2009-03-09,2010-03-09,1.468763,,False
+2010-03-09,Industry,Construction,into,2009-03-09,2010-03-09,0.581118,,False
+2010-03-09,Industry,Steel,into,2009-03-09,2010-03-09,1.24213,,False
+2010-03-09,Industry,Fabricated products,into,2009-03-09,2010-03-09,1.47602,,False
+2010-03-09,Industry,Machinery,into,2009-03-09,2010-03-09,1.164743,,False
+2010-03-09,Industry,Electrical equipment,into,2009-03-09,2010-03-09,1.083024,,False
+2010-03-09,Industry,Autos & trucks,into,2009-03-09,2010-03-09,2.307331,,False
+2010-03-09,Industry,Aircraft,into,2009-03-09,2010-03-09,1.110764,,False
+2010-03-09,Industry,Ships & railroad equipment,into,2009-03-09,2010-03-09,1.384907,,False
+2010-03-09,Industry,Defense,into,2009-03-09,2010-03-09,0.477424,,False
+2010-03-09,Industry,Precious metals,into,2009-03-09,2010-03-09,0.425413,,False
+2010-03-09,Industry,Industrial metal mining,into,2009-03-09,2010-03-09,1.246557,,False
+2010-03-09,Industry,Coal,into,2009-03-09,2010-03-09,1.667992,,False
+2010-03-09,Industry,Oil & gas,into,2009-03-09,2010-03-09,0.407354,,False
+2010-03-09,Industry,Utilities,into,2009-03-09,2010-03-09,0.451043,,False
+2010-03-09,Industry,Communication,into,2009-03-09,2010-03-09,0.656945,,False
+2010-03-09,Industry,Personal services,into,2009-03-09,2010-03-09,0.41995,,False
+2010-03-09,Industry,Business services,into,2009-03-09,2010-03-09,0.696196,,False
+2010-03-09,Industry,Computer hardware,into,2009-03-09,2010-03-09,1.198208,,False
+2010-03-09,Industry,Software,into,2009-03-09,2010-03-09,0.811075,,False
+2010-03-09,Industry,Electronic equipment & chips,into,2009-03-09,2010-03-09,0.720794,,False
+2010-03-09,Industry,Measuring & control equipment,into,2009-03-09,2010-03-09,0.809929,,False
+2010-03-09,Industry,Business supplies,into,2009-03-09,2010-03-09,1.226055,,False
+2010-03-09,Industry,Shipping containers,into,2009-03-09,2010-03-09,0.819159,,False
+2010-03-09,Industry,Transportation,into,2009-03-09,2010-03-09,1.06403,,False
+2010-03-09,Industry,Wholesale,into,2009-03-09,2010-03-09,0.840465,,False
+2010-03-09,Industry,Retail,into,2009-03-09,2010-03-09,0.615428,,False
+2010-03-09,Industry,Restaurants & hotels,into,2009-03-09,2010-03-09,0.608258,,False
+2010-03-09,Industry,Banking,into,2009-03-09,2010-03-09,1.337927,,False
+2010-03-09,Industry,Insurance,into,2009-03-09,2010-03-09,1.103393,,False
+2010-03-09,Industry,Real estate,into,2009-03-09,2010-03-09,2.216186,,False
+2010-03-09,Industry,Trading & asset management,into,2009-03-09,2010-03-09,1.07418,,False
+2010-03-09,Industry,Other,into,2009-03-09,2010-03-09,0.918533,,False
+2010-03-09,Factor,Market minus T-bills,into,2009-03-09,2010-03-09,0.753639,,False
+2010-03-09,Factor,Size: small minus big,into,2009-03-09,2010-03-09,0.206576,,False
+2010-03-09,Factor,Value minus growth,into,2009-03-09,2010-03-09,0.332431,,False
+2010-03-09,Factor,Profitability: robust minus weak,into,2009-03-09,2010-03-09,-0.02338,,False
+2010-03-09,Factor,Investment: conservative minus aggressive,into,2009-03-09,2010-03-09,0.049046,,False
+2010-03-09,Factor,Momentum: winners minus losers,into,2009-03-09,2010-03-09,-0.542529,,False
+2010-03-09,Theme,Crude oil,into,2009-03-09,2010-03-09,0.731251,,False
+2010-03-09,Theme,US dollar index,into,2009-03-09,2010-03-09,-0.094596,,False
+2010-03-09,Theme,Emerging markets (EEM),into,2009-03-09,2010-03-09,1.024799,,False
+2010-03-09,Theme,Gold,into,2009-03-09,2010-03-09,0.222622,,False
+2010-03-09,Theme,Clean energy (ICLN),into,2009-03-09,2010-03-09,0.406092,,False
+2010-03-09,Theme,Software (IGV),into,2009-03-09,2010-03-09,0.749178,,False
+2010-03-09,Theme,Regional banks (KRE),into,2009-03-09,2010-03-09,0.747488,,False
+2010-03-09,Theme,Long Treasuries (TLT),into,2009-03-09,2010-03-09,-0.099266,,False
+2010-03-09,Theme,REITs (VNQ),into,2009-03-09,2010-03-09,1.304866,,False
+2010-03-09,Theme,Homebuilders (XHB),into,2009-03-09,2010-03-09,1.057307,,False
+2010-03-09,Theme,Banks (KBW Bank),into,2009-03-09,2010-03-09,1.5,,False
+2010-03-09,Theme,Transports (Dow Transports),into,2009-03-09,2010-03-09,0.988532,,False
+2010-03-09,Theme,Utilities (Dow Utilities),into,2009-03-09,2010-03-09,0.294929,,False
+2010-03-09,Theme,Biotech (Nasdaq Biotech),into,2009-03-09,2010-03-09,0.51606,,False
+2010-03-09,Theme,Nasdaq-100,into,2009-03-09,2010-03-09,0.821472,,False
+2010-03-09,Theme,Small caps (Russell 2000),into,2009-03-09,2010-03-09,0.950795,,False
+2010-03-09,Theme,Semiconductors (PHLX SOX),into,2009-03-09,2010-03-09,0.840027,,False
+2010-03-09,Theme,Gold & silver miners (XAU),into,2009-03-09,2010-03-09,0.45645,,False
+2010-03-09,Benchmark,S&P 500 index,out,2010-03-09,2011-03-08,0.159034,,False
+2010-03-09,Benchmark,Average S&P 500 member,out,2010-03-09,2011-03-08,0.27553,420.0,False
+2010-03-09,Sector,Communication Services,out,2010-03-09,2011-03-08,0.458421,15.0,False
+2010-03-09,Sector,Consumer Discretionary,out,2010-03-09,2011-03-08,0.40709,39.0,False
+2010-03-09,Sector,Consumer Staples,out,2010-03-09,2011-03-08,0.188775,31.0,False
+2010-03-09,Sector,Energy,out,2010-03-09,2011-03-08,0.348835,15.0,False
+2010-03-09,Sector,Financials,out,2010-03-09,2011-03-08,0.188848,65.0,False
+2010-03-09,Sector,Health Care,out,2010-03-09,2011-03-08,0.212393,52.0,False
+2010-03-09,Sector,Industrials,out,2010-03-09,2011-03-08,0.303932,68.0,False
+2010-03-09,Sector,Information Technology,out,2010-03-09,2011-03-08,0.349632,57.0,False
+2010-03-09,Sector,Materials,out,2010-03-09,2011-03-08,0.217886,21.0,False
+2010-03-09,Sector,Real Estate,out,2010-03-09,2011-03-08,0.300512,28.0,False
+2010-03-09,Sector,Utilities,out,2010-03-09,2011-03-08,0.171706,29.0,False
+2010-03-09,Industry,Agriculture,out,2010-03-09,2011-03-08,-0.006919,,False
+2010-03-09,Industry,Food products,out,2010-03-09,2011-03-08,0.128295,,False
+2010-03-09,Industry,Candy & soda,out,2010-03-09,2011-03-08,0.342752,,False
+2010-03-09,Industry,Beer & liquor,out,2010-03-09,2011-03-08,0.150832,,False
+2010-03-09,Industry,Tobacco,out,2010-03-09,2011-03-08,0.319265,,False
+2010-03-09,Industry,Recreation,out,2010-03-09,2011-03-08,0.171206,,False
+2010-03-09,Industry,Entertainment,out,2010-03-09,2011-03-08,0.580873,,False
+2010-03-09,Industry,Printing & publishing,out,2010-03-09,2011-03-08,0.080211,,False
+2010-03-09,Industry,Consumer goods,out,2010-03-09,2011-03-08,0.051441,,False
+2010-03-09,Industry,Apparel,out,2010-03-09,2011-03-08,0.330903,,False
+2010-03-09,Industry,Healthcare services,out,2010-03-09,2011-03-08,0.241749,,False
+2010-03-09,Industry,Medical equipment,out,2010-03-09,2011-03-08,0.105622,,False
+2010-03-09,Industry,Pharmaceuticals,out,2010-03-09,2011-03-08,0.035531,,False
+2010-03-09,Industry,Chemicals,out,2010-03-09,2011-03-08,0.370432,,False
+2010-03-09,Industry,Rubber & plastics,out,2010-03-09,2011-03-08,0.350347,,False
+2010-03-09,Industry,Textiles,out,2010-03-09,2011-03-08,0.064996,,False
+2010-03-09,Industry,Construction materials,out,2010-03-09,2011-03-08,0.295557,,False
+2010-03-09,Industry,Construction,out,2010-03-09,2011-03-08,0.141412,,False
+2010-03-09,Industry,Steel,out,2010-03-09,2011-03-08,0.147748,,False
+2010-03-09,Industry,Fabricated products,out,2010-03-09,2011-03-08,0.544085,,False
+2010-03-09,Industry,Machinery,out,2010-03-09,2011-03-08,0.515875,,False
+2010-03-09,Industry,Electrical equipment,out,2010-03-09,2011-03-08,0.344068,,False
+2010-03-09,Industry,Autos & trucks,out,2010-03-09,2011-03-08,0.246254,,False
+2010-03-09,Industry,Aircraft,out,2010-03-09,2011-03-08,0.20349,,False
+2010-03-09,Industry,Ships & railroad equipment,out,2010-03-09,2011-03-08,0.479872,,False
+2010-03-09,Industry,Defense,out,2010-03-09,2011-03-08,-0.004087,,False
+2010-03-09,Industry,Precious metals,out,2010-03-09,2011-03-08,0.205185,,False
+2010-03-09,Industry,Industrial metal mining,out,2010-03-09,2011-03-08,0.331211,,False
+2010-03-09,Industry,Coal,out,2010-03-09,2011-03-08,0.277841,,False
+2010-03-09,Industry,Oil & gas,out,2010-03-09,2011-03-08,0.361991,,False
+2010-03-09,Industry,Utilities,out,2010-03-09,2011-03-08,0.163296,,False
+2010-03-09,Industry,Communication,out,2010-03-09,2011-03-08,0.303187,,False
+2010-03-09,Industry,Personal services,out,2010-03-09,2011-03-08,-0.002924,,False
+2010-03-09,Industry,Business services,out,2010-03-09,2011-03-08,0.207637,,False
+2010-03-09,Industry,Computer hardware,out,2010-03-09,2011-03-08,0.183264,,False
+2010-03-09,Industry,Software,out,2010-03-09,2011-03-08,0.189846,,False
+2010-03-09,Industry,Electronic equipment & chips,out,2010-03-09,2011-03-08,0.249418,,False
+2010-03-09,Industry,Measuring & control equipment,out,2010-03-09,2011-03-08,0.383751,,False
+2010-03-09,Industry,Business supplies,out,2010-03-09,2011-03-08,0.215516,,False
+2010-03-09,Industry,Shipping containers,out,2010-03-09,2011-03-08,0.265306,,False
+2010-03-09,Industry,Transportation,out,2010-03-09,2011-03-08,0.23779,,False
+2010-03-09,Industry,Wholesale,out,2010-03-09,2011-03-08,0.204144,,False
+2010-03-09,Industry,Retail,out,2010-03-09,2011-03-08,0.108642,,False
+2010-03-09,Industry,Restaurants & hotels,out,2010-03-09,2011-03-08,0.304915,,False
+2010-03-09,Industry,Banking,out,2010-03-09,2011-03-08,0.062347,,False
+2010-03-09,Industry,Insurance,out,2010-03-09,2011-03-08,0.185868,,False
+2010-03-09,Industry,Real estate,out,2010-03-09,2011-03-08,0.229921,,False
+2010-03-09,Industry,Trading & asset management,out,2010-03-09,2011-03-08,0.092731,,False
+2010-03-09,Industry,Other,out,2010-03-09,2011-03-08,0.169127,,False
+2010-03-09,Factor,Market minus T-bills,out,2010-03-09,2011-03-08,0.192934,,False
+2010-03-09,Factor,Size: small minus big,out,2010-03-09,2011-03-08,0.070932,,False
+2010-03-09,Factor,Value minus growth,out,2010-03-09,2011-03-08,-0.066306,,False
+2010-03-09,Factor,Profitability: robust minus weak,out,2010-03-09,2011-03-08,-0.021089,,False
+2010-03-09,Factor,Investment: conservative minus aggressive,out,2010-03-09,2011-03-08,0.071205,,False
+2010-03-09,Factor,Momentum: winners minus losers,out,2010-03-09,2011-03-08,0.070032,,False
+2010-03-09,Theme,Crude oil,out,2010-03-09,2011-03-08,0.288747,,False
+2010-03-09,Theme,US dollar index,out,2010-03-09,2011-03-08,-0.047028,,False
+2010-03-09,Theme,Emerging markets (EEM),out,2010-03-09,2011-03-08,0.154219,,False
+2010-03-09,Theme,Gold,out,2010-03-09,2011-03-08,0.271747,,False
+2010-03-09,Theme,Clean energy (ICLN),out,2010-03-09,2011-03-08,-0.076812,,False
+2010-03-09,Theme,Software (IGV),out,2010-03-09,2011-03-08,0.266959,,False
+2010-03-09,Theme,Regional banks (KRE),out,2010-03-09,2011-03-08,0.09188,,False
+2010-03-09,Theme,Long Treasuries (TLT),out,2010-03-09,2011-03-08,0.039551,,False
+2010-03-09,Theme,REITs (VNQ),out,2010-03-09,2011-03-08,0.284858,,False
+2010-03-09,Theme,Homebuilders (XHB),out,2010-03-09,2011-03-08,0.105684,,False
+2010-03-09,Theme,Banks (KBW Bank),out,2010-03-09,2011-03-08,0.086939,,False
+2010-03-09,Theme,Transports (Dow Transports),out,2010-03-09,2011-03-08,0.205666,,False
+2010-03-09,Theme,Utilities (Dow Utilities),out,2010-03-09,2011-03-08,0.108127,,False
+2010-03-09,Theme,Biotech (Nasdaq Biotech),out,2010-03-09,2011-03-08,0.088292,,False
+2010-03-09,Theme,Nasdaq-100,out,2010-03-09,2011-03-08,0.229397,,False
+2010-03-09,Theme,Small caps (Russell 2000),out,2010-03-09,2011-03-08,0.231516,,False
+2010-03-09,Theme,Semiconductors (PHLX SOX),out,2010-03-09,2011-03-08,0.278112,,False
+2010-03-09,Theme,Gold & silver miners (XAU),out,2010-03-09,2011-03-08,0.260968,,False
+2021-03-18,Benchmark,S&P 500 index,into,2020-03-18,2021-03-18,0.632734,,False
+2021-03-18,Benchmark,Average S&P 500 member,into,2020-03-18,2021-03-18,1.050467,483.0,False
+2021-03-18,Sector,Communication Services,into,2020-03-18,2021-03-18,1.129696,20.0,False
+2021-03-18,Sector,Consumer Discretionary,into,2020-03-18,2021-03-18,1.90563,45.0,False
+2021-03-18,Sector,Consumer Staples,into,2020-03-18,2021-03-18,0.432937,32.0,False
+2021-03-18,Sector,Energy,into,2020-03-18,2021-03-18,2.210871,20.0,False
+2021-03-18,Sector,Financials,into,2020-03-18,2021-03-18,0.960432,74.0,False
+2021-03-18,Sector,Health Care,into,2020-03-18,2021-03-18,0.651084,58.0,False
+2021-03-18,Sector,Industrials,into,2020-03-18,2021-03-18,1.110294,77.0,False
+2021-03-18,Sector,Information Technology,into,2020-03-18,2021-03-18,1.198236,73.0,False
+2021-03-18,Sector,Materials,into,2020-03-18,2021-03-18,1.312982,24.0,False
+2021-03-18,Sector,Real Estate,into,2020-03-18,2021-03-18,0.659414,30.0,False
+2021-03-18,Sector,Utilities,into,2020-03-18,2021-03-18,0.262142,30.0,False
+2021-03-18,Industry,Agriculture,into,2020-03-18,2021-03-18,1.09483,,False
+2021-03-18,Industry,Food products,into,2020-03-18,2021-03-18,0.389559,,False
+2021-03-18,Industry,Candy & soda,into,2020-03-18,2021-03-18,0.248535,,False
+2021-03-18,Industry,Beer & liquor,into,2020-03-18,2021-03-18,0.268833,,False
+2021-03-18,Industry,Tobacco,into,2020-03-18,2021-03-18,0.471723,,False
+2021-03-18,Industry,Recreation,into,2020-03-18,2021-03-18,2.335704,,False
+2021-03-18,Industry,Entertainment,into,2020-03-18,2021-03-18,1.036708,,False
+2021-03-18,Industry,Printing & publishing,into,2020-03-18,2021-03-18,1.213207,,False
+2021-03-18,Industry,Consumer goods,into,2020-03-18,2021-03-18,0.27696,,False
+2021-03-18,Industry,Apparel,into,2020-03-18,2021-03-18,1.116361,,False
+2021-03-18,Industry,Healthcare services,into,2020-03-18,2021-03-18,1.17346,,False
+2021-03-18,Industry,Medical equipment,into,2020-03-18,2021-03-18,0.683632,,False
+2021-03-18,Industry,Pharmaceuticals,into,2020-03-18,2021-03-18,0.35306,,False
+2021-03-18,Industry,Chemicals,into,2020-03-18,2021-03-18,1.050901,,False
+2021-03-18,Industry,Rubber & plastics,into,2020-03-18,2021-03-18,1.132257,,False
+2021-03-18,Industry,Textiles,into,2020-03-18,2021-03-18,1.763417,,False
+2021-03-18,Industry,Construction materials,into,2020-03-18,2021-03-18,1.36713,,False
+2021-03-18,Industry,Construction,into,2020-03-18,2021-03-18,1.74035,,False
+2021-03-18,Industry,Steel,into,2020-03-18,2021-03-18,1.885055,,False
+2021-03-18,Industry,Fabricated products,into,2020-03-18,2021-03-18,2.827519,,False
+2021-03-18,Industry,Machinery,into,2020-03-18,2021-03-18,1.401103,,False
+2021-03-18,Industry,Electrical equipment,into,2020-03-18,2021-03-18,1.505882,,False
+2021-03-18,Industry,Autos & trucks,into,2020-03-18,2021-03-18,3.973338,,False
+2021-03-18,Industry,Aircraft,into,2020-03-18,2021-03-18,1.053962,,False
+2021-03-18,Industry,Ships & railroad equipment,into,2020-03-18,2021-03-18,0.70042,,False
+2021-03-18,Industry,Defense,into,2020-03-18,2021-03-18,0.190173,,False
+2021-03-18,Industry,Precious metals,into,2020-03-18,2021-03-18,0.637748,,False
+2021-03-18,Industry,Industrial metal mining,into,2020-03-18,2021-03-18,2.255567,,False
+2021-03-18,Industry,Coal,into,2020-03-18,2021-03-18,0.452275,,False
+2021-03-18,Industry,Oil & gas,into,2020-03-18,2021-03-18,1.241418,,False
+2021-03-18,Industry,Utilities,into,2020-03-18,2021-03-18,0.220713,,False
+2021-03-18,Industry,Communication,into,2020-03-18,2021-03-18,0.529038,,False
+2021-03-18,Industry,Personal services,into,2020-03-18,2021-03-18,0.929406,,False
+2021-03-18,Industry,Business services,into,2020-03-18,2021-03-18,1.027971,,False
+2021-03-18,Industry,Computer hardware,into,2020-03-18,2021-03-18,0.720271,,False
+2021-03-18,Industry,Software,into,2020-03-18,2021-03-18,0.804296,,False
+2021-03-18,Industry,Electronic equipment & chips,into,2020-03-18,2021-03-18,0.978481,,False
+2021-03-18,Industry,Measuring & control equipment,into,2020-03-18,2021-03-18,0.773468,,False
+2021-03-18,Industry,Business supplies,into,2020-03-18,2021-03-18,0.418118,,False
+2021-03-18,Industry,Shipping containers,into,2020-03-18,2021-03-18,0.601736,,False
+2021-03-18,Industry,Transportation,into,2020-03-18,2021-03-18,1.131429,,False
+2021-03-18,Industry,Wholesale,into,2020-03-18,2021-03-18,0.919329,,False
+2021-03-18,Industry,Retail,into,2020-03-18,2021-03-18,0.63174,,False
+2021-03-18,Industry,Restaurants & hotels,into,2020-03-18,2021-03-18,1.062592,,False
+2021-03-18,Industry,Banking,into,2020-03-18,2021-03-18,0.885904,,False
+2021-03-18,Industry,Insurance,into,2020-03-18,2021-03-18,0.712772,,False
+2021-03-18,Industry,Real estate,into,2020-03-18,2021-03-18,1.55253,,False
+2021-03-18,Industry,Trading & asset management,into,2020-03-18,2021-03-18,1.032429,,False
+2021-03-18,Industry,Other,into,2020-03-18,2021-03-18,0.594395,,False
+2021-03-18,Factor,Market minus T-bills,into,2020-03-18,2021-03-18,0.775329,,False
+2021-03-18,Factor,Size: small minus big,into,2020-03-18,2021-03-18,0.464631,,False
+2021-03-18,Factor,Value minus growth,into,2020-03-18,2021-03-18,0.078594,,False
+2021-03-18,Factor,Profitability: robust minus weak,into,2020-03-18,2021-03-18,-0.001173,,False
+2021-03-18,Factor,Investment: conservative minus aggressive,into,2020-03-18,2021-03-18,-0.023816,,False
+2021-03-18,Factor,Momentum: winners minus losers,into,2020-03-18,2021-03-18,-0.309308,,False
+2021-03-18,Theme,Speculative growth (ARKK),into,2020-03-18,2021-03-18,2.516605,,False
+2021-03-18,Theme,Bitcoin,into,2020-03-18,2021-03-18,10.04507,,False
+2021-03-18,Theme,Crude oil,into,2020-03-18,2021-03-18,1.945508,,False
+2021-03-18,Theme,US dollar index,into,2020-03-18,2021-03-18,-0.092032,,False
+2021-03-18,Theme,Emerging markets (EEM),into,2020-03-18,2021-03-18,0.757379,,False
+2021-03-18,Theme,Gold,into,2020-03-18,2021-03-18,0.172748,,False
+2021-03-18,Theme,Clean energy (ICLN),into,2020-03-18,2021-03-18,1.691861,,False
+2021-03-18,Theme,Software (IGV),into,2020-03-18,2021-03-18,0.774125,,False
+2021-03-18,Theme,Regional banks (KRE),into,2020-03-18,2021-03-18,1.323479,,False
+2021-03-18,Theme,Long Treasuries (TLT),into,2020-03-18,2021-03-18,-0.059205,,False
+2021-03-18,Theme,REITs (VNQ),into,2020-03-18,2021-03-18,0.515718,,False
+2021-03-18,Theme,Homebuilders (XHB),into,2020-03-18,2021-03-18,1.641678,,False
+2021-03-18,Theme,Banks (KBW Bank),into,2020-03-18,2021-03-18,1.030962,,False
+2021-03-18,Theme,Transports (Dow Transports),into,2020-03-18,2021-03-18,1.029429,,False
+2021-03-18,Theme,Utilities (Dow Utilities),into,2020-03-18,2021-03-18,0.147548,,False
+2021-03-18,Theme,Biotech (Nasdaq Biotech),into,2020-03-18,2021-03-18,0.555352,,False
+2021-03-18,Theme,Nasdaq-100,into,2020-03-18,2021-03-18,0.782414,,False
+2021-03-18,Theme,Small caps (Russell 2000),into,2020-03-18,2021-03-18,1.287814,,False
+2021-03-18,Theme,Semiconductors (PHLX SOX),into,2020-03-18,2021-03-18,1.312813,,False
+2021-03-18,Theme,Gold & silver miners (XAU),into,2020-03-18,2021-03-18,0.923349,,False
+2021-03-18,Benchmark,S&P 500 index,out,2021-03-18,2022-03-17,0.126731,,False
+2021-03-18,Benchmark,Average S&P 500 member,out,2021-03-18,2022-03-17,0.145322,489.0,False
+2021-03-18,Sector,Communication Services,out,2021-03-18,2022-03-17,-0.060656,20.0,False
+2021-03-18,Sector,Consumer Discretionary,out,2021-03-18,2022-03-17,-0.008338,47.0,False
+2021-03-18,Sector,Consumer Staples,out,2021-03-18,2022-03-17,0.153922,32.0,False
+2021-03-18,Sector,Energy,out,2021-03-18,2022-03-17,0.651098,21.0,False
+2021-03-18,Sector,Financials,out,2021-03-18,2022-03-17,0.129255,74.0,False
+2021-03-18,Sector,Health Care,out,2021-03-18,2022-03-17,0.181123,58.0,False
+2021-03-18,Sector,Industrials,out,2021-03-18,2022-03-17,0.072567,79.0,False
+2021-03-18,Sector,Information Technology,out,2021-03-18,2022-03-17,0.150225,74.0,False
+2021-03-18,Sector,Materials,out,2021-03-18,2022-03-17,0.192641,24.0,False
+2021-03-18,Sector,Real Estate,out,2021-03-18,2022-03-17,0.235763,30.0,False
+2021-03-18,Sector,Utilities,out,2021-03-18,2022-03-17,0.18177,30.0,False
+2021-03-18,Industry,Agriculture,out,2021-03-18,2022-03-17,0.174143,,False
+2021-03-18,Industry,Food products,out,2021-03-18,2022-03-17,0.068287,,False
+2021-03-18,Industry,Candy & soda,out,2021-03-18,2022-03-17,0.164238,,False
+2021-03-18,Industry,Beer & liquor,out,2021-03-18,2022-03-17,0.12566,,False
+2021-03-18,Industry,Tobacco,out,2021-03-18,2022-03-17,0.087014,,False
+2021-03-18,Industry,Recreation,out,2021-03-18,2022-03-17,-0.437035,,False
+2021-03-18,Industry,Entertainment,out,2021-03-18,2022-03-17,-0.251056,,False
+2021-03-18,Industry,Printing & publishing,out,2021-03-18,2022-03-17,0.009012,,False
+2021-03-18,Industry,Consumer goods,out,2021-03-18,2022-03-17,0.059013,,False
+2021-03-18,Industry,Apparel,out,2021-03-18,2022-03-17,-0.122155,,False
+2021-03-18,Industry,Healthcare services,out,2021-03-18,2022-03-17,-0.109259,,False
+2021-03-18,Industry,Medical equipment,out,2021-03-18,2022-03-17,0.056627,,False
+2021-03-18,Industry,Pharmaceuticals,out,2021-03-18,2022-03-17,0.077648,,False
+2021-03-18,Industry,Chemicals,out,2021-03-18,2022-03-17,0.031092,,False
+2021-03-18,Industry,Rubber & plastics,out,2021-03-18,2022-03-17,0.226339,,False
+2021-03-18,Industry,Textiles,out,2021-03-18,2022-03-17,-0.170703,,False
+2021-03-18,Industry,Construction materials,out,2021-03-18,2022-03-17,0.057776,,False
+2021-03-18,Industry,Construction,out,2021-03-18,2022-03-17,0.048017,,False
+2021-03-18,Industry,Steel,out,2021-03-18,2022-03-17,0.575906,,False
+2021-03-18,Industry,Fabricated products,out,2021-03-18,2022-03-17,0.100213,,False
+2021-03-18,Industry,Machinery,out,2021-03-18,2022-03-17,0.010537,,False
+2021-03-18,Industry,Electrical equipment,out,2021-03-18,2022-03-17,-0.061252,,False
+2021-03-18,Industry,Autos & trucks,out,2021-03-18,2022-03-17,0.189383,,False
+2021-03-18,Industry,Aircraft,out,2021-03-18,2022-03-17,0.05259,,False
+2021-03-18,Industry,Ships & railroad equipment,out,2021-03-18,2022-03-17,0.125442,,False
+2021-03-18,Industry,Defense,out,2021-03-18,2022-03-17,0.179658,,False
+2021-03-18,Industry,Precious metals,out,2021-03-18,2022-03-17,0.14712,,False
+2021-03-18,Industry,Industrial metal mining,out,2021-03-18,2022-03-17,0.191173,,False
+2021-03-18,Industry,Coal,out,2021-03-18,2022-03-17,2.348669,,False
+2021-03-18,Industry,Oil & gas,out,2021-03-18,2022-03-17,0.619834,,False
+2021-03-18,Industry,Utilities,out,2021-03-18,2022-03-17,0.203192,,False
+2021-03-18,Industry,Communication,out,2021-03-18,2022-03-17,-0.1578,,False
+2021-03-18,Industry,Personal services,out,2021-03-18,2022-03-17,0.086452,,False
+2021-03-18,Industry,Business services,out,2021-03-18,2022-03-17,-0.139298,,False
+2021-03-18,Industry,Computer hardware,out,2021-03-18,2022-03-17,0.195273,,False
+2021-03-18,Industry,Software,out,2021-03-18,2022-03-17,0.056106,,False
+2021-03-18,Industry,Electronic equipment & chips,out,2021-03-18,2022-03-17,0.279354,,False
+2021-03-18,Industry,Measuring & control equipment,out,2021-03-18,2022-03-17,0.148695,,False
+2021-03-18,Industry,Business supplies,out,2021-03-18,2022-03-17,-0.131889,,False
+2021-03-18,Industry,Shipping containers,out,2021-03-18,2022-03-17,0.100226,,False
+2021-03-18,Industry,Transportation,out,2021-03-18,2022-03-17,0.028818,,False
+2021-03-18,Industry,Wholesale,out,2021-03-18,2022-03-17,0.188325,,False
+2021-03-18,Industry,Retail,out,2021-03-18,2022-03-17,0.096708,,False
+2021-03-18,Industry,Restaurants & hotels,out,2021-03-18,2022-03-17,-0.000494,,False
+2021-03-18,Industry,Banking,out,2021-03-18,2022-03-17,0.027809,,False
+2021-03-18,Industry,Insurance,out,2021-03-18,2022-03-17,0.229366,,False
+2021-03-18,Industry,Real estate,out,2021-03-18,2022-03-17,0.025577,,False
+2021-03-18,Industry,Trading & asset management,out,2021-03-18,2022-03-17,0.167227,,False
+2021-03-18,Industry,Other,out,2021-03-18,2022-03-17,0.192757,,False
+2021-03-18,Factor,Market minus T-bills,out,2021-03-18,2022-03-17,0.0867,,False
+2021-03-18,Factor,Size: small minus big,out,2021-03-18,2022-03-17,-0.137088,,False
+2021-03-18,Factor,Value minus growth,out,2021-03-18,2022-03-17,0.187317,,False
+2021-03-18,Factor,Profitability: robust minus weak,out,2021-03-18,2022-03-17,0.209284,,False
+2021-03-18,Factor,Investment: conservative minus aggressive,out,2021-03-18,2022-03-17,0.167833,,False
+2021-03-18,Factor,Momentum: winners minus losers,out,2021-03-18,2022-03-17,0.072489,,False
+2021-03-18,Theme,Speculative growth (ARKK),out,2021-03-18,2022-03-17,-0.471562,,False
+2021-03-18,Theme,Bitcoin,out,2021-03-18,2022-03-17,-0.29222,,False
+2021-03-18,Theme,Crude oil,out,2021-03-18,2022-03-17,0.716333,,False
+2021-03-18,Theme,US dollar index,out,2021-03-18,2022-03-17,0.067066,,False
+2021-03-18,Theme,Emerging markets (EEM),out,2021-03-18,2022-03-17,-0.146698,,False
+2021-03-18,Theme,Gold,out,2021-03-18,2022-03-17,0.121616,,False
+2021-03-18,Theme,Clean energy (ICLN),out,2021-03-18,2022-03-17,-0.062481,,False
+2021-03-18,Theme,Software (IGV),out,2021-03-18,2022-03-17,-0.010307,,False
+2021-03-18,Theme,Regional banks (KRE),out,2021-03-18,2022-03-17,0.04902,,False
+2021-03-18,Theme,Long Treasuries (TLT),out,2021-03-18,2022-03-17,-6.9e-05,,False
+2021-03-18,Theme,REITs (VNQ),out,2021-03-18,2022-03-17,0.193272,,False
+2021-03-18,Theme,Homebuilders (XHB),out,2021-03-18,2022-03-17,0.062326,,False
+2021-03-18,Theme,Banks (KBW Bank),out,2021-03-18,2022-03-17,0.055384,,False
+2021-03-18,Theme,Transports (Dow Transports),out,2021-03-18,2022-03-17,0.172137,,False
+2021-03-18,Theme,Utilities (Dow Utilities),out,2021-03-18,2022-03-17,0.171152,,False
+2021-03-18,Theme,Biotech (Nasdaq Biotech),out,2021-03-18,2022-03-17,-0.145394,,False
+2021-03-18,Theme,Nasdaq-100,out,2021-03-18,2022-03-17,0.103952,,False
+2021-03-18,Theme,Small caps (Russell 2000),out,2021-03-18,2022-03-17,-0.089333,,False
+2021-03-18,Theme,Semiconductors (PHLX SOX),out,2021-03-18,2022-03-17,0.130478,,False
+2021-03-18,Theme,Gold & silver miners (XAU),out,2021-03-18,2022-03-17,0.110993,,False
+2026-06-03,Benchmark,S&P 500 index,into,2025-06-02,2026-06-03,0.272533,,False
+2026-06-03,Benchmark,Average S&P 500 member,into,2025-06-02,2026-06-03,0.476606,499.0,False
+2026-06-03,Sector,Communication Services,into,2025-06-02,2026-06-03,0.350157,22.0,False
+2026-06-03,Sector,Consumer Discretionary,into,2025-06-02,2026-06-03,0.106594,47.0,False
+2026-06-03,Sector,Consumer Staples,into,2025-06-02,2026-06-03,0.061988,32.0,False
+2026-06-03,Sector,Energy,into,2025-06-02,2026-06-03,0.507245,21.0,False
+2026-06-03,Sector,Financials,into,2025-06-02,2026-06-03,0.065884,76.0,False
+2026-06-03,Sector,Health Care,into,2025-06-02,2026-06-03,0.108502,60.0,False
+2026-06-03,Sector,Industrials,into,2025-06-02,2026-06-03,0.462533,81.0,False
+2026-06-03,Sector,Information Technology,into,2025-06-02,2026-06-03,2.016544,75.0,False
+2026-06-03,Sector,Materials,into,2025-06-02,2026-06-03,0.284915,24.0,False
+2026-06-03,Sector,Real Estate,into,2025-06-02,2026-06-03,0.062512,30.0,False
+2026-06-03,Sector,Utilities,into,2025-06-02,2026-06-03,0.114212,31.0,False
+2026-06-03,Industry,Agriculture,into,2025-06-02,2026-06-03,0.073323,,False
+2026-06-03,Industry,Food products,into,2025-06-02,2026-06-03,-0.089015,,False
+2026-06-03,Industry,Candy & soda,into,2025-06-02,2026-06-03,0.170367,,False
+2026-06-03,Industry,Beer & liquor,into,2025-06-02,2026-06-03,0.029801,,False
+2026-06-03,Industry,Tobacco,into,2025-06-02,2026-06-03,0.060531,,False
+2026-06-03,Industry,Recreation,into,2025-06-02,2026-06-03,0.234809,,False
+2026-06-03,Industry,Entertainment,into,2025-06-02,2026-06-03,-0.212745,,False
+2026-06-03,Industry,Printing & publishing,into,2025-06-02,2026-06-03,0.119174,,False
+2026-06-03,Industry,Consumer goods,into,2025-06-02,2026-06-03,-0.119618,,False
+2026-06-03,Industry,Apparel,into,2025-06-02,2026-06-03,-0.084904,,False
+2026-06-03,Industry,Healthcare services,into,2025-06-02,2026-06-03,0.161369,,False
+2026-06-03,Industry,Medical equipment,into,2025-06-02,2026-06-03,-0.243798,,False
+2026-06-03,Industry,Pharmaceuticals,into,2025-06-02,2026-06-03,0.342752,,False
+2026-06-03,Industry,Chemicals,into,2025-06-02,2026-06-03,0.143084,,False
+2026-06-03,Industry,Rubber & plastics,into,2025-06-02,2026-06-03,0.284435,,False
+2026-06-03,Industry,Textiles,into,2025-06-02,2026-06-03,0.097797,,False
+2026-06-03,Industry,Construction materials,into,2025-06-02,2026-06-03,0.158545,,False
+2026-06-03,Industry,Construction,into,2025-06-02,2026-06-03,0.686435,,False
+2026-06-03,Industry,Steel,into,2025-06-02,2026-06-03,1.089631,,False
+2026-06-03,Industry,Fabricated products,into,2025-06-02,2026-06-03,0.457126,,False
+2026-06-03,Industry,Machinery,into,2025-06-02,2026-06-03,0.97996,,False
+2026-06-03,Industry,Electrical equipment,into,2025-06-02,2026-06-03,1.19202,,False
+2026-06-03,Industry,Autos & trucks,into,2025-06-02,2026-06-03,0.281554,,False
+2026-06-03,Industry,Aircraft,into,2025-06-02,2026-06-03,0.220733,,False
+2026-06-03,Industry,Ships & railroad equipment,into,2025-06-02,2026-06-03,0.296914,,False
+2026-06-03,Industry,Defense,into,2025-06-02,2026-06-03,0.182532,,False
+2026-06-03,Industry,Precious metals,into,2025-06-02,2026-06-03,1.030028,,False
+2026-06-03,Industry,Industrial metal mining,into,2025-06-02,2026-06-03,0.722876,,False
+2026-06-03,Industry,Coal,into,2025-06-02,2026-06-03,0.901143,,False
+2026-06-03,Industry,Oil & gas,into,2025-06-02,2026-06-03,0.485314,,False
+2026-06-03,Industry,Utilities,into,2025-06-02,2026-06-03,0.116215,,False
+2026-06-03,Industry,Communication,into,2025-06-02,2026-06-03,-0.037242,,False
+2026-06-03,Industry,Personal services,into,2025-06-02,2026-06-03,-0.196337,,False
+2026-06-03,Industry,Business services,into,2025-06-02,2026-06-03,-0.178692,,False
+2026-06-03,Industry,Computer hardware,into,2025-06-02,2026-06-03,1.447489,,False
+2026-06-03,Industry,Software,into,2025-06-02,2026-06-03,0.149289,,False
+2026-06-03,Industry,Electronic equipment & chips,into,2025-06-02,2026-06-03,0.897963,,False
+2026-06-03,Industry,Measuring & control equipment,into,2025-06-02,2026-06-03,0.564407,,False
+2026-06-03,Industry,Business supplies,into,2025-06-02,2026-06-03,-0.187738,,False
+2026-06-03,Industry,Shipping containers,into,2025-06-02,2026-06-03,-0.012147,,False
+2026-06-03,Industry,Transportation,into,2025-06-02,2026-06-03,0.190986,,False
+2026-06-03,Industry,Wholesale,into,2025-06-02,2026-06-03,0.073654,,False
+2026-06-03,Industry,Retail,into,2025-06-02,2026-06-03,0.107863,,False
+2026-06-03,Industry,Restaurants & hotels,into,2025-06-02,2026-06-03,0.005305,,False
+2026-06-03,Industry,Banking,into,2025-06-02,2026-06-03,0.144464,,False
+2026-06-03,Industry,Insurance,into,2025-06-02,2026-06-03,-0.064137,,False
+2026-06-03,Industry,Real estate,into,2025-06-02,2026-06-03,0.150111,,False
+2026-06-03,Industry,Trading & asset management,into,2025-06-02,2026-06-03,0.165275,,False
+2026-06-03,Industry,Other,into,2025-06-02,2026-06-03,-0.030963,,False
+2026-06-03,Factor,Market minus T-bills,into,2025-06-02,2026-06-03,0.237418,,False
+2026-06-03,Factor,Size: small minus big,into,2025-06-02,2026-06-03,0.044096,,False
+2026-06-03,Factor,Value minus growth,into,2025-06-02,2026-06-03,0.113025,,False
+2026-06-03,Factor,Profitability: robust minus weak,into,2025-06-02,2026-06-03,-0.186884,,False
+2026-06-03,Factor,Investment: conservative minus aggressive,into,2025-06-02,2026-06-03,-0.011006,,False
+2026-06-03,Factor,Momentum: winners minus losers,into,2025-06-02,2026-06-03,0.242148,,False
+2026-06-03,Theme,Speculative growth (ARKK),into,2025-06-02,2026-06-03,0.368108,,False
+2026-06-03,Theme,Bitcoin,into,2025-06-02,2026-06-03,-0.395415,,False
+2026-06-03,Theme,Crude oil,into,2025-06-02,2026-06-03,0.535828,,False
+2026-06-03,Theme,US dollar index,into,2025-06-02,2026-06-03,0.008409,,False
+2026-06-03,Theme,Emerging markets (EEM),into,2025-06-02,2026-06-03,0.561781,,False
+2026-06-03,Theme,Gold,into,2025-06-02,2026-06-03,0.314877,,False
+2026-06-03,Theme,Clean energy (ICLN),into,2025-06-02,2026-06-03,0.867927,,False
+2026-06-03,Theme,Software (IGV),into,2025-06-02,2026-06-03,-0.035982,,False
+2026-06-03,Theme,Regional banks (KRE),into,2025-06-02,2026-06-03,0.232771,,False
+2026-06-03,Theme,Long Treasuries (TLT),into,2025-06-02,2026-06-03,0.047451,,False
+2026-06-03,Theme,REITs (VNQ),into,2025-06-02,2026-06-03,0.097547,,False
+2026-06-03,Theme,Homebuilders (XHB),into,2025-06-02,2026-06-03,0.124919,,False
+2026-06-03,Theme,Banks (KBW Bank),into,2025-06-02,2026-06-03,0.329274,,False
+2026-06-03,Theme,Transports (Dow Transports),into,2025-06-02,2026-06-03,0.469559,,False
+2026-06-03,Theme,Utilities (Dow Utilities),into,2025-06-02,2026-06-03,0.048981,,False
+2026-06-03,Theme,Biotech (Nasdaq Biotech),into,2025-06-02,2026-06-03,0.400917,,False
+2026-06-03,Theme,Nasdaq-100,into,2025-06-02,2026-06-03,0.422464,,False
+2026-06-03,Theme,Small caps (Russell 2000),into,2025-06-02,2026-06-03,0.397723,,False
+2026-06-03,Theme,Semiconductors (PHLX SOX),into,2025-06-02,2026-06-03,1.879695,,False
+2026-06-03,Theme,Gold & silver miners (XAU),into,2025-06-02,2026-06-03,0.755232,,False
+2026-06-03,Benchmark,S&P 500 index,out,2026-06-03,2026-11-27,-0.033916,,True
+2026-06-03,Benchmark,Average S&P 500 member,out,2026-06-03,2026-11-27,0.06132,501.0,True
+2026-06-03,Sector,Communication Services,out,2026-06-03,2026-11-27,-0.04338,22.0,True
+2026-06-03,Sector,Consumer Discretionary,out,2026-06-03,2026-11-27,0.063298,47.0,True
+2026-06-03,Sector,Consumer Staples,out,2026-06-03,2026-11-27,0.139954,32.0,True
+2026-06-03,Sector,Energy,out,2026-06-03,2026-11-27,0.02045,21.0,True
+2026-06-03,Sector,Financials,out,2026-06-03,2026-11-27,0.142251,76.0,True
+2026-06-03,Sector,Health Care,out,2026-06-03,2026-11-27,0.320765,60.0,True
+2026-06-03,Sector,Industrials,out,2026-06-03,2026-11-27,0.018433,82.0,True
+2026-06-03,Sector,Information Technology,out,2026-06-03,2026-11-27,-0.124597,76.0,True
+2026-06-03,Sector,Materials,out,2026-06-03,2026-11-27,0.02354,24.0,True
+2026-06-03,Sector,Real Estate,out,2026-06-03,2026-11-27,0.018195,30.0,True
+2026-06-03,Sector,Utilities,out,2026-06-03,2026-11-27,0.018797,31.0,True
+2026-06-03,Industry,Agriculture,out,2026-06-03,2026-09-30,-0.011571,,True
+2026-06-03,Industry,Food products,out,2026-06-03,2026-09-30,-0.035088,,True
+2026-06-03,Industry,Candy & soda,out,2026-06-03,2026-09-30,0.064235,,True
+2026-06-03,Industry,Beer & liquor,out,2026-06-03,2026-09-30,-0.074177,,True
+2026-06-03,Industry,Tobacco,out,2026-06-03,2026-09-30,0.060101,,True
+2026-06-03,Industry,Recreation,out,2026-06-03,2026-09-30,-0.015555,,True
+2026-06-03,Industry,Entertainment,out,2026-06-03,2026-09-30,-0.121049,,True
+2026-06-03,Industry,Printing & publishing,out,2026-06-03,2026-09-30,-0.024343,,True
+2026-06-03,Industry,Consumer goods,out,2026-06-03,2026-09-30,0.049781,,True
+2026-06-03,Industry,Apparel,out,2026-06-03,2026-09-30,-0.15315,,True
+2026-06-03,Industry,Healthcare services,out,2026-06-03,2026-09-30,0.171089,,True
+2026-06-03,Industry,Medical equipment,out,2026-06-03,2026-09-30,0.056629,,True
+2026-06-03,Industry,Pharmaceuticals,out,2026-06-03,2026-09-30,0.166262,,True
+2026-06-03,Industry,Chemicals,out,2026-06-03,2026-09-30,-0.058643,,True
+2026-06-03,Industry,Rubber & plastics,out,2026-06-03,2026-09-30,0.085952,,True
+2026-06-03,Industry,Textiles,out,2026-06-03,2026-09-30,0.145778,,True
+2026-06-03,Industry,Construction materials,out,2026-06-03,2026-09-30,0.031876,,True
+2026-06-03,Industry,Construction,out,2026-06-03,2026-09-30,-0.144665,,True
+2026-06-03,Industry,Steel,out,2026-06-03,2026-09-30,-0.316937,,True
+2026-06-03,Industry,Fabricated products,out,2026-06-03,2026-09-30,-0.123937,,True
+2026-06-03,Industry,Machinery,out,2026-06-03,2026-09-30,-0.048308,,True
+2026-06-03,Industry,Electrical equipment,out,2026-06-03,2026-09-30,-0.160472,,True
+2026-06-03,Industry,Autos & trucks,out,2026-06-03,2026-09-30,-0.155435,,True
+2026-06-03,Industry,Aircraft,out,2026-06-03,2026-09-30,-0.032179,,True
+2026-06-03,Industry,Ships & railroad equipment,out,2026-06-03,2026-09-30,0.041143,,True
+2026-06-03,Industry,Defense,out,2026-06-03,2026-09-30,-0.145475,,True
+2026-06-03,Industry,Precious metals,out,2026-06-03,2026-09-30,0.04559,,True
+2026-06-03,Industry,Industrial metal mining,out,2026-06-03,2026-09-30,-0.033795,,True
+2026-06-03,Industry,Coal,out,2026-06-03,2026-09-30,-0.18271,,True
+2026-06-03,Industry,Oil & gas,out,2026-06-03,2026-09-30,0.085114,,True
+2026-06-03,Industry,Utilities,out,2026-06-03,2026-09-30,-0.071391,,True
+2026-06-03,Industry,Communication,out,2026-06-03,2026-09-30,-0.019142,,True
+2026-06-03,Industry,Personal services,out,2026-06-03,2026-09-30,0.031856,,True
+2026-06-03,Industry,Business services,out,2026-06-03,2026-09-30,0.030353,,True
+2026-06-03,Industry,Computer hardware,out,2026-06-03,2026-09-30,-0.005601,,True
+2026-06-03,Industry,Software,out,2026-06-03,2026-09-30,0.061977,,True
+2026-06-03,Industry,Electronic equipment & chips,out,2026-06-03,2026-09-30,-0.006568,,True
+2026-06-03,Industry,Measuring & control equipment,out,2026-06-03,2026-09-30,0.102378,,True
+2026-06-03,Industry,Business supplies,out,2026-06-03,2026-09-30,0.032243,,True
+2026-06-03,Industry,Shipping containers,out,2026-06-03,2026-09-30,0.049312,,True
+2026-06-03,Industry,Transportation,out,2026-06-03,2026-09-30,-0.038179,,True
+2026-06-03,Industry,Wholesale,out,2026-06-03,2026-09-30,0.037898,,True
+2026-06-03,Industry,Retail,out,2026-06-03,2026-09-30,-0.033024,,True
+2026-06-03,Industry,Restaurants & hotels,out,2026-06-03,2026-09-30,-0.04043,,True
+2026-06-03,Industry,Banking,out,2026-06-03,2026-09-30,0.063995,,True
+2026-06-03,Industry,Insurance,out,2026-06-03,2026-09-30,0.055244,,True
+2026-06-03,Industry,Real estate,out,2026-06-03,2026-09-30,-0.026741,,True
+2026-06-03,Industry,Trading & asset management,out,2026-06-03,2026-09-30,0.002186,,True
+2026-06-03,Industry,Other,out,2026-06-03,2026-09-30,0.029232,,True
+2026-06-03,Factor,Market minus T-bills,out,2026-06-03,2026-09-30,0.001729,,True
+2026-06-03,Factor,Size: small minus big,out,2026-06-03,2026-09-30,0.000483,,True
+2026-06-03,Factor,Value minus growth,out,2026-06-03,2026-09-30,-0.006424,,True
+2026-06-03,Factor,Profitability: robust minus weak,out,2026-06-03,2026-09-30,-0.014305,,True
+2026-06-03,Factor,Investment: conservative minus aggressive,out,2026-06-03,2026-09-30,0.028567,,True
+2026-06-03,Factor,Momentum: winners minus losers,out,2026-06-03,2026-09-30,-0.07993,,True
+2026-06-03,Theme,Speculative growth (ARKK),out,2026-06-03,2026-11-27,-0.110798,,True
+2026-06-03,Theme,Bitcoin,out,2026-06-03,2026-11-27,-0.064798,,True
+2026-06-03,Theme,Crude oil,out,2026-06-03,2026-11-27,-0.134764,,True
+2026-06-03,Theme,US dollar index,out,2026-06-03,2026-11-27,0.045012,,True
+2026-06-03,Theme,Emerging markets (EEM),out,2026-06-03,2026-11-27,-0.164731,,True
+2026-06-03,Theme,Gold,out,2026-06-03,2026-11-27,-0.185207,,True
+2026-06-03,Theme,Clean energy (ICLN),out,2026-06-03,2026-11-27,-0.359481,,True
+2026-06-03,Theme,Software (IGV),out,2026-06-03,2026-11-27,-0.026464,,True
+2026-06-03,Theme,Regional banks (KRE),out,2026-06-03,2026-11-27,0.048386,,True
+2026-06-03,Theme,Long Treasuries (TLT),out,2026-06-03,2026-11-27,-0.028354,,True
+2026-06-03,Theme,REITs (VNQ),out,2026-06-03,2026-11-27,0.037287,,True
+2026-06-03,Theme,Homebuilders (XHB),out,2026-06-03,2026-11-27,0.01315,,True
+2026-06-03,Theme,Banks (KBW Bank),out,2026-06-03,2026-11-27,-0.01915,,True
+2026-06-03,Theme,Transports (Dow Transports),out,2026-06-03,2026-11-27,-0.046463,,True
+2026-06-03,Theme,Utilities (Dow Utilities),out,2026-06-03,2026-11-27,0.018826,,True
+2026-06-03,Theme,Biotech (Nasdaq Biotech),out,2026-06-03,2026-11-27,0.28115,,True
+2026-06-03,Theme,Nasdaq-100,out,2026-06-03,2026-11-27,-0.125767,,True
+2026-06-03,Theme,Small caps (Russell 2000),out,2026-06-03,2026-11-27,-0.049494,,True
+2026-06-03,Theme,Semiconductors (PHLX SOX),out,2026-06-03,2026-11-27,-0.339891,,True
+2026-06-03,Theme,Gold & silver miners (XAU),out,2026-06-03,2026-11-27,-0.118843,,True

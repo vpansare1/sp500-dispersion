@@ -437,6 +437,9 @@ def reversal_stats(res: pd.DataFrame, peak, family: str, k: int = 3,
 INTO_COLOR = "#257de0"   # categorical slot 1: into the peak
 OUT_COLOR = "#f47230"    # categorical slot 2: after the peak
 WINDOW_LABEL = {"into": "Into the peak", "out": "After the peak"}
+RETURN_HEAD = (f'Return: <span class="sw" style="background:{INTO_COLOR}"></span>'
+               f'into the peak <span class="sw" style="background:{OUT_COLOR}">'
+               f'</span>after the peak')
 
 CSS = dl._INDEX_CSS + """
 .spike h2{font-size:17px}
@@ -464,7 +467,9 @@ table.rk tr.grp td{background:#f3f5f8;font-weight:600;font-size:12px;
   color:#333;padding:5px 8px;border-bottom:1px solid #e2e6eb}
 table.rk td.role{color:#555;white-space:nowrap;width:120px}
 .bar{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.track{position:relative;width:110px;height:12px;flex:none}
+.bars{display:flex;flex-direction:column;gap:3px}
+.wl{width:34px;color:#888;font-size:11px;flex:none}
+.track{position:relative;width:220px;height:12px;flex:none}
 .track .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:#9a9a9a}
 .track .fill{position:absolute;top:1px;height:10px;border-radius:2px}
 .val{font-variant-numeric:tabular-nums;min-width:52px;color:#222}
@@ -474,9 +479,10 @@ table.rk td.role{color:#555;white-space:nowrap;width:120px}
 .fam .note{margin:0 4px 6px}
 .pair{display:grid;grid-template-columns:1fr;gap:12px}
 .pair .cap{font-size:13px;font-weight:600;margin:4px 4px 4px}
-.pair .cap .sw{display:inline-block;width:10px;height:10px;border-radius:2px;
-  margin-right:6px;vertical-align:0}
-table.rk{min-width:560px;max-width:880px}
+.pair .cap .sw,table.rk th .sw{display:inline-block;width:10px;height:10px;
+  border-radius:2px;margin:0 5px 0 8px;vertical-align:0}
+.pair .cap .sw{margin-left:0}
+table.rk{min-width:560px;max-width:820px}
 .pair>div,.cards>div{min-width:0}  /* let grid cells shrink; tables scroll */
 .cards{display:grid;grid-template-columns:1fr;gap:4px}
 .card{border-top:1px solid #e6e6e6;padding:10px 0 4px}
@@ -549,7 +555,7 @@ def _scale(values) -> tuple[float, float]:
 
 
 def _bar(v: float, scale: tuple[float, float], color: str, tip: str = "",
-         rank: str = "") -> str:
+         rank: str = "", label: str = "") -> str:
     """Inline diverging bar on a shared scale, with its value (and optional
     rank in the other window) beside it."""
     lo, hi = scale
@@ -563,7 +569,8 @@ def _bar(v: float, scale: tuple[float, float], color: str, tip: str = "",
                 f'background:{color}"></span>')
     title = f' title="{html.escape(tip)}"' if tip else ""
     rk = f' <span class="rnk">{rank}</span>' if rank else ""
-    return (f'<div class="bar"{title}><span class="track">{fill}'
+    wl = f'<span class="wl">{label}</span>' if label else ""
+    return (f'<div class="bar"{title}>{wl}<span class="track">{fill}'
             f'<span class="zero" style="left:{z:.1f}%"></span></span>'
             f'<span class="val">{"n/a" if pd.isna(v) else _pct(v)}</span>{rk}</div>')
 
@@ -593,34 +600,34 @@ def _ranked_table(res, peak, family: str, by: str, k: int, col: str,
         blocks = [(f"Best {k}", list(order.index[:k])),
                   (f"Worst {k}", list(order.index[-k:]))]
 
-    def cell(g, w):
-        v = (into if w == "into" else out).get(g, np.nan)
-        color = INTO_COLOR if w == "into" else OUT_COLOR
-        rank = ""
-        if w == other and g in ranks[w].index:
-            rank = f"#{int(ranks[w][g])} of {n[w]}"
-        return _bar(v, scale, color, _tip(res, peak, family, w, g, col), rank)
+    def cell(g):
+        lines = []
+        for w in ("into", "out"):
+            v = (into if w == "into" else out).get(g, np.nan)
+            rank = ""
+            if w == other and g in ranks[w].index:
+                rank = f"#{int(ranks[w][g])} of {n[w]}"
+            lines.append(_bar(v, scale, INTO_COLOR if w == "into" else OUT_COLOR,
+                              _tip(res, peak, family, w, g, col), rank,
+                              "Into" if w == "into" else "After"))
+        return f'<div class="bars">{"".join(lines)}</div>'
 
     body = []
     for label, groups in blocks:
         if label:
-            body.append(f'<tr class="grp"><td colspan="4">{label} '
+            body.append(f'<tr class="grp"><td colspan="3">{label} '
                         f'{WINDOW_LABEL[by].lower()}</td></tr>')
         for g in groups:
             body.append(
                 f'<tr><td class="num">#{int(ranks[by][g])}</td>'
                 f'<td class="name">{html.escape(str(g))}</td>'
-                f'<td>{cell(g, "into")}</td><td>{cell(g, "out")}</td></tr>')
-    on = {"into": ' class="on"' if by == "into" else "",
-          "out": ' class="on"' if by == "out" else ""}
+                f'<td>{cell(g)}</td></tr>')
     color = INTO_COLOR if by == "into" else OUT_COLOR
     return (f'<div><div class="cap"><span class="sw" style="background:{color}">'
             f'</span>Ranked by return {WINDOW_LABEL[by].lower()}</div>'
             f'<div class="scroll"><table class="rk"><thead><tr><th></th>'
-            f'<th>{family}</th>'
-            f'<th{on["into"]}>Into the peak{" ↓" if by == "into" else ""}</th>'
-            f'<th{on["out"]}>After the peak{" ↓" if by == "out" else ""}</th>'
-            f'</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>')
+            f'<th>{family}</th><th>{RETURN_HEAD}</th></tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div></div>')
 
 
 def _family_block(res, peak, family: str, k: int, col: str) -> str:
@@ -698,19 +705,22 @@ def _summary_card(res, sp: dict, col: str, view: str) -> str:
             picks += [("Best after", out.idxmax()), ("Worst after", out.idxmin())]
         groups = [g for _, g in picks]
         scale = _scale(list(into.reindex(groups)) + list(out.reindex(groups)))
-        body.append(f'<tr class="grp"><td colspan="4">{PLURAL[fam]}</td></tr>')
+        body.append(f'<tr class="grp"><td colspan="3">{PLURAL[fam]}</td></tr>')
         for role, g in picks:
+            bars = (_bar(into.get(g, np.nan), scale, INTO_COLOR,
+                         _tip(res, peak, fam, "into", g, col), label="Into")
+                    + _bar(out.get(g, np.nan), scale, OUT_COLOR,
+                           _tip(res, peak, fam, "out", g, col), label="After"))
             body.append(
                 f'<tr><td class="role">{role}</td>'
                 f'<td class="name">{html.escape(str(g))}</td>'
-                f'<td>{_bar(into.get(g, np.nan), scale, INTO_COLOR, _tip(res, peak, fam, "into", g, col))}</td>'
-                f'<td>{_bar(out.get(g, np.nan), scale, OUT_COLOR, _tip(res, peak, fam, "out", g, col))}</td></tr>')
+                f'<td><div class="bars">{bars}</div></td></tr>')
     tag = '<span class="tag">partial</span>' if part else ""
     return (f'<div class="card"><h3><a href="#{view}-s{peak}">Spike peaking {peak}</a>'
             f'</h3><div class="sub">12M decile spread {sp["peak_value"]:.0%}{corr}'
             f'<br>Into {a1} → {b1} · after {a2} → {b2}{tag}</div>'
             f'<div class="scroll"><table class="rk"><thead><tr><th></th><th></th>'
-            f'<th>Into the peak</th><th>After the peak</th></tr></thead>'
+            f'<th>{RETURN_HEAD}</th></tr></thead>'
             f'<tbody>{"".join(body)}</tbody></table></div></div>')
 
 

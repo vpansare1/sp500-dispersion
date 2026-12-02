@@ -87,7 +87,7 @@ spike_peak,family,group,window,start,end,return,n,partial
 1995-09-11,Sector,Industrials,out,1995-09-11,1996-09-09,0.184308,52.0,False
 1995-09-11,Sector,Information Technology,out,1995-09-11,1996-09-09,-0.103985,38.0,False
 1995-09-11,Sector,Materials,out,1995-09-11,1996-09-09,0.159534,17.0,False
-1995-09-11,Sector,Real Estate,out,1995-09-11,1996-09-09,0.191488,15.0,False
+1995-09-11,Sector,Real Estate,out,1995-09-11,1996-09-09,0.191489,15.0,False
 1995-09-11,Sector,Utilities,out,1995-09-11,1996-09-09,0.116254,24.0,False
 1995-09-11,Industry,Agriculture,out,1995-09-11,1996-09-09,0.295854,,False
 1995-09-11,Industry,Food products,out,1995-09-11,1996-09-09,0.247988,,False
@@ -154,9 +154,9 @@ spike_peak,family,group,window,start,end,return,n,partial
 1995-09-11,Theme,Semiconductors (PHLX SOX),out,1995-09-11,1996-09-09,-0.464976,,False
 1995-09-11,Theme,Gold & silver miners (XAU),out,1995-09-11,1996-09-09,-0.051099,,False
 1998-07-20,Benchmark,S&P 500 index,into,1997-07-18,1998-07-20,0.293674,,False
-1998-07-20,Benchmark,Average S&P 500 member,into,1997-07-18,1998-07-20,0.316086,313.0,False
+1998-07-20,Benchmark,Average S&P 500 member,into,1997-07-18,1998-07-20,0.345742,314.0,False
 1998-07-20,Sector,Communication Services,into,1997-07-18,1998-07-20,0.512651,6.0,False
-1998-07-20,Sector,Consumer Discretionary,into,1997-07-18,1998-07-20,0.946582,25.0,False
+1998-07-20,Sector,Consumer Discretionary,into,1997-07-18,1998-07-20,1.280482,26.0,False
 1998-07-20,Sector,Consumer Staples,into,1997-07-18,1998-07-20,0.457194,26.0,False
 1998-07-20,Sector,Energy,into,1997-07-18,1998-07-20,0.029808,15.0,False
 1998-07-20,Sector,Financials,into,1997-07-18,1998-07-20,0.469412,47.0,False
@@ -231,9 +231,9 @@ spike_peak,family,group,window,start,end,return,n,partial
 1998-07-20,Theme,Semiconductors (PHLX SOX),into,1997-07-18,1998-07-20,-0.26341,,False
 1998-07-20,Theme,Gold & silver miners (XAU),into,1997-07-18,1998-07-20,-0.264188,,False
 1998-07-20,Benchmark,S&P 500 index,out,1998-07-20,1999-07-20,0.162993,,False
-1998-07-20,Benchmark,Average S&P 500 member,out,1998-07-20,1999-07-20,0.189085,328.0,False
+1998-07-20,Benchmark,Average S&P 500 member,out,1998-07-20,1999-07-20,0.193437,329.0,False
 1998-07-20,Sector,Communication Services,out,1998-07-20,1999-07-20,0.319884,6.0,False
-1998-07-20,Sector,Consumer Discretionary,out,1998-07-20,1999-07-20,0.118779,27.0,False
+1998-07-20,Sector,Consumer Discretionary,out,1998-07-20,1999-07-20,0.172427,28.0,False
 1998-07-20,Sector,Consumer Staples,out,1998-07-20,1999-07-20,0.106831,26.0,False
 1998-07-20,Sector,Energy,out,1998-07-20,1999-07-20,0.110873,15.0,False
 1998-07-20,Sector,Financials,out,1998-07-20,1999-07-20,0.048656,47.0,False
@@ -308,9 +308,9 @@ spike_peak,family,group,window,start,end,return,n,partial
 1998-07-20,Theme,Semiconductors (PHLX SOX),out,1998-07-20,1999-07-20,0.885002,,False
 1998-07-20,Theme,Gold & silver miners (XAU),out,1998-07-20,1999-07-20,-0.171613,,False
 2000-02-29,Benchmark,S&P 500 index,into,1999-03-02,2000-02-29,0.11499,,False
-2000-02-29,Benchmark,Average S&P 500 member,into,1999-03-02,2000-02-29,0.363451,331.0,False
-2000-02-29,Sector,Communication Services,into,1999-03-02,2000-02-29,0.094121,6.0,False
-2000-02-29,Sector,Consumer Discretionary,into,1999-03-02,2000-02-29,-0.166459,28.0,False
+2000-02-29,Benchmark,Average S&P 500 member,into,1999-03-02,2000-02-29,0.362765,332.0,False
+2000-02-29,Sector,Communication Services,into,1999-03-02,2000-02-29,0.09412,6.0,False
+2000-02-29,Sector,Consumer Discretionary,into,1999-03-02,2000-02-29,-0.156047,29.0,False
 2000-02-29,Sector,Consumer Staples,into,1999-03-02,2000-02-29,-0.125908,26.0,False
 2000-02-29,Sector,Energy,into,1999-03-02,2000-02-29,0.282966,15.0,False
 2000-02-29,Sector,Financials,into,1999-03-02,2000-02-29,-0.117687,47.0,False
@@ -385,9 +385,9 @@ spike_peak,family,group,window,start,end,return,n,partial
 2000-02-29,Theme,Semiconductors (PHLX SOX),into,1999-03-02,2000-02-29,2.371432,,False
 2000-02-29,Theme,Gold & silver miners (XAU),into,1999-03-02,2000-02-29,-0.015486,,False
 2000-02-29,Benchmark,S&P 500 index,out,2000-02-29,2001-02-28,-0.092563,,False
-2000-02-29,Benchmark,Average S&P 500 member,out,2000-02-29,2001-02-28,0.303558,343.0,False
+2000-02-29,Benchmark,Average S&P 500 member,out,2000-02-29,2001-02-28,0.300198,344.0,False
 2000-02-29,Sector,Communication Services,out,2000-02-29,2001-02-28,0.039847,7.0,False
-2000-02-29,Sector,Consumer Discretionary,out,2000-02-29,2001-02-28,0.324171,29.0,False
+2000-02-29,Sector,Consumer Discretionary,out,2000-02-29,2001-02-28,0.284962,30.0,False
 2000-02-29,Sector,Consumer Staples,out,2000-02-29,2001-02-28,0.316863,26.0,False
 2000-02-29,Sector,Energy,out,2000-02-29,2001-02-28,0.457933,15.0,False
 2000-02-29,Sector,Financials,out,2000-02-29,2001-02-28,0.553451,49.0,False
@@ -395,7 +395,7 @@ spike_peak,family,group,window,start,end,return,n,partial
 2000-02-29,Sector,Industrials,out,2000-02-29,2001-02-28,0.291466,59.0,False
 2000-02-29,Sector,Information Technology,out,2000-02-29,2001-02-28,-0.344789,46.0,False
 2000-02-29,Sector,Materials,out,2000-02-29,2001-02-28,0.161632,19.0,False
-2000-02-29,Sector,Real Estate,out,2000-02-29,2001-02-28,0.271035,24.0,False
+2000-02-29,Sector,Real Estate,out,2000-02-29,2001-02-28,0.271034,24.0,False
 2000-02-29,Sector,Utilities,out,2000-02-29,2001-02-28,0.584179,27.0,False
 2000-02-29,Industry,Agriculture,out,2000-02-29,2001-02-28,-0.044105,,False
 2000-02-29,Industry,Food products,out,2000-02-29,2001-02-28,0.422023,,False
@@ -462,16 +462,16 @@ spike_peak,family,group,window,start,end,return,n,partial
 2000-02-29,Theme,Semiconductors (PHLX SOX),out,2000-02-29,2001-02-28,-0.537592,,False
 2000-02-29,Theme,Gold & silver miners (XAU),out,2000-02-29,2001-02-28,-0.121319,,False
 2003-10-09,Benchmark,S&P 500 index,into,2002-10-09,2003-10-09,0.33726,,False
-2003-10-09,Benchmark,Average S&P 500 member,into,2002-10-09,2003-10-09,0.788126,368.0,False
+2003-10-09,Benchmark,Average S&P 500 member,into,2002-10-09,2003-10-09,0.79258,369.0,False
 2003-10-09,Sector,Communication Services,into,2002-10-09,2003-10-09,1.259051,8.0,False
-2003-10-09,Sector,Consumer Discretionary,into,2002-10-09,2003-10-09,0.920285,31.0,False
+2003-10-09,Sector,Consumer Discretionary,into,2002-10-09,2003-10-09,0.96752,32.0,False
 2003-10-09,Sector,Consumer Staples,into,2002-10-09,2003-10-09,0.24679,28.0,False
 2003-10-09,Sector,Energy,into,2002-10-09,2003-10-09,0.716792,15.0,False
 2003-10-09,Sector,Financials,into,2002-10-09,2003-10-09,0.474729,56.0,False
 2003-10-09,Sector,Health Care,into,2002-10-09,2003-10-09,0.464184,50.0,False
 2003-10-09,Sector,Industrials,into,2002-10-09,2003-10-09,0.649999,60.0,False
 2003-10-09,Sector,Information Technology,into,2002-10-09,2003-10-09,1.410585,49.0,False
-2003-10-09,Sector,Materials,into,2002-10-09,2003-10-09,0.384907,19.0,False
+2003-10-09,Sector,Materials,into,2002-10-09,2003-10-09,0.384906,19.0,False
 2003-10-09,Sector,Real Estate,into,2002-10-09,2003-10-09,1.879752,25.0,False
 2003-10-09,Sector,Utilities,into,2002-10-09,2003-10-09,0.798048,27.0,False
 2003-10-09,Industry,Agriculture,into,2002-10-09,2003-10-09,0.354204,,False
@@ -543,15 +543,15 @@ spike_peak,family,group,window,start,end,return,n,partial
 2003-10-09,Theme,Semiconductors (PHLX SOX),into,2002-10-09,2003-10-09,1.157386,,False
 2003-10-09,Theme,Gold & silver miners (XAU),into,2002-10-09,2003-10-09,0.477287,,False
 2003-10-09,Benchmark,S&P 500 index,out,2003-10-09,2004-10-11,0.082466,,False
-2003-10-09,Benchmark,Average S&P 500 member,out,2003-10-09,2004-10-11,0.236958,371.0,False
+2003-10-09,Benchmark,Average S&P 500 member,out,2003-10-09,2004-10-11,0.235498,372.0,False
 2003-10-09,Sector,Communication Services,out,2003-10-09,2004-10-11,0.068846,8.0,False
-2003-10-09,Sector,Consumer Discretionary,out,2003-10-09,2004-10-11,0.257902,32.0,False
+2003-10-09,Sector,Consumer Discretionary,out,2003-10-09,2004-10-11,0.240812,33.0,False
 2003-10-09,Sector,Consumer Staples,out,2003-10-09,2004-10-11,0.20287,28.0,False
 2003-10-09,Sector,Energy,out,2003-10-09,2004-10-11,0.532172,15.0,False
 2003-10-09,Sector,Financials,out,2003-10-09,2004-10-11,0.152261,57.0,False
 2003-10-09,Sector,Health Care,out,2003-10-09,2004-10-11,0.168132,50.0,False
 2003-10-09,Sector,Industrials,out,2003-10-09,2004-10-11,0.327714,60.0,False
-2003-10-09,Sector,Information Technology,out,2003-10-09,2004-10-11,0.157447,50.0,False
+2003-10-09,Sector,Information Technology,out,2003-10-09,2004-10-11,0.157446,50.0,False
 2003-10-09,Sector,Materials,out,2003-10-09,2004-10-11,0.392033,19.0,False
 2003-10-09,Sector,Real Estate,out,2003-10-09,2004-10-11,0.334393,25.0,False
 2003-10-09,Sector,Utilities,out,2003-10-09,2004-10-11,0.185768,27.0,False
@@ -615,7 +615,7 @@ spike_peak,family,group,window,start,end,return,n,partial
 2003-10-09,Theme,Emerging markets (EEM),out,2003-10-09,2004-10-11,0.216253,,False
 2003-10-09,Theme,Gold,out,2003-10-09,2004-10-11,0.143012,,False
 2003-10-09,Theme,Software (IGV),out,2003-10-09,2004-10-11,0.001945,,False
-2003-10-09,Theme,Long Treasuries (TLT),out,2003-10-09,2004-10-11,0.100657,,False
+2003-10-09,Theme,Long Treasuries (TLT),out,2003-10-09,2004-10-11,0.100659,,False
 2003-10-09,Theme,Banks (KBW Bank),out,2003-10-09,2004-10-11,0.081005,,False
 2003-10-09,Theme,Transports (Dow Transports),out,2003-10-09,2004-10-11,0.170286,,False
 2003-10-09,Theme,Utilities (Dow Utilities),out,2003-10-09,2004-10-11,0.183822,,False
@@ -625,9 +625,9 @@ spike_peak,family,group,window,start,end,return,n,partial
 2003-10-09,Theme,Semiconductors (PHLX SOX),out,2003-10-09,2004-10-11,-0.152184,,False
 2003-10-09,Theme,Gold & silver miners (XAU),out,2003-10-09,2004-10-11,0.136723,,False
 2010-03-09,Benchmark,S&P 500 index,into,2009-03-09,2010-03-09,0.685734,,False
-2010-03-09,Benchmark,Average S&P 500 member,into,2009-03-09,2010-03-09,1.183122,412.0,False
+2010-03-09,Benchmark,Average S&P 500 member,into,2009-03-09,2010-03-09,1.182993,413.0,False
 2010-03-09,Sector,Communication Services,into,2009-03-09,2010-03-09,1.099439,14.0,False
-2010-03-09,Sector,Consumer Discretionary,into,2009-03-09,2010-03-09,2.03409,38.0,False
+2010-03-09,Sector,Consumer Discretionary,into,2009-03-09,2010-03-09,2.010898,39.0,False
 2010-03-09,Sector,Consumer Staples,into,2009-03-09,2010-03-09,0.569061,30.0,False
 2010-03-09,Sector,Energy,into,2009-03-09,2010-03-09,0.781465,15.0,False
 2010-03-09,Sector,Financials,into,2009-03-09,2010-03-09,1.494364,65.0,False
@@ -696,12 +696,12 @@ spike_peak,family,group,window,start,end,return,n,partial
 2010-03-09,Theme,US dollar index,into,2009-03-09,2010-03-09,-0.094596,,False
 2010-03-09,Theme,Emerging markets (EEM),into,2009-03-09,2010-03-09,1.024799,,False
 2010-03-09,Theme,Gold,into,2009-03-09,2010-03-09,0.222622,,False
-2010-03-09,Theme,Clean energy (ICLN),into,2009-03-09,2010-03-09,0.406092,,False
+2010-03-09,Theme,Clean energy (ICLN),into,2009-03-09,2010-03-09,0.406093,,False
 2010-03-09,Theme,Software (IGV),into,2009-03-09,2010-03-09,0.749179,,False
 2010-03-09,Theme,Regional banks (KRE),into,2009-03-09,2010-03-09,0.747487,,False
 2010-03-09,Theme,Long Treasuries (TLT),into,2009-03-09,2010-03-09,-0.099267,,False
-2010-03-09,Theme,REITs (VNQ),into,2009-03-09,2010-03-09,1.304868,,False
-2010-03-09,Theme,Homebuilders (XHB),into,2009-03-09,2010-03-09,1.057306,,False
+2010-03-09,Theme,REITs (VNQ),into,2009-03-09,2010-03-09,1.304866,,False
+2010-03-09,Theme,Homebuilders (XHB),into,2009-03-09,2010-03-09,1.057308,,False
 2010-03-09,Theme,Banks (KBW Bank),into,2009-03-09,2010-03-09,1.5,,False
 2010-03-09,Theme,Transports (Dow Transports),into,2009-03-09,2010-03-09,0.988532,,False
 2010-03-09,Theme,Utilities (Dow Utilities),into,2009-03-09,2010-03-09,0.294929,,False
@@ -711,16 +711,16 @@ spike_peak,family,group,window,start,end,return,n,partial
 2010-03-09,Theme,Semiconductors (PHLX SOX),into,2009-03-09,2010-03-09,0.840027,,False
 2010-03-09,Theme,Gold & silver miners (XAU),into,2009-03-09,2010-03-09,0.45645,,False
 2010-03-09,Benchmark,S&P 500 index,out,2010-03-09,2011-03-08,0.159034,,False
-2010-03-09,Benchmark,Average S&P 500 member,out,2010-03-09,2011-03-08,0.275483,419.0,False
+2010-03-09,Benchmark,Average S&P 500 member,out,2010-03-09,2011-03-08,0.27553,420.0,False
 2010-03-09,Sector,Communication Services,out,2010-03-09,2011-03-08,0.458421,15.0,False
-2010-03-09,Sector,Consumer Discretionary,out,2010-03-09,2011-03-08,0.410026,38.0,False
+2010-03-09,Sector,Consumer Discretionary,out,2010-03-09,2011-03-08,0.40709,39.0,False
 2010-03-09,Sector,Consumer Staples,out,2010-03-09,2011-03-08,0.188775,31.0,False
 2010-03-09,Sector,Energy,out,2010-03-09,2011-03-08,0.348835,15.0,False
 2010-03-09,Sector,Financials,out,2010-03-09,2011-03-08,0.188848,65.0,False
 2010-03-09,Sector,Health Care,out,2010-03-09,2011-03-08,0.212393,52.0,False
 2010-03-09,Sector,Industrials,out,2010-03-09,2011-03-08,0.303932,68.0,False
 2010-03-09,Sector,Information Technology,out,2010-03-09,2011-03-08,0.349632,57.0,False
-2010-03-09,Sector,Materials,out,2010-03-09,2011-03-08,0.217887,21.0,False
+2010-03-09,Sector,Materials,out,2010-03-09,2011-03-08,0.217886,21.0,False
 2010-03-09,Sector,Real Estate,out,2010-03-09,2011-03-08,0.300512,28.0,False
 2010-03-09,Sector,Utilities,out,2010-03-09,2011-03-08,0.171706,29.0,False
 2010-03-09,Industry,Agriculture,out,2010-03-09,2011-03-08,-0.006919,,False
@@ -797,11 +797,11 @@ spike_peak,family,group,window,start,end,return,n,partial
 2010-03-09,Theme,Semiconductors (PHLX SOX),out,2010-03-09,2011-03-08,0.278112,,False
 2010-03-09,Theme,Gold & silver miners (XAU),out,2010-03-09,2011-03-08,0.260968,,False
 2021-03-18,Benchmark,S&P 500 index,into,2020-03-18,2021-03-18,0.632734,,False
-2021-03-18,Benchmark,Average S&P 500 member,into,2020-03-18,2021-03-18,1.051288,482.0,False
+2021-03-18,Benchmark,Average S&P 500 member,into,2020-03-18,2021-03-18,1.050467,483.0,False
 2021-03-18,Sector,Communication Services,into,2020-03-18,2021-03-18,1.129696,20.0,False
-2021-03-18,Sector,Consumer Discretionary,into,2020-03-18,2021-03-18,1.934062,44.0,False
+2021-03-18,Sector,Consumer Discretionary,into,2020-03-18,2021-03-18,1.90563,45.0,False
 2021-03-18,Sector,Consumer Staples,into,2020-03-18,2021-03-18,0.432937,32.0,False
-2021-03-18,Sector,Energy,into,2020-03-18,2021-03-18,2.210872,20.0,False
+2021-03-18,Sector,Energy,into,2020-03-18,2021-03-18,2.210871,20.0,False
 2021-03-18,Sector,Financials,into,2020-03-18,2021-03-18,0.960432,74.0,False
 2021-03-18,Sector,Health Care,into,2020-03-18,2021-03-18,0.651084,58.0,False
 2021-03-18,Sector,Industrials,into,2020-03-18,2021-03-18,1.110294,77.0,False
@@ -870,12 +870,12 @@ spike_peak,family,group,window,start,end,return,n,partial
 2021-03-18,Theme,US dollar index,into,2020-03-18,2021-03-18,-0.092032,,False
 2021-03-18,Theme,Emerging markets (EEM),into,2020-03-18,2021-03-18,0.757379,,False
 2021-03-18,Theme,Gold,into,2020-03-18,2021-03-18,0.172748,,False
-2021-03-18,Theme,Clean energy (ICLN),into,2020-03-18,2021-03-18,1.691861,,False
+2021-03-18,Theme,Clean energy (ICLN),into,2020-03-18,2021-03-18,1.691862,,False
 2021-03-18,Theme,Software (IGV),into,2020-03-18,2021-03-18,0.774125,,False
-2021-03-18,Theme,Regional banks (KRE),into,2020-03-18,2021-03-18,1.323479,,False
+2021-03-18,Theme,Regional banks (KRE),into,2020-03-18,2021-03-18,1.323478,,False
 2021-03-18,Theme,Long Treasuries (TLT),into,2020-03-18,2021-03-18,-0.059205,,False
 2021-03-18,Theme,REITs (VNQ),into,2020-03-18,2021-03-18,0.515718,,False
-2021-03-18,Theme,Homebuilders (XHB),into,2020-03-18,2021-03-18,1.641677,,False
+2021-03-18,Theme,Homebuilders (XHB),into,2020-03-18,2021-03-18,1.641678,,False
 2021-03-18,Theme,Banks (KBW Bank),into,2020-03-18,2021-03-18,1.030962,,False
 2021-03-18,Theme,Transports (Dow Transports),into,2020-03-18,2021-03-18,1.029429,,False
 2021-03-18,Theme,Utilities (Dow Utilities),into,2020-03-18,2021-03-18,0.147548,,False
@@ -885,9 +885,9 @@ spike_peak,family,group,window,start,end,return,n,partial
 2021-03-18,Theme,Semiconductors (PHLX SOX),into,2020-03-18,2021-03-18,1.312813,,False
 2021-03-18,Theme,Gold & silver miners (XAU),into,2020-03-18,2021-03-18,0.923349,,False
 2021-03-18,Benchmark,S&P 500 index,out,2021-03-18,2022-03-17,0.126731,,False
-2021-03-18,Benchmark,Average S&P 500 member,out,2021-03-18,2022-03-17,0.145541,488.0,False
+2021-03-18,Benchmark,Average S&P 500 member,out,2021-03-18,2022-03-17,0.145322,489.0,False
 2021-03-18,Sector,Communication Services,out,2021-03-18,2022-03-17,-0.060656,20.0,False
-2021-03-18,Sector,Consumer Discretionary,out,2021-03-18,2022-03-17,-0.009357,46.0,False
+2021-03-18,Sector,Consumer Discretionary,out,2021-03-18,2022-03-17,-0.008338,47.0,False
 2021-03-18,Sector,Consumer Staples,out,2021-03-18,2022-03-17,0.153922,32.0,False
 2021-03-18,Sector,Energy,out,2021-03-18,2022-03-17,0.651098,21.0,False
 2021-03-18,Sector,Financials,out,2021-03-18,2022-03-17,0.129255,74.0,False
@@ -961,7 +961,7 @@ spike_peak,family,group,window,start,end,return,n,partial
 2021-03-18,Theme,Clean energy (ICLN),out,2021-03-18,2022-03-17,-0.062481,,False
 2021-03-18,Theme,Software (IGV),out,2021-03-18,2022-03-17,-0.010307,,False
 2021-03-18,Theme,Regional banks (KRE),out,2021-03-18,2022-03-17,0.04902,,False
-2021-03-18,Theme,Long Treasuries (TLT),out,2021-03-18,2022-03-17,-6.9e-05,,False
+2021-03-18,Theme,Long Treasuries (TLT),out,2021-03-18,2022-03-17,-6.8e-05,,False
 2021-03-18,Theme,REITs (VNQ),out,2021-03-18,2022-03-17,0.193272,,False
 2021-03-18,Theme,Homebuilders (XHB),out,2021-03-18,2022-03-17,0.062326,,False
 2021-03-18,Theme,Banks (KBW Bank),out,2021-03-18,2022-03-17,0.055384,,False
@@ -973,9 +973,9 @@ spike_peak,family,group,window,start,end,return,n,partial
 2021-03-18,Theme,Semiconductors (PHLX SOX),out,2021-03-18,2022-03-17,0.130478,,False
 2021-03-18,Theme,Gold & silver miners (XAU),out,2021-03-18,2022-03-17,0.110993,,False
 2026-06-03,Benchmark,S&P 500 index,into,2025-06-02,2026-06-03,0.272533,,False
-2026-06-03,Benchmark,Average S&P 500 member,into,2025-06-02,2026-06-03,0.477141,498.0,False
+2026-06-03,Benchmark,Average S&P 500 member,into,2025-06-02,2026-06-03,0.476606,499.0,False
 2026-06-03,Sector,Communication Services,into,2025-06-02,2026-06-03,0.350157,22.0,False
-2026-06-03,Sector,Consumer Discretionary,into,2025-06-02,2026-06-03,0.104349,46.0,False
+2026-06-03,Sector,Consumer Discretionary,into,2025-06-02,2026-06-03,0.106594,47.0,False
 2026-06-03,Sector,Consumer Staples,into,2025-06-02,2026-06-03,0.061988,32.0,False
 2026-06-03,Sector,Energy,into,2025-06-02,2026-06-03,0.507245,21.0,False
 2026-06-03,Sector,Financials,into,2025-06-02,2026-06-03,0.065884,76.0,False
@@ -1061,15 +1061,15 @@ spike_peak,family,group,window,start,end,return,n,partial
 2026-06-03,Theme,Semiconductors (PHLX SOX),into,2025-06-02,2026-06-03,1.879695,,False
 2026-06-03,Theme,Gold & silver miners (XAU),into,2025-06-02,2026-06-03,0.755232,,False
 2026-06-03,Benchmark,S&P 500 index,out,2026-06-03,2026-12-01,-0.019789,,True
-2026-06-03,Benchmark,Average S&P 500 member,out,2026-06-03,2026-12-01,0.06177,500.0,True
+2026-06-03,Benchmark,Average S&P 500 member,out,2026-06-03,2026-12-01,0.063049,500.0,True
 2026-06-03,Sector,Communication Services,out,2026-06-03,2026-12-01,-0.02714,22.0,True
-2026-06-03,Sector,Consumer Discretionary,out,2026-06-03,2026-12-01,0.05618,46.0,True
+2026-06-03,Sector,Consumer Discretionary,out,2026-06-03,2026-12-01,0.056045,47.0,True
 2026-06-03,Sector,Consumer Staples,out,2026-06-03,2026-12-01,0.116658,32.0,True
 2026-06-03,Sector,Energy,out,2026-06-03,2026-12-01,0.052488,21.0,True
 2026-06-03,Sector,Financials,out,2026-06-03,2026-12-01,0.128297,76.0,True
 2026-06-03,Sector,Health Care,out,2026-06-03,2026-12-01,0.299282,60.0,True
 2026-06-03,Sector,Industrials,out,2026-06-03,2026-12-01,0.03181,82.0,True
-2026-06-03,Sector,Information Technology,out,2026-06-03,2026-12-01,-0.095626,76.0,True
+2026-06-03,Sector,Information Technology,out,2026-06-03,2026-12-01,-0.089034,75.0,True
 2026-06-03,Sector,Materials,out,2026-06-03,2026-12-01,0.013064,24.0,True
 2026-06-03,Sector,Real Estate,out,2026-06-03,2026-12-01,0.003198,30.0,True
 2026-06-03,Sector,Utilities,out,2026-06-03,2026-12-01,0.019498,31.0,True

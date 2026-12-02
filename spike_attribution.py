@@ -336,23 +336,30 @@ def reversal_stats(res: pd.DataFrame, peak, family: str, k: int = 3) -> dict:
 # --------------------------------------------------------------------------
 # Report
 # --------------------------------------------------------------------------
+INTO_COLOR = "#257de0"   # categorical slot 1: into the peak
+OUT_COLOR = "#f47230"    # categorical slot 2: after the peak
+PLOT_CONFIG = {"displayModeBar": False, "responsive": True}
+FONT = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
+
 CSS = dl._INDEX_CSS + """
 .spike h2{font-size:17px}
 .sub{color:#666;font-size:13px;margin:0 4px 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:820px){.grid{grid-template-columns:1fr}
-  main{padding:12px 12px 40px}}
-.win h3{font-size:14px;margin:6px 4px}
-.fam{margin:4px 4px 12px}
-.fam .lbl{font-size:12px;color:#777;text-transform:uppercase;
-          letter-spacing:.04em;margin-bottom:3px}
-.fam table td{border-bottom:1px solid #f2f2f2;padding:3px 6px}
-.fam table td:first-child{width:18px;color:#999}
-td.pos{color:#1a7f37}
-td.neg{color:#c62828}
 .rev{font-size:13px;color:#444;margin:4px 4px 8px;line-height:1.5}
 .tag{display:inline-block;font-size:11px;color:#8a5a00;background:#fff4d6;
      border-radius:4px;padding:1px 6px;margin-left:6px}
+.legend{font-size:13px;color:#333;margin:6px 4px 10px;line-height:1.7}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;
+            vertical-align:-1px;margin-right:6px}
+.legend .item{margin-right:22px}
+.legend .bench{color:#666}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.charts.one{grid-template-columns:1fr}
+@media (max-width:860px){.charts{grid-template-columns:1fr}
+  main{padding:12px 12px 40px}}
+.chart{min-width:0}              /* let grid cells shrink; .scroll scrolls */
+.chart h3{font-size:14px;margin:8px 4px 0}
+.chart .note{margin:2px 4px 0}
+.fig{min-width:540px}            /* narrow screens scroll the chart sideways */
 .scroll{overflow-x:auto}
 table.summary th,table.summary td{text-align:left;vertical-align:top}
 table.summary td:first-child{white-space:nowrap}
@@ -366,44 +373,111 @@ def _pct(x: float) -> str:
     return "–" if pd.isna(x) else f"{x:+.0%}" if abs(x) >= 0.995 else f"{x:+.1%}"
 
 
-def _cls(x: float) -> str:
-    return "" if pd.isna(x) else ("pos" if x >= 0 else "neg")
+def _returns(res: pd.DataFrame, peak, family: str, window: str) -> pd.Series:
+    sub = res[(res["spike_peak"] == peak) & (res["family"] == family)
+              & (res["window"] == window)]
+    return sub.set_index("group")["return"]
 
 
-def _ranked(sub: pd.DataFrame, family: str, k: int) -> str:
-    s = (sub[sub["family"] == family].set_index("group")["return"]
-         .sort_values(ascending=False))
-    if s.empty:
-        return '<div class="note">No data for this window.</div>'
-    if family == "Factor" or len(s) <= 2 * k:
-        picks = list(s.items())
-        marks = ["▲" if v >= 0 else "▼" for v in s.values]
-    else:
-        picks = list(s.head(k).items()) + list(s.tail(k).items())
-        marks = ["▲"] * k + ["▼"] * k
-    trs = "".join(
-        f'<tr><td>{m}</td><td>{html.escape(str(g))}</td>'
-        f'<td class="{_cls(v)}">{_pct(v)}</td></tr>'
-        for m, (g, v) in zip(marks, picks))
-    return f"<table>{trs}</table>"
-
-
-def _window_html(res: pd.DataFrame, peak, window: str, k: int) -> str:
+def _window_span(res: pd.DataFrame, peak, window: str,
+                 family: str | None = None) -> tuple[str, str, bool]:
     sub = res[(res["spike_peak"] == peak) & (res["window"] == window)]
-    if sub.empty:
+    if family:
+        sub = sub[sub["family"] == family]
+    return str(sub["start"].min()), str(sub["end"].max()), bool(sub["partial"].any())
+
+
+def _paired_bars(y, into_vals, out_vals, height: int) -> str:
+    """Horizontal paired bars: into (slot 1) above after (slot 2) for each
+    row, value labels on the bars, hover per bar. `y` is a list of unique
+    labels, drawn top to bottom in the order given."""
+    import plotly.graph_objects as go
+
+    vals = [v for v in list(into_vals) + list(out_vals) if not pd.isna(v)]
+    lo, hi = min(vals + [0.0]), max(vals + [0.0])
+    span = (hi - lo) or 0.1
+    pad = 0.2 * span             # room for the value labels
+    fig = go.Figure()
+    for name, v, color in (("Into the peak", into_vals, INTO_COLOR),
+                           ("After the peak", out_vals, OUT_COLOR)):
+        fig.add_trace(go.Bar(
+            orientation="h", y=y, x=list(v), name=name,
+            marker=dict(color=color, cornerradius=3, line=dict(width=0)),
+            text=["n/a" if pd.isna(x) else _pct(x) for x in v],
+            textposition="outside", cliponaxis=False,
+            textfont=dict(size=11, color="#444"),
+            hovertemplate=f"%{{y}}<br>{name}: %{{x:+.1%}}<extra></extra>"))
+    fig.update_layout(
+        template="plotly_white", barmode="group", bargap=0.3,
+        bargroupgap=0.06, height=height, showlegend=False,
+        margin=dict(l=8, r=36, t=8, b=28),
+        font=dict(family=FONT, size=12, color="#333"),
+        hoverlabel=dict(font=dict(family=FONT, size=12)),
+        xaxis=dict(tickformat=".0%", gridcolor="#eee", zeroline=True,
+                   zerolinecolor="#9a9a9a", zerolinewidth=1,
+                   range=[lo - (pad if lo < 0 else 0.02 * span),
+                          hi + (pad if hi > 0 else 0.02 * span)]),
+        yaxis=dict(autorange="reversed", automargin=True, showgrid=False,
+                   ticks="", ticksuffix="  "),
+    )
+    inner = fig.to_html(full_html=False, include_plotlyjs=False,
+                        config=PLOT_CONFIG)
+    return f'<div class="scroll"><div class="fig">{inner}</div></div>'
+
+
+def _detail_groups(into: pd.Series, out: pd.Series, family: str,
+                   k: int) -> list:
+    """Every group that ranks in the top or bottom k in EITHER window, so a
+    leader going in still shows when it lands mid-pack afterwards. Ordered by
+    return into the peak, best first."""
+    allg = into.index.union(out.index)
+    if family == "Factor" or len(allg) <= 2 * k:
+        keep = set(allg)
+    else:
+        keep = set()
+        for s in (into.dropna(), out.dropna()):
+            keep |= set(s.nlargest(k).index) | set(s.nsmallest(k).index)
+    order = into.reindex(list(keep)).sort_values(ascending=False,
+                                                 na_position="last")
+    return list(order.index)
+
+
+def _detail_chart(res: pd.DataFrame, peak, family: str, k: int) -> str:
+    into = _returns(res, peak, family, "into")
+    out = _returns(res, peak, family, "out")
+    if into.empty and out.empty:
         return ""
-    bench = sub[sub["family"] == "Benchmark"].set_index("group")["return"]
-    a, b = sub["start"].min(), sub["end"].max()
-    partial = sub["partial"].any()
-    title = "Into the peak" if window == "into" else "Out of the peak"
-    tag = '<span class="tag">partial</span>' if partial else ""
-    head = (f'<h3>{title}: {a} → {b}{tag}</h3>'
-            f'<div class="sub">S&amp;P 500 {_pct(bench.get("S&P 500 index"))}'
-            f' · average member {_pct(bench.get("Average S&P 500 member"))}</div>')
-    fams = "".join(
-        f'<div class="fam"><div class="lbl">{PLURAL[f]}</div>{_ranked(sub, f, k)}</div>'
-        for f in FAMILIES)
-    return f'<div class="win">{head}{fams}</div>'
+    groups = _detail_groups(into, out, family, k)
+    total = len(into.index.union(out.index))
+    if family == "Factor" or len(groups) == total:
+        note = f"All {total} {PLURAL[family].lower()}."
+    else:
+        note = (f"The {k} best and {k} worst in either window: {len(groups)} "
+                f"of {total} {PLURAL[family].lower()}.")
+    _, b, partial = _window_span(res, peak, "out", family)
+    if partial:
+        note += f" After-peak returns run to {b}."
+    fig = _paired_bars([html.escape(str(g)) for g in groups],
+                       into.reindex(groups).values, out.reindex(groups).values,
+                       height=40 + 46 * len(groups))
+    return (f'<div class="chart"><h3>{PLURAL[family]}</h3>'
+            f'<p class="note">{note}</p>{fig}</div>')
+
+
+def _legend(res: pd.DataFrame, peak) -> str:
+    items = []
+    for window, color, title in (("into", INTO_COLOR, "Into the peak"),
+                                 ("out", OUT_COLOR, "After the peak")):
+        a, b, partial = _window_span(res, peak, window)
+        bench = _returns(res, peak, "Benchmark", window)
+        tag = '<span class="tag">partial</span>' if partial else ""
+        items.append(
+            f'<span class="item"><span class="sw" style="background:{color}">'
+            f'</span><b>{title}</b> {a} → {b}{tag} '
+            f'<span class="bench">· S&amp;P 500 {_pct(bench.get("S&P 500 index"))}'
+            f' · average member {_pct(bench.get("Average S&P 500 member"))}'
+            f'</span></span>')
+    return f'<div class="legend">{"<br>".join(items)}</div>'
 
 
 def _reversal_line(res, peak) -> str:
@@ -420,15 +494,35 @@ def _reversal_line(res, peak) -> str:
     return f'<p class="rev">{" ".join(parts)}</p>' if parts else ""
 
 
+def _summary_chart(res: pd.DataFrame, spikes: list[dict], family: str) -> str:
+    """For every spike, the best and worst group going in, with what each
+    returned after the peak. Rows are grouped by peak date."""
+    labels, iv, ov = [], [], []
+    for sp in reversed(spikes):
+        peak = sp["peak"].date()
+        into = _returns(res, peak, family, "into").dropna()
+        out = _returns(res, peak, family, "out")
+        if into.empty:
+            continue
+        for label, g in (("Best", into.idxmax()), ("Worst", into.idxmin())):
+            labels.append(f"<b>{peak}</b> · {label}: {html.escape(str(g))}")
+            iv.append(into[g])
+            ov.append(out.get(g, np.nan))
+    if not labels:
+        return ""
+    fig = _paired_bars(labels, iv, ov, height=40 + 40 * len(labels))
+    return (f'<div class="chart"><h3>{PLURAL[family]}: best and worst going in'
+            f'</h3>{fig}</div>')
+
+
 def _summary_table(res: pd.DataFrame, spikes: list[dict]) -> str:
     trs = []
     for sp in reversed(spikes):
         peak = sp["peak"].date()
         cells = [f'<a href="#s{peak}">{peak}</a>', f"{sp['peak_value']:.0%}"]
         for fam in ("Sector", "Industry"):
-            sub = res[(res["spike_peak"] == peak) & (res["family"] == fam)]
-            into = sub[sub["window"] == "into"].set_index("group")["return"]
-            out = sub[sub["window"] == "out"].set_index("group")["return"]
+            into = _returns(res, peak, fam, "into")
+            out = _returns(res, peak, fam, "out")
             if into.empty:
                 cells += ["–", "–"]
                 continue
@@ -447,27 +541,41 @@ def _summary_table(res: pd.DataFrame, spikes: list[dict]) -> str:
             '</tr></thead><tbody>' + "".join(trs) + "</tbody></table></div>")
 
 
+def plotly_script_tag() -> str:
+    from plotly.offline import get_plotlyjs_version
+    return (f'<script charset="utf-8" src="https://cdn.plot.ly/plotly-'
+            f'{get_plotlyjs_version()}.min.js"></script>')
+
+
 def build_report(res: pd.DataFrame, spikes: list[dict], thr: float,
                  pctile: float, n: int, asof, warnings: list[str],
                  k: int = 3) -> str:
     cards = []
     for sp in reversed(spikes):
         peak = sp["peak"].date()
+        charts = "".join(_detail_chart(res, peak, f, k) for f in FAMILIES)
         cards.append(
             f'<section class="spike" id="s{peak}">'
             f'<h2>Spike peaking {peak}: 12M decile spread {sp["peak_value"]:.0%}</h2>'
             f'<div class="sub">Above the threshold from {sp["start"].date()} '
             f'to {sp["end"].date()}</div>'
-            f'{_reversal_line(res, peak)}'
-            f'<div class="grid">{_window_html(res, peak, "into", k)}'
-            f'{_window_html(res, peak, "out", k)}</div></section>')
-    warn = "".join(f'<p class="note">⚠ {html.escape(w)}</p>' for w in warnings)
+            f'{_legend(res, peak)}{_reversal_line(res, peak)}'
+            f'<div class="charts">{charts}</div></section>')
+    summary_charts = "".join(_summary_chart(res, spikes, f)
+                             for f in ("Sector", "Industry", "Theme"))
     months = round(n / 21)
+    swatches = (f'<div class="legend"><span class="item"><span class="sw" '
+                f'style="background:{INTO_COLOR}"></span><b>Into the peak</b> '
+                f'({months} months ending at it)</span><span class="item">'
+                f'<span class="sw" style="background:{OUT_COLOR}"></span>'
+                f'<b>After the peak</b> ({months} months after it)</span></div>')
+    warn = "".join(f'<p class="note">⚠ {html.escape(w)}</p>' for w in warnings)
     return f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dispersion Spike Attribution</title>
-<style>{CSS}</style></head>
+<style>{CSS}</style>
+{plotly_script_tag()}</head>
 <body>
 <header>
   <h1>Dispersion spike attribution</h1>
@@ -480,15 +588,17 @@ def build_report(res: pd.DataFrame, spikes: list[dict], thr: float,
   <p class="desc">A spike is a stretch where the equal-weighted 12M decile
   spread ran above {thr:.0%}, its {pctile:.0%} percentile since 1995 (stretches
   less than 3 months apart are merged). "Into" is the {months} months ending at
-  the peak, the same window the 12M spread measures. "Out of" is the
-  {months} months after the peak. Each row shows the best and worst group
-  going in, and what it returned afterwards. A negative rank correlation means
-  leadership reversed after the peak.</p>
+  the peak, the same window the 12M spread measures. "After" is the
+  {months} months after the peak. The charts show, for each spike, the best
+  and worst group going in and what it returned afterwards. A negative rank
+  correlation in the table means leadership reversed after the peak.</p>
+  {swatches}
+  <div class="charts one">{summary_charts}</div>
   {_summary_table(res, spikes)}
   <p class="note">{" · ".join(f"<b>{PLURAL[f]}</b>: {FAMILY_NOTES[f]}" for f in FAMILIES)}.
   Sector returns use today's members, so they omit companies that later left
   the index (the dispersion series has the same bias). Fama-French data lags
-  by about a month, so its "out of" window can end early; those windows are
+  by about a month, so its after-peak window can end early; those windows are
   marked partial. Factor returns are long-short.</p>
   <p class="dl">Dataset: <a href="../data/spike_attribution.csv">spike_attribution.csv</a></p>
   {warn}

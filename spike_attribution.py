@@ -436,8 +436,7 @@ def reversal_stats(res: pd.DataFrame, peak, family: str, k: int = 3,
 # --------------------------------------------------------------------------
 INTO_COLOR = "#257de0"   # categorical slot 1: into the peak
 OUT_COLOR = "#f47230"    # categorical slot 2: after the peak
-PLOT_CONFIG = {"displayModeBar": False, "responsive": True}
-FONT = "-apple-system,Segoe UI,Helvetica,Arial,sans-serif"
+WINDOW_LABEL = {"into": "Into the peak", "out": "After the peak"}
 
 CSS = dl._INDEX_CSS + """
 .spike h2{font-size:17px}
@@ -450,25 +449,40 @@ CSS = dl._INDEX_CSS + """
             vertical-align:-1px;margin-right:6px}
 .legend .item{margin-right:22px}
 .legend .bench{color:#666}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
-.charts.one{grid-template-columns:1fr}
-@media (max-width:860px){.charts{grid-template-columns:1fr}
-  main{padding:12px 12px 40px}}
-.chart{min-width:0}              /* let grid cells shrink; .scroll scrolls */
-.chart h3{font-size:14px;margin:8px 4px 0}
-.chart .note{margin:2px 4px 0}
-.fig{min-width:540px}            /* narrow screens scroll the chart sideways */
+@media (max-width:860px){main{padding:12px 12px 40px}}
 .scroll{overflow-x:auto}
-table.summary{min-width:640px}
-table.summary th,table.summary td{text-align:left;padding:5px 10px}
-table.summary td:nth-child(3),table.summary td:nth-child(4),
-table.summary td:nth-child(6),table.summary td:nth-child(7),
-table.summary th:nth-child(3),table.summary th:nth-child(4),
-table.summary th:nth-child(6),table.summary th:nth-child(7){text-align:right;
-  white-space:nowrap}
-table.summary td:first-child{color:#666;padding-left:18px}
-table.summary tr.grp td{background:#f3f5f8;font-weight:600;color:#222;
-  padding:7px 10px;border-top:2px solid #dde1e6}
+/* ranked tables with inline bars */
+table.rk{width:100%;border-collapse:collapse;font-size:13px}
+table.rk th,table.rk td{padding:4px 8px;border-bottom:1px solid #f0f0f0;
+  text-align:left;vertical-align:middle}
+table.rk thead th{font-size:12px;color:#555;font-weight:600;
+  border-bottom:2px solid #ddd;white-space:nowrap}
+table.rk thead th.on{color:#111}
+table.rk td.num{color:#888;width:34px;text-align:right;white-space:nowrap}
+table.rk td.name{min-width:150px}
+table.rk tr.grp td{background:#f3f5f8;font-weight:600;font-size:12px;
+  color:#333;padding:5px 8px;border-bottom:1px solid #e2e6eb}
+table.rk td.role{color:#555;white-space:nowrap;width:120px}
+.bar{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.track{position:relative;width:110px;height:12px;flex:none}
+.track .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:#9a9a9a}
+.track .fill{position:absolute;top:1px;height:10px;border-radius:2px}
+.val{font-variant-numeric:tabular-nums;min-width:52px;color:#222}
+.rnk{color:#888;font-size:11px;font-variant-numeric:tabular-nums}
+.fam{margin:14px 0 6px}
+.fam h3{font-size:15px;margin:4px 4px 2px}
+.fam .note{margin:0 4px 6px}
+.pair{display:grid;grid-template-columns:1fr;gap:12px}
+.pair .cap{font-size:13px;font-weight:600;margin:4px 4px 4px}
+.pair .cap .sw{display:inline-block;width:10px;height:10px;border-radius:2px;
+  margin-right:6px;vertical-align:0}
+table.rk{min-width:560px;max-width:880px}
+.pair>div,.cards>div{min-width:0}  /* let grid cells shrink; tables scroll */
+.cards{display:grid;grid-template-columns:1fr;gap:4px}
+.card{border-top:1px solid #e6e6e6;padding:10px 0 4px}
+.card h3{font-size:15px;margin:4px 4px 2px}
+.card h3 a{color:#1f77b4;text-decoration:none}
+.card .sub{margin-bottom:6px}
 p.dl{font-size:13px;margin:8px 4px}
 .toggle{display:inline-flex;margin-top:10px;border:1px solid #cfd6de;
         border-radius:7px;overflow:hidden}
@@ -479,7 +493,6 @@ p.dl{font-size:13px;margin:8px 4px}
 .toggle button:focus-visible{outline:2px solid #257de0;outline-offset:2px}
 .view[hidden]{display:none}
 """
-
 
 VIEWS = {
     "hedged": {"col": "hedged", "label": "Beta-hedged"},
@@ -508,17 +521,6 @@ def _returns(res: pd.DataFrame, peak, family: str, window: str,
     return _rows(res, peak, family, window)[_col(family, col)].astype(float)
 
 
-def _hover(res, peak, family, window, groups, col) -> list[str]:
-    """Extra hover line per bar: in the hedged view, the raw return and the
-    beta used."""
-    if _col(family, col) != "hedged":
-        return [""] * len(groups)
-    rows = _rows(res, peak, family, window).reindex(groups)
-    return [f"<br>raw {_pct(r)} · beta {b:.2f}" if not pd.isna(b) else
-            "<br>no beta (under a year of history)"
-            for r, b in zip(rows["return"], rows["beta"])]
-
-
 def _window_span(res: pd.DataFrame, peak, window: str,
                  family: str | None = None) -> tuple[str, str, bool]:
     sub = res[(res["spike_peak"] == peak) & (res["window"] == window)]
@@ -527,101 +529,137 @@ def _window_span(res: pd.DataFrame, peak, window: str,
     return str(sub["start"].min()), str(sub["end"].max()), bool(sub["partial"].any())
 
 
-def _paired_bars(y, into_vals, out_vals, height: int,
-                 into_hover=None, out_hover=None) -> str:
-    """Horizontal paired bars: into (slot 1) above after (slot 2) for each
-    row, value labels on the bars, hover per bar. `y` is a list of unique
-    labels, drawn top to bottom in the order given."""
-    import plotly.graph_objects as go
-
-    vals = [v for v in list(into_vals) + list(out_vals) if not pd.isna(v)]
-    lo, hi = min(vals + [0.0]), max(vals + [0.0])
-    span = (hi - lo) or 0.1
-    pad = 0.2 * span             # room for the value labels
-    fig = go.Figure()
-    for name, v, color, hv in (("Into the peak", into_vals, INTO_COLOR, into_hover),
-                               ("After the peak", out_vals, OUT_COLOR, out_hover)):
-        fig.add_trace(go.Bar(
-            orientation="h", y=y, x=list(v), name=name,
-            marker=dict(color=color, cornerradius=3, line=dict(width=0)),
-            text=["n/a" if pd.isna(x) else _pct(x) for x in v],
-            textposition="outside", cliponaxis=False,
-            textfont=dict(size=11, color="#444"),
-            customdata=hv or [""] * len(y),
-            hovertemplate=(f"%{{y}}<br>{name}: %{{x:+.1%}}%{{customdata}}"
-                           "<extra></extra>")))
-    fig.update_layout(
-        template="plotly_white", barmode="group", bargap=0.3,
-        bargroupgap=0.06, height=height, showlegend=False,
-        margin=dict(l=8, r=36, t=8, b=28),
-        font=dict(family=FONT, size=12, color="#333"),
-        hoverlabel=dict(font=dict(family=FONT, size=12)),
-        xaxis=dict(tickformat=".0%", gridcolor="#eee", zeroline=True,
-                   zerolinecolor="#9a9a9a", zerolinewidth=1,
-                   range=[lo - (pad if lo < 0 else 0.02 * span),
-                          hi + (pad if hi > 0 else 0.02 * span)]),
-        yaxis=dict(autorange="reversed", automargin=True, showgrid=False,
-                   ticks="", ticksuffix="  "),
-    )
-    inner = fig.to_html(full_html=False, include_plotlyjs=False,
-                        config=PLOT_CONFIG)
-    return f'<div class="scroll"><div class="fig">{inner}</div></div>'
-
-
-def _detail_groups(into: pd.Series, out: pd.Series, family: str,
-                   k: int) -> list:
-    """Every group that ranks in the top or bottom k in EITHER window, so a
-    leader going in still shows when it lands mid-pack afterwards. Ordered by
-    return into the peak, best first."""
-    allg = into.index.union(out.index)
-    if family == "Factor" or len(allg) <= 2 * k:
-        keep = set(allg)
-    else:
-        keep = set()
-        for s in (into.dropna(), out.dropna()):
-            keep |= set(s.nlargest(k).index) | set(s.nsmallest(k).index)
-    order = into.reindex(list(keep)).sort_values(ascending=False,
-                                                 na_position="last")
-    return list(order.index)
-
-
-def _detail_chart(res: pd.DataFrame, peak, family: str, k: int,
-                  col: str) -> str:
-    into = _returns(res, peak, family, "into", col)
-    out = _returns(res, peak, family, "out", col)
-    if into.dropna().empty and out.dropna().empty:
+def _tip(res, peak, family, window, group, col) -> str:
+    """Tooltip for a hedged value: the raw return and beta behind it."""
+    if _col(family, col) != "hedged":
         return ""
-    groups = _detail_groups(into, out, family, k)
-    total = len(into.index.union(out.index))
-    if family == "Factor" or len(groups) == total:
-        note = f"All {total} {PLURAL[family].lower()}."
+    rows = _rows(res, peak, family, window)
+    if group not in rows.index:
+        return ""
+    r = rows.loc[group]
+    if pd.isna(r["beta"]):
+        return "no beta: under a year of history before the window"
+    return f"raw {_pct(r['return'])}, beta {r['beta']:.2f}"
+
+
+def _scale(values) -> tuple[float, float]:
+    v = [x for x in values if not pd.isna(x)]
+    lo, hi = min(v + [0.0]), max(v + [0.0])
+    return (lo, hi) if hi > lo else (lo - 0.05, hi + 0.05)
+
+
+def _bar(v: float, scale: tuple[float, float], color: str, tip: str = "",
+         rank: str = "") -> str:
+    """Inline diverging bar on a shared scale, with its value (and optional
+    rank in the other window) beside it."""
+    lo, hi = scale
+    z = (0.0 - lo) / (hi - lo) * 100
+    if pd.isna(v):
+        fill = ""
     else:
-        note = (f"The {k} best and {k} worst in either window: {len(groups)} "
-                f"of {total} {PLURAL[family].lower()}.")
+        x = (v - lo) / (hi - lo) * 100
+        left, width = min(x, z), max(abs(x - z), 0.6)
+        fill = (f'<span class="fill" style="left:{left:.1f}%;width:{width:.1f}%;'
+                f'background:{color}"></span>')
+    title = f' title="{html.escape(tip)}"' if tip else ""
+    rk = f' <span class="rnk">{rank}</span>' if rank else ""
+    return (f'<div class="bar"{title}><span class="track">{fill}'
+            f'<span class="zero" style="left:{z:.1f}%"></span></span>'
+            f'<span class="val">{"n/a" if pd.isna(v) else _pct(v)}</span>{rk}</div>')
+
+
+def _ranks(s: pd.Series) -> pd.Series:
+    return s.rank(ascending=False, method="min")
+
+
+def _ranked_table(res, peak, family: str, by: str, k: int, col: str,
+                  scale) -> str:
+    """Best k and worst k groups ranked by return in window `by`, with both
+    windows' returns as bars and the rank each group held in the other
+    window."""
+    into = _returns(res, peak, family, "into", col).dropna()
+    out = _returns(res, peak, family, "out", col).dropna()
+    s = into if by == "into" else out
+    if s.empty:
+        return '<p class="note">No data for this window.</p>'
+    other = "out" if by == "into" else "into"
+    r_into, r_out = _ranks(into), _ranks(out)
+    ranks = {"into": r_into, "out": r_out}
+    n = {"into": len(into), "out": len(out)}
+    order = s.sort_values(ascending=False)
+    if len(order) <= 2 * k:
+        blocks = [("", list(order.index))]
+    else:
+        blocks = [(f"Best {k}", list(order.index[:k])),
+                  (f"Worst {k}", list(order.index[-k:]))]
+
+    def cell(g, w):
+        v = (into if w == "into" else out).get(g, np.nan)
+        color = INTO_COLOR if w == "into" else OUT_COLOR
+        rank = ""
+        if w == other and g in ranks[w].index:
+            rank = f"#{int(ranks[w][g])} of {n[w]}"
+        return _bar(v, scale, color, _tip(res, peak, family, w, g, col), rank)
+
+    body = []
+    for label, groups in blocks:
+        if label:
+            body.append(f'<tr class="grp"><td colspan="4">{label} '
+                        f'{WINDOW_LABEL[by].lower()}</td></tr>')
+        for g in groups:
+            body.append(
+                f'<tr><td class="num">#{int(ranks[by][g])}</td>'
+                f'<td class="name">{html.escape(str(g))}</td>'
+                f'<td>{cell(g, "into")}</td><td>{cell(g, "out")}</td></tr>')
+    on = {"into": ' class="on"' if by == "into" else "",
+          "out": ' class="on"' if by == "out" else ""}
+    color = INTO_COLOR if by == "into" else OUT_COLOR
+    return (f'<div><div class="cap"><span class="sw" style="background:{color}">'
+            f'</span>Ranked by return {WINDOW_LABEL[by].lower()}</div>'
+            f'<div class="scroll"><table class="rk"><thead><tr><th></th>'
+            f'<th>{family}</th>'
+            f'<th{on["into"]}>Into the peak{" ↓" if by == "into" else ""}</th>'
+            f'<th{on["out"]}>After the peak{" ↓" if by == "out" else ""}</th>'
+            f'</tr></thead><tbody>{"".join(body)}</tbody></table></div></div>')
+
+
+def _family_block(res, peak, family: str, k: int, col: str) -> str:
+    into = _returns(res, peak, family, "into", col).dropna()
+    out = _returns(res, peak, family, "out", col).dropna()
+    if into.empty and out.empty:
+        return ""
+    # one scale for both tables and both windows, so every bar is comparable
+    shown = set()
+    for s in (into, out):
+        if len(s) <= 2 * k:
+            shown |= set(s.index)
+        else:
+            shown |= set(s.nlargest(k).index) | set(s.nsmallest(k).index)
+    scale = _scale(list(into.reindex(list(shown))) + list(out.reindex(list(shown))))
+    note = f"{len(into.index.union(out.index))} {PLURAL[family].lower()}."
     if family == "Factor" and col == "hedged":
         note += " Long-short already, so shown unhedged."
     _, b, partial = _window_span(res, peak, "out", family)
     if partial:
         note += f" After-peak returns run to {b}."
-    fig = _paired_bars([html.escape(str(g)) for g in groups],
-                       into.reindex(groups).values, out.reindex(groups).values,
-                       height=40 + 46 * len(groups),
-                       into_hover=_hover(res, peak, family, "into", groups, col),
-                       out_hover=_hover(res, peak, family, "out", groups, col))
-    return (f'<div class="chart"><h3>{PLURAL[family]}</h3>'
-            f'<p class="note">{note}</p>{fig}</div>')
+    if col == "hedged" and family != "Factor":
+        note += " Hover a value for its raw return and beta."
+    return (f'<div class="fam"><h3>{PLURAL[family]}</h3><p class="note">{note}</p>'
+            f'<div class="pair">'
+            f'{_ranked_table(res, peak, family, "into", k, col, scale)}'
+            f'{_ranked_table(res, peak, family, "out", k, col, scale)}'
+            f'</div></div>')
 
 
 def _legend(res: pd.DataFrame, peak) -> str:
     items = []
-    for window, color, title in (("into", INTO_COLOR, "Into the peak"),
-                                 ("out", OUT_COLOR, "After the peak")):
+    for window, color in (("into", INTO_COLOR), ("out", OUT_COLOR)):
         a, b, partial = _window_span(res, peak, window)
         bench = _returns(res, peak, "Benchmark", window)
         tag = '<span class="tag">partial</span>' if partial else ""
         items.append(
             f'<span class="item"><span class="sw" style="background:{color}">'
-            f'</span><b>{title}</b> {a} → {b}{tag} '
+            f'</span><b>{WINDOW_LABEL[window]}</b> {a} → {b}{tag} '
             f'<span class="bench">· S&amp;P 500 {_pct(bench.get("S&P 500 index"))}'
             f' · average member {_pct(bench.get("Average S&P 500 member"))}'
             f'</span></span>')
@@ -630,83 +668,50 @@ def _legend(res: pd.DataFrame, peak) -> str:
 
 def _reversal_line(res, peak, col: str) -> str:
     word = "hedged " if col == "hedged" else ""
-    parts = []
-    for fam in ("Industry",):
-        st = reversal_stats(res, peak, fam, col=col)
-        if not st or pd.isna(st["corr"]):
-            continue
-        parts.append(
-            f"<b>{PLURAL[fam]}:</b> the three best going in returned "
-            f"{_pct(st['leaders_out'])} {word}on average afterwards, the three "
-            f"worst {_pct(st['laggards_out'])}; rank correlation between into "
-            f"and after returns {st['corr']:+.2f}.")
-    return f'<p class="rev">{" ".join(parts)}</p>' if parts else ""
+    st = reversal_stats(res, peak, "Industry", col=col)
+    if not st or pd.isna(st["corr"]):
+        return ""
+    return (f'<p class="rev"><b>Did leadership reverse?</b> The three best '
+            f'industries going in returned {_pct(st["leaders_out"])} {word}on '
+            f'average afterwards, the three worst {_pct(st["laggards_out"])}. '
+            f'Rank correlation between into and after returns across all '
+            f'industries: {st["corr"]:+.2f} (negative = reversal).</p>')
 
 
-def _summary_chart(res: pd.DataFrame, spikes: list[dict], family: str,
-                   col: str) -> str:
-    """For every spike, the best and worst group going in, with what each
-    returned after the peak."""
-    labels, iv, ov, ih, oh = [], [], [], [], []
-    for sp in reversed(spikes):
-        peak = sp["peak"].date()
-        into = _returns(res, peak, family, "into", col).dropna()
-        out = _returns(res, peak, family, "out", col)
+def _summary_card(res, sp: dict, col: str, view: str) -> str:
+    """One spike: the best and worst industry, factor and theme going in and
+    after the peak, each with both windows' returns."""
+    peak = sp["peak"].date()
+    a1, b1, _ = _window_span(res, peak, "into")
+    a2, b2, part = _window_span(res, peak, "out")
+    st = reversal_stats(res, peak, "Industry", col=col)
+    corr = (f" · industry into-vs-after rank correlation {st['corr']:+.2f}"
+            if st and not pd.isna(st["corr"]) else "")
+    body = []
+    for fam in FAMILIES:
+        into = _returns(res, peak, fam, "into", col).dropna()
+        out = _returns(res, peak, fam, "out", col).dropna()
         if into.empty:
             continue
-        picks = [("Best", into.idxmax()), ("Worst", into.idxmin())]
-        for label, g in picks:
-            labels.append(f"<b>{peak}</b> · {label}: {html.escape(str(g))}")
-            iv.append(into[g])
-            ov.append(out.get(g, np.nan))
+        picks = [("Best going in", into.idxmax()), ("Worst going in", into.idxmin())]
+        if not out.empty:
+            picks += [("Best after", out.idxmax()), ("Worst after", out.idxmin())]
         groups = [g for _, g in picks]
-        ih += _hover(res, peak, family, "into", groups, col)
-        oh += _hover(res, peak, family, "out", groups, col)
-    if not labels:
-        return ""
-    fig = _paired_bars(labels, iv, ov, height=40 + 40 * len(labels),
-                       into_hover=ih, out_hover=oh)
-    return (f'<div class="chart"><h3>{PLURAL[family]}: best and worst going in'
-            f'</h3>{fig}</div>')
-
-
-def _summary_table(res: pd.DataFrame, spikes: list[dict], col: str,
-                   view: str) -> str:
-    """One block per spike: a header row with the peak, its 12M spread and
-    the into/after rank correlations, then a row per family with the best
-    and worst group going in and what each returned after the peak."""
-    body = []
-    for sp in reversed(spikes):
-        peak = sp["peak"].date()
-        corr = []
-        for fam in ("Industry",):
-            st = reversal_stats(res, peak, fam, col=col)
-            if st and not pd.isna(st["corr"]):
-                corr.append(f"{fam.lower()} {st['corr']:+.2f}")
-        corr_txt = (f' · into vs after rank correlation: {", ".join(corr)}'
-                    if corr else "")
-        body.append(
-            f'<tr class="grp"><td colspan="7"><a href="#{view}-s{peak}">{peak}</a>'
-            f' · 12M spread {sp["peak_value"]:.0%}{corr_txt}</td></tr>')
-        for fam in FAMILIES:
-            into = _returns(res, peak, fam, "into", col).dropna()
-            out = _returns(res, peak, fam, "out", col)
-            if into.empty:
-                continue
-            cells = [PLURAL[fam]]
-            for g in (into.idxmax(), into.idxmin()):
-                cells += [html.escape(str(g)), _pct(into[g]), _pct(out.get(g))]
-            body.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
-    return ('<div class="scroll"><table class="summary"><thead><tr>'
-            '<th></th><th>Best going in</th><th>Into</th><th>After</th>'
-            '<th>Worst going in</th><th>Into</th><th>After</th></tr></thead>'
-            '<tbody>' + "".join(body) + "</tbody></table></div>")
-
-
-def plotly_script_tag() -> str:
-    from plotly.offline import get_plotlyjs_version
-    return (f'<script charset="utf-8" src="https://cdn.plot.ly/plotly-'
-            f'{get_plotlyjs_version()}.min.js"></script>')
+        scale = _scale(list(into.reindex(groups)) + list(out.reindex(groups)))
+        body.append(f'<tr class="grp"><td colspan="4">{PLURAL[fam]}</td></tr>')
+        for role, g in picks:
+            body.append(
+                f'<tr><td class="role">{role}</td>'
+                f'<td class="name">{html.escape(str(g))}</td>'
+                f'<td>{_bar(into.get(g, np.nan), scale, INTO_COLOR, _tip(res, peak, fam, "into", g, col))}</td>'
+                f'<td>{_bar(out.get(g, np.nan), scale, OUT_COLOR, _tip(res, peak, fam, "out", g, col))}</td></tr>')
+    tag = '<span class="tag">partial</span>' if part else ""
+    return (f'<div class="card"><h3><a href="#{view}-s{peak}">Spike peaking {peak}</a>'
+            f'</h3><div class="sub">12M decile spread {sp["peak_value"]:.0%}{corr}'
+            f'<br>Into {a1} → {b1} · after {a2} → {b2}{tag}</div>'
+            f'<div class="scroll"><table class="rk"><thead><tr><th></th><th></th>'
+            f'<th>Into the peak</th><th>After the peak</th></tr></thead>'
+            f'<tbody>{"".join(body)}</tbody></table></div></div>')
 
 
 TOGGLE_JS = """
@@ -718,7 +723,6 @@ TOGGLE_JS = """
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
     try { localStorage.setItem('spikeView', v); } catch (e) {}
-    window.dispatchEvent(new Event('resize'));   // size the newly shown charts
   }
   buttons.forEach(function (b) {
     b.addEventListener('click', function () { show(b.dataset.v); }); });
@@ -735,56 +739,46 @@ def _view_html(res: pd.DataFrame, spikes: list[dict], thr: float,
     col = VIEWS[view]["col"]
     months = round(n / 21)
     if view == "hedged":
-        how = (f"Bars show <b>beta-hedged</b> returns: each group's return "
-               f"minus its beta times the market's return over the same window, "
-               f"as if hedged at the window start and held. Beta comes from "
-               f"weekly returns over the {BETA_WEEKS // 52} years before each "
-               f"window (at least one year required). The market is the "
-               f"Fama-French total market for industries and the S&amp;P 500 "
-               f"for themes. Factors "
-               f"are long-short already and are shown unhedged. Hover a bar for "
-               f"its raw return and beta.")
+        how = (f"Returns are <b>beta-hedged</b>: each group's return minus its "
+               f"beta times the market's return over the same window, as if "
+               f"hedged at the window start and held. Beta comes from weekly "
+               f"returns over the {BETA_WEEKS // 52} years before each window "
+               f"(at least one year required). The market is the Fama-French "
+               f"total market for industries and the S&amp;P 500 for themes. "
+               f"Factors are long-short already and are shown unhedged. Hover "
+               f"a value for its raw return and beta.")
     else:
-        how = "Bars show <b>raw</b> total returns, with no adjustment for the market."
+        how = "Returns are <b>raw</b> total returns, with no adjustment for the market."
     cards = []
     for sp in reversed(spikes):
         peak = sp["peak"].date()
-        charts = "".join(_detail_chart(res, peak, f, k, col) for f in FAMILIES)
+        fams = "".join(_family_block(res, peak, f, k, col) for f in FAMILIES)
         cards.append(
             f'<section class="spike" id="{view}-s{peak}">'
             f'<h2>Spike peaking {peak}: 12M decile spread {sp["peak_value"]:.0%}</h2>'
             f'<div class="sub">Above the threshold from {sp["start"].date()} '
             f'to {sp["end"].date()} · {VIEWS[view]["label"].lower()}</div>'
-            f'{_legend(res, peak)}{_reversal_line(res, peak, col)}'
-            f'<div class="charts">{charts}</div></section>')
-    summary_charts = "".join(_summary_chart(res, spikes, f, col)
-                             for f in ("Industry", "Theme"))
-    swatches = (f'<div class="legend"><span class="item"><span class="sw" '
-                f'style="background:{INTO_COLOR}"></span><b>Into the peak</b> '
-                f'({months} months ending at it)</span><span class="item">'
-                f'<span class="sw" style="background:{OUT_COLOR}"></span>'
-                f'<b>After the peak</b> ({months} months after it)</span></div>')
+            f'{_legend(res, peak)}{_reversal_line(res, peak, col)}{fams}</section>')
+    summary = "".join(_summary_card(res, sp, col, view) for sp in reversed(spikes))
     warn = "".join(f'<p class="note">⚠ {html.escape(w)}</p>' for w in warnings)
     return f"""<div class="view" data-view="{view}">
 <section>
-  <h2>Leaders and laggards around each spike</h2>
+  <h2>Summary: best and worst around each spike</h2>
   <p class="desc">A spike is a stretch where the equal-weighted 12M decile
   spread ran above {thr:.0%}, its {pctile:.0%} percentile since 1995 (stretches
-  less than 3 months apart are merged). "Into" is the {months} months ending at
-  the peak, the same window the 12M spread measures. "After" is the
-  {months} months after the peak. The charts show, for each spike, the best
-  and worst group going in and what it returned afterwards. The table lists
-  the same for every family, grouped by spike; a negative rank correlation
-  means leadership reversed after the peak.</p>
+  less than 3 months apart are merged). <span style="color:{INTO_COLOR}">■</span>
+  <b>Into the peak</b> is the {months} months ending at the peak, the same
+  window the 12M spread measures; <span style="color:{OUT_COLOR}">■</span>
+  <b>After the peak</b> is the {months} months after it. Each spike below lists
+  the best and worst industry, factor and theme in each window, with both
+  windows' returns on one scale. Its detail section further down ranks the top
+  and bottom {k}.</p>
   <p class="desc">{how}</p>
-  {swatches}
-  <div class="charts one">{summary_charts}</div>
-  {_summary_table(res, spikes, col, view)}
+  <div class="cards">{summary}</div>
   <p class="note">{" · ".join(f"<b>{PLURAL[f]}</b>: {FAMILY_NOTES[f]}" for f in FAMILIES)}.
   The average-member benchmark uses today's S&amp;P 500 members, so it omits
-  companies that later left the index. Fama-French data lags
-  by about a month, so its after-peak window can end early; those windows are
-  marked partial.</p>
+  companies that later left the index. Fama-French data lags by about a month,
+  so its after-peak window can end early; those windows are marked partial.</p>
   <p class="dl">Dataset: <a href="../data/spike_attribution.csv">spike_attribution.csv</a>
   (raw and hedged returns, betas and market returns)</p>
   {warn}
@@ -805,8 +799,7 @@ def build_report(res: pd.DataFrame, spikes: list[dict], thr: float,
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dispersion Spike Attribution</title>
-<style>{CSS}</style>
-{plotly_script_tag()}</head>
+<style>{CSS}</style></head>
 <body>
 <header>
   <h1>Dispersion spike attribution</h1>

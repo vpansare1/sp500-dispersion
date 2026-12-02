@@ -149,6 +149,15 @@ window the 12M spread measures) and coming **out** of it (the 12 months after).
   biotech, miners, banks, bitcoin, oil, gold, Treasuries...), each where its
   history covers the window.
 
+The report opens on **beta-hedged** returns, with a toggle to raw ones.
+Hedged return = group return - beta x market return over the same window (a
+hedge set at the window start and held), so high-beta groups don't "lead"
+just because the market rallied. Beta comes from weekly returns over the two
+years before each window (at least one year required); the market is the
+average S&P 500 member for sectors, the Fama-French total market for
+industries and the S&P 500 for themes. Factors are long-short already and are
+shown unhedged. The CSV carries both returns, the beta and the market return.
+
 Each spike also gets a reversal check: how the three best and three worst
 groups going in did afterwards, and the rank correlation between into and
 out returns (negative = leadership flipped).

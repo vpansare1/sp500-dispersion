@@ -595,14 +595,14 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2010-03-09,Factor,Momentum: winners minus losers,into,2009-03-09,2010-03-09,-0.542529,,False,,,
 2010-03-09,Theme,Crude oil,into,2009-03-09,2010-03-09,0.731251,,False,0.5169,0.685734,0.376791
 2010-03-09,Theme,US dollar index,into,2009-03-09,2010-03-09,-0.094596,,False,-0.1275,0.685734,-0.007177
-2010-03-09,Theme,Emerging markets (EEM),into,2009-03-09,2010-03-09,1.024798,,False,1.3034,0.685734,0.130979
+2010-03-09,Theme,Emerging markets (EEM),into,2009-03-09,2010-03-09,1.0248,,False,1.3034,0.685734,0.13098
 2010-03-09,Theme,Gold,into,2009-03-09,2010-03-09,0.222622,,False,-0.1041,0.685734,0.294016
 2010-03-09,Theme,Clean energy (ICLN),into,2009-03-09,2010-03-09,0.406093,,False,,0.685734,
 2010-03-09,Theme,Software (IGV),into,2009-03-09,2010-03-09,0.749178,,False,0.8932,0.685734,0.136691
-2010-03-09,Theme,Regional banks (KRE),into,2009-03-09,2010-03-09,0.747488,,False,1.3937,0.685734,-0.208227
-2010-03-09,Theme,Long Treasuries (TLT),into,2009-03-09,2010-03-09,-0.099267,,False,-0.1534,0.685734,0.005946
+2010-03-09,Theme,Regional banks (KRE),into,2009-03-09,2010-03-09,0.747487,,False,1.3937,0.685734,-0.208228
+2010-03-09,Theme,Long Treasuries (TLT),into,2009-03-09,2010-03-09,-0.099267,,False,-0.1534,0.685734,0.005943
 2010-03-09,Theme,REITs (VNQ),into,2009-03-09,2010-03-09,1.304866,,False,1.2755,0.685734,0.430223
-2010-03-09,Theme,Homebuilders (XHB),into,2009-03-09,2010-03-09,1.057308,,False,1.6323,0.685734,-0.062015
+2010-03-09,Theme,Homebuilders (XHB),into,2009-03-09,2010-03-09,1.057308,,False,1.6323,0.685734,-0.062013
 2010-03-09,Theme,Banks (KBW Bank),into,2009-03-09,2010-03-09,1.5,,False,1.6437,0.685734,0.372866
 2010-03-09,Theme,Transports (Dow Transports),into,2009-03-09,2010-03-09,0.988532,,False,1.0572,0.685734,0.26357
 2010-03-09,Theme,Utilities (Dow Utilities),into,2009-03-09,2010-03-09,0.294929,,False,0.7914,0.685734,-0.247742
@@ -670,7 +670,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2010-03-09,Factor,Momentum: winners minus losers,out,2010-03-09,2011-03-08,0.070032,,False,,,
 2010-03-09,Theme,Crude oil,out,2010-03-09,2011-03-08,0.288747,,False,0.7356,0.159034,0.171755
 2010-03-09,Theme,US dollar index,out,2010-03-09,2011-03-08,-0.047028,,False,-0.1476,0.159034,-0.023547
-2010-03-09,Theme,Emerging markets (EEM),out,2010-03-09,2011-03-08,0.154219,,False,1.2473,0.159034,-0.044136
+2010-03-09,Theme,Emerging markets (EEM),out,2010-03-09,2011-03-08,0.154218,,False,1.2473,0.159034,-0.044137
 2010-03-09,Theme,Gold,out,2010-03-09,2011-03-08,0.271747,,False,-0.0464,0.159034,0.279132
 2010-03-09,Theme,Clean energy (ICLN),out,2010-03-09,2011-03-08,-0.076812,,False,1.7373,0.159034,-0.353105
 2010-03-09,Theme,Software (IGV),out,2010-03-09,2011-03-08,0.266959,,False,0.8737,0.159034,0.128011
@@ -747,14 +747,14 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2021-03-18,Theme,Bitcoin,into,2020-03-18,2021-03-18,10.04507,,False,0.7936,0.632734,9.542932
 2021-03-18,Theme,Crude oil,into,2020-03-18,2021-03-18,1.945508,,False,1.087,0.632734,1.257754
 2021-03-18,Theme,US dollar index,into,2020-03-18,2021-03-18,-0.092032,,False,-0.0112,0.632734,-0.084958
-2021-03-18,Theme,Emerging markets (EEM),into,2020-03-18,2021-03-18,0.757379,,False,0.7559,0.632734,0.279087
+2021-03-18,Theme,Emerging markets (EEM),into,2020-03-18,2021-03-18,0.757379,,False,0.7559,0.632734,0.279086
 2021-03-18,Theme,Gold,into,2020-03-18,2021-03-18,0.172748,,False,0.1495,0.632734,0.078151
 2021-03-18,Theme,Clean energy (ICLN),into,2020-03-18,2021-03-18,1.691862,,False,1.0115,0.632734,1.051865
 2021-03-18,Theme,Software (IGV),into,2020-03-18,2021-03-18,0.774125,,False,1.031,0.632734,0.121773
-2021-03-18,Theme,Regional banks (KRE),into,2020-03-18,2021-03-18,1.323479,,False,1.256,0.632734,0.528763
+2021-03-18,Theme,Regional banks (KRE),into,2020-03-18,2021-03-18,1.323478,,False,1.256,0.632734,0.528762
 2021-03-18,Theme,Long Treasuries (TLT),into,2020-03-18,2021-03-18,-0.059205,,False,-0.1671,0.632734,0.046547
-2021-03-18,Theme,REITs (VNQ),into,2020-03-18,2021-03-18,0.515719,,False,0.7841,0.632734,0.019608
-2021-03-18,Theme,Homebuilders (XHB),into,2020-03-18,2021-03-18,1.641679,,False,1.0458,0.632734,0.979992
+2021-03-18,Theme,REITs (VNQ),into,2020-03-18,2021-03-18,0.515717,,False,0.7841,0.632734,0.019607
+2021-03-18,Theme,Homebuilders (XHB),into,2020-03-18,2021-03-18,1.641677,,False,1.0458,0.632734,0.979991
 2021-03-18,Theme,Banks (KBW Bank),into,2020-03-18,2021-03-18,1.030962,,False,1.2259,0.632734,0.25531
 2021-03-18,Theme,Transports (Dow Transports),into,2020-03-18,2021-03-18,1.029429,,False,1.1611,0.632734,0.294771
 2021-03-18,Theme,Utilities (Dow Utilities),into,2020-03-18,2021-03-18,0.147548,,False,0.6321,0.632734,-0.252414
@@ -826,11 +826,11 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2021-03-18,Theme,US dollar index,out,2021-03-18,2022-03-17,0.067066,,False,-0.166,0.126731,0.088103
 2021-03-18,Theme,Emerging markets (EEM),out,2021-03-18,2022-03-17,-0.146698,,False,0.8317,0.126731,-0.252095
 2021-03-18,Theme,Gold,out,2021-03-18,2022-03-17,0.121616,,False,0.2935,0.126731,0.084419
-2021-03-18,Theme,Clean energy (ICLN),out,2021-03-18,2022-03-17,-0.062481,,False,1.2299,0.126731,-0.218348
+2021-03-18,Theme,Clean energy (ICLN),out,2021-03-18,2022-03-17,-0.062481,,False,1.2299,0.126731,-0.218347
 2021-03-18,Theme,Software (IGV),out,2021-03-18,2022-03-17,-0.010307,,False,0.9136,0.126731,-0.126083
 2021-03-18,Theme,Regional banks (KRE),out,2021-03-18,2022-03-17,0.04902,,False,1.4059,0.126731,-0.129154
-2021-03-18,Theme,Long Treasuries (TLT),out,2021-03-18,2022-03-17,-6.8e-05,,False,-0.1734,0.126731,0.021905
-2021-03-18,Theme,REITs (VNQ),out,2021-03-18,2022-03-17,0.193271,,False,1.2743,0.126731,0.031772
+2021-03-18,Theme,Long Treasuries (TLT),out,2021-03-18,2022-03-17,-6.9e-05,,False,-0.1734,0.126731,0.021904
+2021-03-18,Theme,REITs (VNQ),out,2021-03-18,2022-03-17,0.193272,,False,1.2743,0.126731,0.031773
 2021-03-18,Theme,Homebuilders (XHB),out,2021-03-18,2022-03-17,0.062326,,False,1.5744,0.126731,-0.137196
 2021-03-18,Theme,Banks (KBW Bank),out,2021-03-18,2022-03-17,0.055384,,False,1.3961,0.126731,-0.121546
 2021-03-18,Theme,Transports (Dow Transports),out,2021-03-18,2022-03-17,0.172137,,False,1.1338,0.126731,0.028449
@@ -906,7 +906,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2026-06-03,Theme,Clean energy (ICLN),into,2025-06-02,2026-06-03,0.867927,,False,0.6827,0.272533,0.681859
 2026-06-03,Theme,Software (IGV),into,2025-06-02,2026-06-03,-0.035982,,False,1.3336,0.272533,-0.399437
 2026-06-03,Theme,Regional banks (KRE),into,2025-06-02,2026-06-03,0.232771,,False,1.1394,0.272533,-0.077758
-2026-06-03,Theme,Long Treasuries (TLT),into,2025-06-02,2026-06-03,0.047451,,False,0.1515,0.272533,0.006165
+2026-06-03,Theme,Long Treasuries (TLT),into,2025-06-02,2026-06-03,0.047451,,False,0.1515,0.272533,0.006166
 2026-06-03,Theme,REITs (VNQ),into,2025-06-02,2026-06-03,0.097547,,False,0.719,0.272533,-0.098398
 2026-06-03,Theme,Homebuilders (XHB),into,2025-06-02,2026-06-03,0.124069,,False,1.0658,0.272533,-0.166402
 2026-06-03,Theme,Banks (KBW Bank),into,2025-06-02,2026-06-03,0.329274,,False,1.2076,0.272533,0.000171
@@ -975,15 +975,15 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2026-06-03,Factor,Investment: conservative minus aggressive,out,2026-06-03,2026-09-30,0.028567,,True,,,
 2026-06-03,Factor,Momentum: winners minus losers,out,2026-06-03,2026-09-30,-0.07993,,True,,,
 2026-06-03,Theme,Speculative growth (ARKK),out,2026-06-03,2026-12-02,-0.043117,,True,1.9947,-0.020178,-0.002867
-2026-06-03,Theme,Bitcoin,out,2026-06-03,2026-12-02,-0.077876,,True,0.774,-0.020178,-0.062259
-2026-06-03,Theme,Crude oil,out,2026-06-03,2026-12-02,-0.089252,,True,-0.1376,-0.020178,-0.092029
-2026-06-03,Theme,US dollar index,out,2026-06-03,2026-12-02,0.05319,,True,-0.0557,-0.020178,0.052066
+2026-06-03,Theme,Bitcoin,out,2026-06-03,2026-12-02,-0.078541,,True,0.774,-0.020178,-0.062923
+2026-06-03,Theme,Crude oil,out,2026-06-03,2026-12-02,-0.089565,,True,-0.1376,-0.020178,-0.092341
+2026-06-03,Theme,US dollar index,out,2026-06-03,2026-12-02,0.05326,,True,-0.0557,-0.020178,0.052136
 2026-06-03,Theme,Emerging markets (EEM),out,2026-06-03,2026-12-02,-0.137991,,True,0.8298,-0.020178,-0.121246
-2026-06-03,Theme,Gold,out,2026-06-03,2026-12-02,-0.174551,,True,0.1527,-0.020178,-0.17147
+2026-06-03,Theme,Gold,out,2026-06-03,2026-12-02,-0.174931,,True,0.1527,-0.020178,-0.171851
 2026-06-03,Theme,Clean energy (ICLN),out,2026-06-03,2026-12-02,-0.333426,,True,0.5762,-0.020178,-0.3218
 2026-06-03,Theme,Software (IGV),out,2026-06-03,2026-12-02,0.002184,,True,1.3041,-0.020178,0.028498
 2026-06-03,Theme,Regional banks (KRE),out,2026-06-03,2026-12-02,0.020071,,True,1.0126,-0.020178,0.040503
-2026-06-03,Theme,Long Treasuries (TLT),out,2026-06-03,2026-12-02,-0.045929,,True,-0.026,-0.020178,-0.046454
+2026-06-03,Theme,Long Treasuries (TLT),out,2026-06-03,2026-12-02,-0.045929,,True,-0.026,-0.020178,-0.046455
 2026-06-03,Theme,REITs (VNQ),out,2026-06-03,2026-12-02,0.028449,,True,0.5328,-0.020178,0.0392
 2026-06-03,Theme,Homebuilders (XHB),out,2026-06-03,2026-12-02,-0.008369,,True,0.9005,-0.020178,0.0098
 2026-06-03,Theme,Banks (KBW Bank),out,2026-06-03,2026-12-02,-0.02244,,True,1.1838,-0.020178,0.001448

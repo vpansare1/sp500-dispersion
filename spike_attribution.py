@@ -53,6 +53,9 @@ PRICE_START = "1992-01-01"   # two years of beta history before the first window
 BETA_WEEKS = 104             # beta estimated from 2 years of weekly returns...
 BETA_MIN_WEEKS = 52          # ...and at least 1 year of them
 THEME_MARKET = "^GSPC"       # benchmark for hedging themes
+BETA_CLIP = 0.5              # cap single-stock WEEKLY returns at +/-50%, for
+                             # beta estimation only (see weekly_inputs)
+BETA_RANGE = (-1.0, 3.0)     # betas outside this are flagged in the report
 FRENCH_URL = ("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
               "{}_CSV.zip")
 
@@ -332,7 +335,11 @@ def weekly_inputs(data: dict, spx: pd.Series) -> dict:
     industries against the Fama-French total market (both value-weighted),
     themes against the S&P 500."""
     w = {}
-    stock_w = weekly_from_prices(data["prices"])
+    # Beta inputs only: a single bad weekly print in Yahoo's oldest adjusted
+    # prices (one stock "up 400%" for a week) can dominate a thin early-1990s
+    # sector and produce betas near 4. Capping each stock's weekly return
+    # at +/-BETA_CLIP removes that without touching any reported return.
+    stock_w = weekly_from_prices(data["prices"]).clip(-BETA_CLIP, BETA_CLIP)
     sec = data["sectors"].reindex(stock_w.columns)
     w["Sector"] = (stock_w.T.groupby(sec).mean().T, stock_w.mean(axis=1))
     if "ff49" in data and "ff_mkt" in data:
@@ -858,6 +865,14 @@ def main() -> int:
         print("WARNING:", w, file=sys.stderr)
 
     res = attribute(spikes, args.window, data, spx)
+    odd = res[res["beta"].notna() & ~res["beta"].between(*BETA_RANGE)]
+    if len(odd):
+        data["warnings"].append(
+            "Betas outside " + f"{BETA_RANGE[0]:g} to {BETA_RANGE[1]:g}, so their "
+            "hedged returns are unreliable: " + "; ".join(
+                f"{r.group} ({r.spike_peak}, {r.window}) {r.beta:.2f}"
+                for r in odd.itertuples()))
+        print("WARNING:", data["warnings"][-1], file=sys.stderr)
     DATA_DIR.mkdir(exist_ok=True)
     OUT_DIR.mkdir(exist_ok=True)
     res.to_csv(OUT_CSV, index=False)

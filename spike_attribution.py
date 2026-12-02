@@ -228,6 +228,30 @@ def load_french(name: str) -> pd.DataFrame:
     return df.where(df > -99) / 100.0               # -99.99 / -999 = missing
 
 
+def _retry_missing(px: pd.DataFrame, tickers: list[str], warnings: list[str],
+                   what: str) -> pd.DataFrame:
+    """yfinance sometimes drops a ticker from a batch without an error, which
+    would silently shift a sector's average (one missing stock moved a 1998
+    sector return by 30 points between two runs). Retry those tickers in
+    small batches, and report any that still have no data."""
+    px = px.dropna(axis=1, how="all")
+    missing = [t for t in tickers if t not in px.columns]
+    if missing:
+        print(f"retrying {len(missing)} ticker(s) with no data: {missing}")
+        try:
+            extra = dl.download_prices(missing, start="1994-01-01",
+                                       batch_size=5).dropna(axis=1, how="all")
+            extra = extra[[c for c in extra.columns if c in missing]]
+            px = px.join(extra, how="outer")
+        except Exception as exc:  # noqa: BLE001
+            print(f"retry failed: {exc}", file=sys.stderr)
+        missing = [t for t in tickers if t not in px.columns]
+    if missing:
+        warnings.append(f"No price data for {len(missing)} {what} ticker(s), "
+                        f"left out of the averages: {', '.join(missing)}")
+    return px
+
+
 def load_inputs() -> dict:
     """Everything except the dispersion history. A source that fails is
     reported and skipped, so one dead feed doesn't sink the whole report."""
@@ -235,8 +259,9 @@ def load_inputs() -> dict:
 
     members = dl.get_sp500_constituents()
     print(f"{len(members)} constituents; downloading prices since 1994...")
-    prices = dl.download_prices(members["ticker"].tolist(),
-                                start="1994-01-01").dropna(axis=1, how="all")
+    tickers = members["ticker"].tolist()
+    prices = dl.download_prices(tickers, start="1994-01-01")
+    prices = _retry_missing(prices, tickers, data["warnings"], "S&P 500 member")
     data["prices"] = prices
     data["sectors"] = members.set_index("ticker")["sector"]
 
@@ -256,6 +281,7 @@ def load_inputs() -> dict:
     try:
         tick = [t for _, t in THEMES]
         px = dl.download_prices(tick, start="1994-01-01")
+        px = _retry_missing(px, tick, data["warnings"], "theme")
         data["themes"] = px.rename(columns={t: n for n, t in THEMES})
     except Exception as exc:  # noqa: BLE001
         data["warnings"].append(f"Theme prices unavailable: {exc}")
@@ -361,10 +387,16 @@ CSS = dl._INDEX_CSS + """
 .chart .note{margin:2px 4px 0}
 .fig{min-width:540px}            /* narrow screens scroll the chart sideways */
 .scroll{overflow-x:auto}
-table.summary th,table.summary td{text-align:left;vertical-align:top}
-table.summary td:first-child{white-space:nowrap}
-table.summary td:nth-child(2),table.summary th:nth-child(2),
-table.summary td:last-child,table.summary th:last-child{text-align:right}
+table.summary{min-width:640px}
+table.summary th,table.summary td{text-align:left;padding:5px 10px}
+table.summary td:nth-child(3),table.summary td:nth-child(4),
+table.summary td:nth-child(6),table.summary td:nth-child(7),
+table.summary th:nth-child(3),table.summary th:nth-child(4),
+table.summary th:nth-child(6),table.summary th:nth-child(7){text-align:right;
+  white-space:nowrap}
+table.summary td:first-child{color:#666;padding-left:18px}
+table.summary tr.grp td{background:#f3f5f8;font-weight:600;color:#222;
+  padding:7px 10px;border-top:2px solid #dde1e6}
 p.dl{font-size:13px;margin:8px 4px}
 """
 
@@ -516,29 +548,35 @@ def _summary_chart(res: pd.DataFrame, spikes: list[dict], family: str) -> str:
 
 
 def _summary_table(res: pd.DataFrame, spikes: list[dict]) -> str:
-    trs = []
+    """One block per spike: a header row with the peak, its 12M spread and
+    the into/after rank correlations, then a row per family with the best
+    and worst group going in and what each returned after the peak."""
+    body = []
     for sp in reversed(spikes):
         peak = sp["peak"].date()
-        cells = [f'<a href="#s{peak}">{peak}</a>', f"{sp['peak_value']:.0%}"]
+        corr = []
         for fam in ("Sector", "Industry"):
-            into = _returns(res, peak, fam, "into")
+            st = reversal_stats(res, peak, fam)
+            if st and not pd.isna(st["corr"]):
+                corr.append(f"{fam.lower()} {st['corr']:+.2f}")
+        corr_txt = (f' · into vs after rank correlation: {", ".join(corr)}'
+                    if corr else "")
+        body.append(
+            f'<tr class="grp"><td colspan="7"><a href="#s{peak}">{peak}</a>'
+            f' · 12M spread {sp["peak_value"]:.0%}{corr_txt}</td></tr>')
+        for fam in FAMILIES:
+            into = _returns(res, peak, fam, "into").dropna()
             out = _returns(res, peak, fam, "out")
             if into.empty:
-                cells += ["–", "–"]
                 continue
-            best, worst = into.idxmax(), into.idxmin()
-            cells.append(f"{html.escape(best)} {_pct(into[best])} → "
-                         f"{_pct(out.get(best))}")
-            cells.append(f"{html.escape(worst)} {_pct(into[worst])} → "
-                         f"{_pct(out.get(worst))}")
-        st = reversal_stats(res, peak, "Sector")
-        cells.append("–" if not st or pd.isna(st["corr"]) else f"{st['corr']:+.2f}")
-        trs.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
-    return ('<div class="scroll"><table class="summary"><thead><tr><th>Peak</th>'
-            '<th>12M spread</th><th>Best sector in → after</th>'
-            '<th>Worst sector in → after</th><th>Best industry in → after</th>'
-            '<th>Worst industry in → after</th><th>Sector rank corr.</th>'
-            '</tr></thead><tbody>' + "".join(trs) + "</tbody></table></div>")
+            cells = [PLURAL[fam]]
+            for g in (into.idxmax(), into.idxmin()):
+                cells += [html.escape(str(g)), _pct(into[g]), _pct(out.get(g))]
+            body.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    return ('<div class="scroll"><table class="summary"><thead><tr>'
+            '<th></th><th>Best going in</th><th>Into</th><th>After</th>'
+            '<th>Worst going in</th><th>Into</th><th>After</th></tr></thead>'
+            '<tbody>' + "".join(body) + "</tbody></table></div>")
 
 
 def plotly_script_tag() -> str:
@@ -590,8 +628,9 @@ def build_report(res: pd.DataFrame, spikes: list[dict], thr: float,
   less than 3 months apart are merged). "Into" is the {months} months ending at
   the peak, the same window the 12M spread measures. "After" is the
   {months} months after the peak. The charts show, for each spike, the best
-  and worst group going in and what it returned afterwards. A negative rank
-  correlation in the table means leadership reversed after the peak.</p>
+  and worst group going in and what it returned afterwards. The table lists
+  the same for every family, grouped by spike; a negative rank correlation
+  means leadership reversed after the peak.</p>
   {swatches}
   <div class="charts one">{summary_charts}</div>
   {_summary_table(res, spikes)}

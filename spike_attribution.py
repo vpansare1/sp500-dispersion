@@ -465,6 +465,11 @@ table.rk td.num{color:#888;width:34px;text-align:right;white-space:nowrap}
 table.rk td.name{min-width:150px}
 table.rk tr.grp td{background:#f3f5f8;font-weight:600;font-size:12px;
   color:#333;padding:5px 8px;border-bottom:1px solid #e2e6eb}
+table.rk tr.grp .sw{display:inline-block;width:10px;height:10px;
+  border-radius:2px;margin-right:6px;vertical-align:0}
+table.rk tr.pairstart td{border-top:10px solid #fff}
+.rnk b{color:#111;font-weight:600}
+table.rk tr.pairgap td{border-top:6px solid #fff}
 table.rk td.role{color:#555;white-space:nowrap;width:120px}
 .bar{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .bars{display:flex;flex-direction:column;gap:3px}
@@ -477,13 +482,10 @@ table.rk td.role{color:#555;white-space:nowrap;width:120px}
 .fam{margin:14px 0 6px}
 .fam h3{font-size:15px;margin:4px 4px 2px}
 .fam .note{margin:0 4px 6px}
-.pair{display:grid;grid-template-columns:1fr;gap:12px}
-.pair .cap{font-size:13px;font-weight:600;margin:4px 4px 4px}
-.pair .cap .sw,table.rk th .sw{display:inline-block;width:10px;height:10px;
+table.rk th .sw{display:inline-block;width:10px;height:10px;
   border-radius:2px;margin:0 5px 0 8px;vertical-align:0}
-.pair .cap .sw{margin-left:0}
 table.rk{min-width:560px;max-width:820px}
-.pair>div,.cards>div{min-width:0}  /* let grid cells shrink; tables scroll */
+.cards>div{min-width:0}  /* let grid cells shrink; tables scroll */
 .cards{display:grid;grid-template-columns:1fr;gap:4px}
 .card{border-top:1px solid #e6e6e6;padding:10px 0 4px}
 .card h3{font-size:15px;margin:4px 4px 2px}
@@ -579,55 +581,60 @@ def _ranks(s: pd.Series) -> pd.Series:
     return s.rank(ascending=False, method="min")
 
 
-def _ranked_table(res, peak, family: str, by: str, k: int, col: str,
-                  scale) -> str:
-    """Best k and worst k groups ranked by return in window `by`, with both
-    windows' returns as bars and the rank each group held in the other
-    window."""
+def _reversal_table(res, peak, family: str, k: int, col: str, scale) -> str:
+    """One table in four blocks, paired to show reversals:
+        best k into the peak   ->  worst k after the peak
+        worst k into the peak  ->  best k after the peak
+    Every row shows both windows' returns as stacked bars, its rank in the
+    block's window (#), and its rank in the other window beside that bar --
+    emphasised when it also sits in that window's top or bottom k."""
     into = _returns(res, peak, family, "into", col).dropna()
     out = _returns(res, peak, family, "out", col).dropna()
-    s = into if by == "into" else out
-    if s.empty:
-        return '<p class="note">No data for this window.</p>'
-    other = "out" if by == "into" else "into"
-    r_into, r_out = _ranks(into), _ranks(out)
-    ranks = {"into": r_into, "out": r_out}
-    n = {"into": len(into), "out": len(out)}
-    order = s.sort_values(ascending=False)
-    if len(order) <= 2 * k:
-        blocks = [("", list(order.index))]
-    else:
-        blocks = [(f"Best {k}", list(order.index[:k])),
-                  (f"Worst {k}", list(order.index[-k:]))]
+    if into.empty and out.empty:
+        return '<p class="note">No data.</p>'
+    data = {"into": into, "out": out}
+    ranks = {w: _ranks(v) for w, v in data.items()}
+    n = {w: len(v) for w, v in data.items()}
+    blocks = [("into", "best"), ("out", "worst"), ("into", "worst"), ("out", "best")]
 
-    def cell(g):
+    def extreme(w, g):
+        r = ranks[w].get(g)
+        return r is not None and (r <= k or r > n[w] - k)
+
+    def cell(g, by):
+        other = "out" if by == "into" else "into"
         lines = []
         for w in ("into", "out"):
-            v = (into if w == "into" else out).get(g, np.nan)
             rank = ""
             if w == other and g in ranks[w].index:
                 rank = f"#{int(ranks[w][g])} of {n[w]}"
-            lines.append(_bar(v, scale, INTO_COLOR if w == "into" else OUT_COLOR,
+                if extreme(w, g):
+                    rank = f"<b>{rank}</b>"
+            lines.append(_bar(data[w].get(g, np.nan), scale,
+                              INTO_COLOR if w == "into" else OUT_COLOR,
                               _tip(res, peak, family, w, g, col), rank,
                               "Into" if w == "into" else "After"))
         return f'<div class="bars">{"".join(lines)}</div>'
 
     body = []
-    for label, groups in blocks:
-        if label:
-            body.append(f'<tr class="grp"><td colspan="3">{label} '
-                        f'{WINDOW_LABEL[by].lower()}</td></tr>')
+    for i, (by, which) in enumerate(blocks):
+        s = data[by].sort_values(ascending=False)
+        if s.empty:
+            continue
+        groups = list(s.index[:k]) if which == "best" else list(s.index[-k:])
+        color = INTO_COLOR if by == "into" else OUT_COLOR
+        sep = " pairstart" if i in (0, 2) else ""
+        body.append(f'<tr class="grp{sep}"><td colspan="3"><span class="sw" '
+                    f'style="background:{color}"></span>{which.capitalize()} '
+                    f'{min(k, len(s))} {WINDOW_LABEL[by].lower()}</td></tr>')
         for g in groups:
             body.append(
                 f'<tr><td class="num">#{int(ranks[by][g])}</td>'
                 f'<td class="name">{html.escape(str(g))}</td>'
-                f'<td>{cell(g)}</td></tr>')
-    color = INTO_COLOR if by == "into" else OUT_COLOR
-    return (f'<div><div class="cap"><span class="sw" style="background:{color}">'
-            f'</span>Ranked by return {WINDOW_LABEL[by].lower()}</div>'
-            f'<div class="scroll"><table class="rk"><thead><tr><th></th>'
+                f'<td>{cell(g, by)}</td></tr>')
+    return (f'<div class="scroll"><table class="rk"><thead><tr><th></th>'
             f'<th>{family}</th><th>{RETURN_HEAD}</th></tr></thead>'
-            f'<tbody>{"".join(body)}</tbody></table></div></div>')
+            f'<tbody>{"".join(body)}</tbody></table></div>')
 
 
 def _family_block(res, peak, family: str, k: int, col: str) -> str:
@@ -635,15 +642,14 @@ def _family_block(res, peak, family: str, k: int, col: str) -> str:
     out = _returns(res, peak, family, "out", col).dropna()
     if into.empty and out.empty:
         return ""
-    # one scale for both tables and both windows, so every bar is comparable
+    # one scale for every bar in the table, so all are comparable
     shown = set()
     for s in (into, out):
-        if len(s) <= 2 * k:
-            shown |= set(s.index)
-        else:
-            shown |= set(s.nlargest(k).index) | set(s.nsmallest(k).index)
+        shown |= set(s.nlargest(k).index) | set(s.nsmallest(k).index)
     scale = _scale(list(into.reindex(list(shown))) + list(out.reindex(list(shown))))
-    note = f"{len(into.index.union(out.index))} {PLURAL[family].lower()}."
+    note = (f"{len(into.index.union(out.index))} {PLURAL[family].lower()}. "
+            f"Bold ranks mark a group that was also among the {k} best or "
+            f"worst in the other window.")
     if family == "Factor" and col == "hedged":
         note += " Long-short already, so shown unhedged."
     _, b, partial = _window_span(res, peak, "out", family)
@@ -652,10 +658,7 @@ def _family_block(res, peak, family: str, k: int, col: str) -> str:
     if col == "hedged" and family != "Factor":
         note += " Hover a value for its raw return and beta."
     return (f'<div class="fam"><h3>{PLURAL[family]}</h3><p class="note">{note}</p>'
-            f'<div class="pair">'
-            f'{_ranked_table(res, peak, family, "into", k, col, scale)}'
-            f'{_ranked_table(res, peak, family, "out", k, col, scale)}'
-            f'</div></div>')
+            f'{_reversal_table(res, peak, family, k, col, scale)}</div>')
 
 
 def _legend(res: pd.DataFrame, peak) -> str:
@@ -700,19 +703,23 @@ def _summary_card(res, sp: dict, col: str, view: str) -> str:
         out = _returns(res, peak, fam, "out", col).dropna()
         if into.empty:
             continue
-        picks = [("Best going in", into.idxmax()), ("Worst going in", into.idxmin())]
+        picks = [("Best going in", into.idxmax())]
         if not out.empty:
-            picks += [("Best after", out.idxmax()), ("Worst after", out.idxmin())]
+            picks.append(("Worst after", out.idxmin()))
+        picks.append(("Worst going in", into.idxmin()))
+        if not out.empty:
+            picks.append(("Best after", out.idxmax()))
         groups = [g for _, g in picks]
         scale = _scale(list(into.reindex(groups)) + list(out.reindex(groups)))
         body.append(f'<tr class="grp"><td colspan="3">{PLURAL[fam]}</td></tr>')
-        for role, g in picks:
+        for i, (role, g) in enumerate(picks):
             bars = (_bar(into.get(g, np.nan), scale, INTO_COLOR,
                          _tip(res, peak, fam, "into", g, col), label="Into")
                     + _bar(out.get(g, np.nan), scale, OUT_COLOR,
                            _tip(res, peak, fam, "out", g, col), label="After"))
+            gap = ' class="pairgap"' if i == 2 else ""
             body.append(
-                f'<tr><td class="role">{role}</td>'
+                f'<tr{gap}><td class="role">{role}</td>'
                 f'<td class="name">{html.escape(str(g))}</td>'
                 f'<td><div class="bars">{bars}</div></td></tr>')
     tag = '<span class="tag">partial</span>' if part else ""
@@ -779,10 +786,11 @@ def _view_html(res: pd.DataFrame, spikes: list[dict], thr: float,
   less than 3 months apart are merged). <span style="color:{INTO_COLOR}">■</span>
   <b>Into the peak</b> is the {months} months ending at the peak, the same
   window the 12M spread measures; <span style="color:{OUT_COLOR}">■</span>
-  <b>After the peak</b> is the {months} months after it. Each spike below lists
-  the best and worst industry, factor and theme in each window, with both
-  windows' returns on one scale. Its detail section further down ranks the top
-  and bottom {k}.</p>
+  <b>After the peak</b> is the {months} months after it. Each spike below pairs
+  the best industry, factor and theme going in with the worst one after the
+  peak, and the worst going in with the best after, with both windows'
+  returns on one scale, so you can see whether leadership flipped. Its detail
+  section further down does the same for the top and bottom {k}.</p>
   <p class="desc">{how}</p>
   <div class="cards">{summary}</div>
   <p class="note">{" · ".join(f"<b>{PLURAL[f]}</b>: {FAMILY_NOTES[f]}" for f in FAMILIES)}.

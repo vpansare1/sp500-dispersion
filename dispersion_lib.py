@@ -243,6 +243,76 @@ def clean_extreme_returns(returns_cs: pd.Series) -> pd.Series:
     return returns_cs.replace([np.inf, -np.inf], np.nan)
 
 
+# --------------------------------------------------------------------------
+# Bad-price detection (flags only -- never changes data)
+# --------------------------------------------------------------------------
+SPLIT_RATIOS = (2, 3, 4, 5, 10, 20)
+
+
+def find_bad_prints(prices: pd.DataFrame, jump: float = 0.20,
+                    retrace: float = 0.75, within: int = 2,
+                    split_tol: float = 0.03) -> pd.DataFrame:
+    """Flag daily prices that look like data errors rather than real moves.
+
+    Size alone can't tell them apart (real 40x runs exist), so this looks for
+    the shapes bad data leaves:
+      reversed    a move of at least `jump` in one day that gives back at
+                  least `retrace` of it within `within` trading days
+      split-like  a one-day move matching a split ratio (-50%, +100%, -66.7%,
+                  ...) to within `split_tol` that does NOT reverse -- the mark
+                  of a split Yahoo didn't adjust for
+      latest day  a move of at least `jump` on the last date, which can't be
+                  checked for a reversal yet
+    Returns one row per flag: ticker, date, prev_price, price, move, status,
+    detail. Nothing is removed or altered.
+    """
+    p = prices.sort_index()
+    prev = p.shift(1)
+    move = p / prev - 1.0
+    big = move.abs() >= jump
+    rows = []
+
+    reverted_at = pd.DataFrame(np.nan, index=p.index, columns=p.columns,
+                               dtype=object)
+    for k in range(within, 0, -1):            # keep the earliest reversal
+        back = p.shift(-k) / prev - 1.0
+        hit = big & (back.abs() <= (1.0 - retrace) * move.abs())
+        reverted_at = reverted_at.mask(hit, k)
+
+    ratios = [r for n in SPLIT_RATIOS for r in (n - 1.0, 1.0 / n - 1.0)]
+    split_like = pd.DataFrame(False, index=p.index, columns=p.columns)
+    for r in ratios:
+        split_like |= ((1.0 + move) / (1.0 + r) - 1.0).abs() <= split_tol
+
+    last = p.index[-1]
+    undone: set = set()          # (row, col) of moves that unwind a bad print
+    for t, d in zip(*np.nonzero(big.to_numpy())):
+        if (t, d) in undone:
+            continue
+        date, tick = p.index[t], p.columns[d]
+        k = reverted_at.iat[t, d]
+        if not pd.isna(k):
+            undone.update((t + j, d) for j in range(1, int(k) + 1))
+        if not pd.isna(k):
+            status = "reversed"
+            detail = f"gave back most of it {int(k)} trading day(s) later"
+        elif split_like.iat[t, d]:
+            status = "split-like"
+            detail = "matches a split ratio and did not reverse"
+        elif date == last:
+            status = "latest day"
+            detail = "can't be checked for a reversal until the next run"
+        else:
+            continue                                  # a real move
+        rows.append({"ticker": tick, "date": date.date(),
+                     "prev_price": round(float(prev.iat[t, d]), 4),
+                     "price": round(float(p.iat[t, d]), 4),
+                     "move": round(float(move.iat[t, d]), 4),
+                     "status": status, "detail": detail})
+    return pd.DataFrame(rows, columns=["ticker", "date", "prev_price", "price",
+                                       "move", "status", "detail"])
+
+
 def horizon_returns(prices: pd.DataFrame, window: int) -> pd.DataFrame:
     """Total return over `window` trading days for every stock, every day."""
     return (prices / prices.shift(window) - 1.0).replace([np.inf, -np.inf], np.nan)
@@ -564,6 +634,7 @@ tr.cold td{background:#e8f1fb}
 .desc{color:#555;font-size:13px;line-height:1.5;margin:6px 6px 2px;
       max-width:980px}
 .dl a{margin-right:16px;font-size:13px;color:#1f77b4}
+table.checks td:last-child,table.checks th:last-child{text-align:left}
 """
 
 
@@ -616,8 +687,46 @@ _CHART_DESCRIPTIONS = {
 }
 
 
+def _flags_html(flags: pd.DataFrame | None, asof: pd.Timestamp) -> str:
+    """'Data checks' section: suspicious prices from the last ~13 months."""
+    if flags is None:
+        return ""
+    f = flags.copy()
+    f["date"] = pd.to_datetime(f["date"])
+    f = f[f["date"] >= asof - pd.Timedelta("400d")]
+    f = f.sort_values("date", ascending=False)
+    if f.empty:
+        body = '<p class="note">No suspicious prices in the last 13 months.</p>'
+    else:
+        shown = f.head(25)
+        trs = "".join(
+            f"<tr><td>{r.date.date()}</td><td>{r.ticker}</td>"
+            f"<td>{r.move:+.1%}</td><td>{r.prev_price:,.2f} → {r.price:,.2f}</td>"
+            f"<td>{r.status}: {r.detail}</td></tr>"
+            for r in shown.itertuples())
+        more = (f'<p class="note">Showing 25 of {len(f)}.</p>'
+                if len(f) > 25 else "")
+        body = ('<table class="checks"><thead><tr><th>Date</th><th>Ticker</th><th>Move</th>'
+                '<th>Price</th><th>Check</th></tr></thead><tbody>'
+                f'{trs}</tbody></table>{more}')
+    return f"""<section id="checks">
+  <h2>Data checks</h2>
+  {body}
+  <p class="note">Prices that look like Yahoo data errors rather than real
+  moves: a one-day jump of 20%+ that mostly reverses within two days, a move
+  that exactly matches a split ratio, or a 20%+ move on the latest day (not yet
+  confirmable). These are flagged for review only; no values are changed. A
+  bad price on a date can affect that day's row and the rows 1, 3, 6 and 12
+  months later, whose lookback lands on it. If one of those rows looks off,
+  run <code>python daily_update.py --recompute-date YYYY-MM-DD</code> once
+  Yahoo has corrected the price. Full log:
+  <a href="../data/price_flags.csv">price_flags.csv</a>.</p>
+</section>"""
+
+
 def build_index_dashboard(ew: pd.DataFrame, cw: pd.DataFrame | None,
-                          spx: pd.Series, out_dir) -> None:
+                          spx: pd.Series, out_dir,
+                          flags: pd.DataFrame | None = None) -> None:
     """One self-contained page: summary stats table + every chart.
 
     Written to <out_dir>/index.html (so enabling GitHub Pages on the repo
@@ -664,7 +773,7 @@ def build_index_dashboard(ew: pd.DataFrame, cw: pd.DataFrame | None,
 <header>
   <h1>S&amp;P 500 Dispersion Monitor</h1>
   <div class="asof">Data through {asof.date()} &middot; {int(ew["n_stocks"].iloc[-1])} constituents</div>
-  <nav><a href="#summary">Summary</a>{''.join(nav)}<a href="spike_attribution.html">Spike attribution</a></nav>
+  <nav><a href="#summary">Summary</a>{''.join(nav)}{'<a href="#checks">Data checks</a>' if flags is not None else ''}<a href="spike_attribution.html">Spike attribution</a></nav>
 </header>
 <main>
 <section id="summary">
@@ -681,6 +790,7 @@ def build_index_dashboard(ew: pd.DataFrame, cw: pd.DataFrame | None,
   </p>
 </section>
 {''.join(body)}
+{_flags_html(flags, asof)}
 </main></body></html>"""
     (out / "index.html").write_text(html, encoding="utf-8")
 

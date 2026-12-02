@@ -36,6 +36,7 @@ OUT_DIR = Path("output")
 CW_CSV = DATA_DIR / "capweighted_dispersion.csv"
 EW_CSV = DATA_DIR / "equal_weighted_dispersion.csv"
 SPX_CSV = DATA_DIR / "spx.csv"
+FLAGS_CSV = DATA_DIR / "price_flags.csv"
 LOOKBACK = "400d"  # ~13 months of trading data covers the 12M horizon
 SPX_START = "1994-01-01"
 
@@ -139,6 +140,34 @@ def refresh_spx() -> pd.Series:
     return spx
 
 
+def update_price_flags(prices: pd.DataFrame) -> pd.DataFrame:
+    """Re-check every date in this fetch for suspicious prices and merge the
+    result into data/price_flags.csv. Flags only: no price or row changes.
+
+    Dates covered by the fetch are judged afresh each run, so a 'latest day'
+    flag becomes 'reversed' if the move unwinds the next day, or disappears
+    if it holds (a real move). Flags older than the fetch are kept as a log.
+    """
+    new = dl.find_bad_prints(prices)
+    new["date"] = pd.to_datetime(new["date"])
+    lo, hi = prices.index.min(), prices.index.max()
+    if FLAGS_CSV.exists():
+        old = pd.read_csv(FLAGS_CSV, parse_dates=["date"])
+        old = old[(old["date"] < lo) | (old["date"] > hi)]
+        merged = pd.concat([old, new], ignore_index=True)
+    else:
+        merged = new
+    merged = merged.sort_values(["date", "ticker"], ascending=[False, True])
+    merged.to_csv(FLAGS_CSV, index=False, date_format="%Y-%m-%d")
+    if len(new):
+        print(f"price check: {len(new)} suspicious price(s) in this fetch "
+              f"({', '.join(new['status'].value_counts().index)}); "
+              f"see {FLAGS_CSV}")
+    else:
+        print("price check: no suspicious prices in this fetch")
+    return merged
+
+
 def drop_thin_dates(prices: pd.DataFrame, frac: float = 0.9) -> pd.DataFrame:
     """Remove intermediate trading days where Yahoo returned prices for only a
     fraction of the universe.
@@ -202,6 +231,7 @@ def main() -> int:
             prices = dl.download_prices(tickers, start=start, end=end,
                                         require_coverage=True).dropna(axis=1, how="all")
             prices = drop_thin_dates(prices.loc[:target])
+            update_price_flags(prices)
             if len(prices) == 0 or prices.index[-1].normalize() != target:
                 print(f"target date {target.date()} not a trading day / not in data "
                       f"(last available: {prices.index[-1].date() if len(prices) else 'none'})",
@@ -217,6 +247,7 @@ def main() -> int:
             prices = dl.download_prices(tickers, start=start,
                                         require_coverage=True).dropna(axis=1, how="all")
             prices = drop_thin_dates(prices)
+            update_price_flags(prices)
             print(f"as of {prices.index[-1].date()}: {prices.shape[1]} stocks")
             cw_hist = update_cap_weighted(prices, caps, members)
             ew_hist = update_equal_weighted(prices)
@@ -239,7 +270,9 @@ def main() -> int:
         spx = cached.iloc[:, 0].rename("S&P 500")
     dl.build_cap_weighted_charts(cw_hist, OUT_DIR)
     dl.build_equal_weighted_charts(ew_hist, spx, OUT_DIR)
-    dl.build_index_dashboard(ew_hist, cw_hist, spx, OUT_DIR)
+    flags = (pd.read_csv(FLAGS_CSV, parse_dates=["date"])
+             if FLAGS_CSV.exists() else None)
+    dl.build_index_dashboard(ew_hist, cw_hist, spx, OUT_DIR, flags=flags)
 
     print("Done.")
     return 0

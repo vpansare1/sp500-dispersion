@@ -130,17 +130,33 @@ coverage + cross-section guards, above), which targets the true failure mode --
 thin/failed Yahoo pulls -- without touching legitimate returns. `dispersion_lib.
 clean_extreme_returns` remains only as an inf/NaN cleaner.
 
+## Data checks (suspicious prices)
+
+Every daily run scans the downloaded prices for shapes that bad Yahoo data
+leaves, and logs them to `data/price_flags.csv` and the dashboard's **Data
+checks** section. Nothing is changed or removed; these are for review.
+
+- **reversed**: a one-day move of 20%+ that gives back at least 75% of it
+  within two trading days (a bad print).
+- **split-like**: a one-day move matching a split ratio (-50%, +100%, -66.7%,
+  ...) to within 3% that doesn't reverse (an unadjusted split).
+- **latest day**: a 20%+ move on the newest date; the next run either
+  confirms it (the flag disappears) or marks it reversed.
+
+A bad price on a date can affect that day's row and the rows 1, 3, 6 and 12
+months later. If one looks off, recompute it with `--recompute-date` once
+Yahoo has corrected the price.
+
 ## Spike attribution
 
-`spike_attribution.py` finds every dispersion spike and ranks what led and
-lagged around it: going **into** the peak (the 12 months ending at it, the
-window the 12M spread measures) and coming **out** of it (the 12 months after).
+`spike_attribution.py` finds every dispersion spike and ranks the industries,
+factors and themes that led and lagged around it: going **into** the peak
+(the 12 months ending at it, the window the 12M spread measures) and coming
+**out** of it (the 12 months after).
 
 - **Spikes**: stretches where the equal-weighted 12M decile spread ran above
   its full-history 90th percentile, merged when less than 3 months apart,
   dated at the peak.
-- **Sectors**: GICS sectors of today's S&P 500 members, equal-weighted (same
-  universe, and same survivorship bias, as the dispersion series).
 - **Industries**: Fama-French 49 industry portfolios (whole US market,
   value-weighted, survivorship-free).
 - **Factors**: Fama-French market, size, value, profitability, investment
@@ -154,8 +170,7 @@ Hedged return = group return - beta x market return over the same window (a
 hedge set at the window start and held), so high-beta groups don't "lead"
 just because the market rallied. Beta comes from weekly returns over the two
 years before each window (at least one year required); the market is the
-average S&P 500 member for sectors, the Fama-French total market for
-industries and the S&P 500 for themes. Factors are long-short already and are
+Fama-French total market for industries and the S&P 500 for themes. Factors are long-short already and are
 shown unhedged. The CSV carries both returns, the beta and the market return.
 
 Each spike also gets a reversal check: how the three best and three worst

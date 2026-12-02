@@ -1,5 +1,5 @@
 """
-Spike attribution: which sectors, industries, factors and themes led and
+Spike attribution: which industries, factors and themes led and
 lagged going INTO and coming OUT OF each dispersion spike.
 
 A spike is an episode where the equal-weighted 12M decile spread runs above
@@ -10,13 +10,14 @@ window the 12M dispersion measures) with the 12 months after it ("out of";
 partial for a spike less than a year old).
 
 Groups
-  Sectors     GICS sectors of today's S&P 500 members, equal-weighted. Same
-              universe as the dispersion series, so it explains that series
-              directly -- including its survivorship bias.
   Industries  Fama-French 49 industry portfolios: value-weighted, whole US
               market, survivorship-free (Ken French data library).
   Factors     Fama-French 5 factors + momentum, long-short.
   Themes      A fixed list of ETFs / indices, each where its history allows.
+
+GICS sectors were dropped (2026-12): 11 sectors were too coarse (tech lumped
+semis with software) and leaned on Yahoo's patchy early-1990s stock prices.
+Today's S&P 500 members still supply the "average member" benchmark.
 
 Outputs data/spike_attribution.csv (long format) and
 output/spike_attribution.html. Needs network access (Yahoo, Wikipedia, Ken
@@ -53,17 +54,14 @@ PRICE_START = "1992-01-01"   # two years of beta history before the first window
 BETA_WEEKS = 104             # beta estimated from 2 years of weekly returns...
 BETA_MIN_WEEKS = 52          # ...and at least 1 year of them
 THEME_MARKET = "^GSPC"       # benchmark for hedging themes
-BETA_CLIP = 0.5              # cap single-stock WEEKLY returns at +/-50%, for
-                             # beta estimation only (see weekly_inputs)
 BETA_RANGE = (-1.0, 3.0)     # betas outside this are flagged in the report
 FRENCH_URL = ("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/"
               "{}_CSV.zip")
 
-FAMILIES = ["Sector", "Industry", "Factor", "Theme"]
-PLURAL = {"Sector": "Sectors", "Industry": "Industries", "Factor": "Factors",
+FAMILIES = ["Industry", "Factor", "Theme"]
+PLURAL = {"Industry": "Industries", "Factor": "Factors",
           "Theme": "Themes"}
 FAMILY_NOTES = {
-    "Sector": "GICS sectors of today's S&P 500 members, equal-weighted",
     "Industry": "Fama-French 49 industries, value-weighted, whole US market",
     "Factor": "Fama-French long-short factors",
     "Theme": "ETFs and indices, where their history covers the window",
@@ -238,7 +236,7 @@ def load_french(name: str) -> pd.DataFrame:
 def _retry_missing(px: pd.DataFrame, tickers: list[str], warnings: list[str],
                    what: str) -> pd.DataFrame:
     """yfinance sometimes drops a ticker from a batch without an error, which
-    would silently shift a sector's average (one missing stock moved a 1998
+    would silently shift an average (one missing stock once moved a 1998
     sector return by 30 points between two runs). Retry those tickers in
     small batches, and report any that still have no data."""
     px = px.dropna(axis=1, how="all")
@@ -270,7 +268,6 @@ def load_inputs() -> dict:
     prices = dl.download_prices(tickers, start=PRICE_START)
     prices = _retry_missing(prices, tickers, data["warnings"], "S&P 500 member")
     data["prices"] = prices
-    data["sectors"] = members.set_index("ticker")["sector"]
 
     try:
         ff49 = load_french("49_Industry_Portfolios_daily")
@@ -331,17 +328,9 @@ def estimate_betas(gw: pd.DataFrame, mw: pd.Series,
 
 def weekly_inputs(data: dict, spx: pd.Series) -> dict:
     """Weekly (group returns, market returns) for each hedged family.
-    Sectors are hedged against the average member (both equal-weighted),
-    industries against the Fama-French total market (both value-weighted),
-    themes against the S&P 500."""
+    Industries are hedged against the Fama-French total market (both
+    value-weighted), themes against the S&P 500."""
     w = {}
-    # Beta inputs only: a single bad weekly print in Yahoo's oldest adjusted
-    # prices (one stock "up 400%" for a week) can dominate a thin early-1990s
-    # sector and produce betas near 4. Capping each stock's weekly return
-    # at +/-BETA_CLIP removes that without touching any reported return.
-    stock_w = weekly_from_prices(data["prices"]).clip(-BETA_CLIP, BETA_CLIP)
-    sec = data["sectors"].reindex(stock_w.columns)
-    w["Sector"] = (stock_w.T.groupby(sec).mean().T, stock_w.mean(axis=1))
     if "ff49" in data and "ff_mkt" in data:
         w["Industry"] = (weekly_from_daily(data["ff49"]),
                          weekly_from_daily(data["ff_mkt"]).iloc[:, 0])
@@ -358,7 +347,7 @@ def weekly_inputs(data: dict, spx: pd.Series) -> dict:
 def attribute(spikes: list[dict], n: int, data: dict,
               spx: pd.Series) -> pd.DataFrame:
     """One row per (spike, family, group, window): the raw return, and for
-    sectors, industries and themes the beta, the market's return over the
+    industries and themes the beta, the market's return over the
     same window, and the hedged return = return - beta * market return
     (a static hedge set at the window start and held to its end)."""
     rows = []
@@ -388,17 +377,10 @@ def attribute(spikes: list[dict], n: int, data: dict,
             spx_r = price_return(spx.to_frame(), a, b).iloc[0]
             add(sp, "Benchmark", "S&P 500 index", window, a, b, spx_r, partial)
 
-            # sectors: equal-weighted mean of member returns
+            # equal-weighted average of today's members, as context
             stock_r = price_return(data["prices"], a, b).dropna()
-            sec = data["sectors"].reindex(stock_r.index)
-            avg_member = stock_r.mean()
             add(sp, "Benchmark", "Average S&P 500 member", window, a, b,
-                avg_member, partial, len(stock_r))
-            g = stock_r.groupby(sec)
-            bs = betas("Sector", a)
-            for name, ret in g.mean().items():
-                add(sp, "Sector", name, window, a, b, ret, partial,
-                    int(g.size()[name]), bs.get(name, np.nan), avg_member)
+                stock_r.mean(), partial, len(stock_r))
 
             # Fama-French industries & factors: compound daily returns
             for key, family in (("ff49", "Industry"), ("factors", "Factor")):
@@ -649,7 +631,7 @@ def _legend(res: pd.DataFrame, peak) -> str:
 def _reversal_line(res, peak, col: str) -> str:
     word = "hedged " if col == "hedged" else ""
     parts = []
-    for fam in ("Sector", "Industry"):
+    for fam in ("Industry",):
         st = reversal_stats(res, peak, fam, col=col)
         if not st or pd.isna(st["corr"]):
             continue
@@ -697,7 +679,7 @@ def _summary_table(res: pd.DataFrame, spikes: list[dict], col: str,
     for sp in reversed(spikes):
         peak = sp["peak"].date()
         corr = []
-        for fam in ("Sector", "Industry"):
+        for fam in ("Industry",):
             st = reversal_stats(res, peak, fam, col=col)
             if st and not pd.isna(st["corr"]):
                 corr.append(f"{fam.lower()} {st['corr']:+.2f}")
@@ -758,8 +740,8 @@ def _view_html(res: pd.DataFrame, spikes: list[dict], thr: float,
                f"as if hedged at the window start and held. Beta comes from "
                f"weekly returns over the {BETA_WEEKS // 52} years before each "
                f"window (at least one year required). The market is the "
-               f"average S&amp;P 500 member for sectors, the Fama-French total "
-               f"market for industries and the S&amp;P 500 for themes. Factors "
+               f"Fama-French total market for industries and the S&amp;P 500 "
+               f"for themes. Factors "
                f"are long-short already and are shown unhedged. Hover a bar for "
                f"its raw return and beta.")
     else:
@@ -776,7 +758,7 @@ def _view_html(res: pd.DataFrame, spikes: list[dict], thr: float,
             f'{_legend(res, peak)}{_reversal_line(res, peak, col)}'
             f'<div class="charts">{charts}</div></section>')
     summary_charts = "".join(_summary_chart(res, spikes, f, col)
-                             for f in ("Sector", "Industry", "Theme"))
+                             for f in ("Industry", "Theme"))
     swatches = (f'<div class="legend"><span class="item"><span class="sw" '
                 f'style="background:{INTO_COLOR}"></span><b>Into the peak</b> '
                 f'({months} months ending at it)</span><span class="item">'
@@ -799,8 +781,8 @@ def _view_html(res: pd.DataFrame, spikes: list[dict], thr: float,
   <div class="charts one">{summary_charts}</div>
   {_summary_table(res, spikes, col, view)}
   <p class="note">{" · ".join(f"<b>{PLURAL[f]}</b>: {FAMILY_NOTES[f]}" for f in FAMILIES)}.
-  Sector returns use today's members, so they omit companies that later left
-  the index (the dispersion series has the same bias). Fama-French data lags
+  The average-member benchmark uses today's S&amp;P 500 members, so it omits
+  companies that later left the index. Fama-French data lags
   by about a month, so its after-peak window can end early; those windows are
   marked partial.</p>
   <p class="dl">Dataset: <a href="../data/spike_attribution.csv">spike_attribution.csv</a>

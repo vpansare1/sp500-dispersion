@@ -1,6 +1,6 @@
 spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hedged
 1995-09-11,Benchmark,S&P 500 index,into,1994-09-12,1995-09-11,0.231012,,False,,,
-1995-09-11,Benchmark,Average S&P 500 member,into,1994-09-12,1995-09-11,0.431383,279.0,False,,,
+1995-09-11,Benchmark,Average S&P 500 member,into,1994-09-12,1995-09-11,0.430679,277.0,False,,,
 1995-09-11,Industry,Agriculture,into,1994-09-12,1995-09-11,0.26181,,False,1.0729,0.273529,-0.031668
 1995-09-11,Industry,Food products,into,1994-09-12,1995-09-11,0.24672,,False,0.9586,0.273529,-0.01548
 1995-09-11,Industry,Candy & soda,into,1994-09-12,1995-09-11,0.253733,,False,1.1319,0.273529,-0.055871
@@ -66,7 +66,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 1995-09-11,Theme,Semiconductors (PHLX SOX),into,1994-09-12,1995-09-11,1.306634,,False,,0.231012,
 1995-09-11,Theme,Gold & silver miners (XAU),into,1994-09-12,1995-09-11,0.020198,,False,-0.4607,0.231012,0.126621
 1995-09-11,Benchmark,S&P 500 index,out,1995-09-11,1996-09-09,0.156558,,False,,,
-1995-09-11,Benchmark,Average S&P 500 member,out,1995-09-11,1996-09-09,0.159563,292.0,False,,,
+1995-09-11,Benchmark,Average S&P 500 member,out,1995-09-11,1996-09-09,0.155956,290.0,False,,,
 1995-09-11,Industry,Agriculture,out,1995-09-11,1996-09-09,0.295854,,False,0.9921,0.157845,0.139254
 1995-09-11,Industry,Food products,out,1995-09-11,1996-09-09,0.247988,,False,0.822,0.157845,0.118237
 1995-09-11,Industry,Candy & soda,out,1995-09-11,1996-09-09,0.470102,,False,0.9123,0.157845,0.326107
@@ -132,7 +132,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 1995-09-11,Theme,Semiconductors (PHLX SOX),out,1995-09-11,1996-09-09,-0.464976,,False,1.7938,0.156558,-0.745804
 1995-09-11,Theme,Gold & silver miners (XAU),out,1995-09-11,1996-09-09,-0.051099,,False,-0.1666,0.156558,-0.025021
 1998-07-20,Benchmark,S&P 500 index,into,1997-07-18,1998-07-20,0.293674,,False,,,
-1998-07-20,Benchmark,Average S&P 500 member,into,1997-07-18,1998-07-20,0.345742,314.0,False,,,
+1998-07-20,Benchmark,Average S&P 500 member,into,1997-07-18,1998-07-20,0.346562,312.0,False,,,
 1998-07-20,Industry,Agriculture,into,1997-07-18,1998-07-20,0.440562,,False,0.8597,0.299975,0.18268
 1998-07-20,Industry,Food products,into,1997-07-18,1998-07-20,0.137327,,False,0.7554,0.299975,-0.089276
 1998-07-20,Industry,Candy & soda,into,1997-07-18,1998-07-20,0.459112,,False,0.7054,0.299975,0.247508
@@ -198,7 +198,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 1998-07-20,Theme,Semiconductors (PHLX SOX),into,1997-07-18,1998-07-20,-0.26341,,False,1.2097,0.293674,-0.618669
 1998-07-20,Theme,Gold & silver miners (XAU),into,1997-07-18,1998-07-20,-0.264188,,False,0.3634,0.293674,-0.370898
 1998-07-20,Benchmark,S&P 500 index,out,1998-07-20,1999-07-20,0.162993,,False,,,
-1998-07-20,Benchmark,Average S&P 500 member,out,1998-07-20,1999-07-20,0.193437,329.0,False,,,
+1998-07-20,Benchmark,Average S&P 500 member,out,1998-07-20,1999-07-20,0.191674,327.0,False,,,
 1998-07-20,Industry,Agriculture,out,1998-07-20,1999-07-20,-0.044909,,False,0.7292,0.16055,-0.161974
 1998-07-20,Industry,Food products,out,1998-07-20,1999-07-20,-0.073629,,False,0.7153,0.16055,-0.188466
 1998-07-20,Industry,Candy & soda,out,1998-07-20,1999-07-20,-0.249149,,False,0.7837,0.16055,-0.37497
@@ -264,7 +264,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 1998-07-20,Theme,Semiconductors (PHLX SOX),out,1998-07-20,1999-07-20,0.885002,,False,1.2605,0.162993,0.679557
 1998-07-20,Theme,Gold & silver miners (XAU),out,1998-07-20,1999-07-20,-0.171613,,False,0.5805,0.162993,-0.266234
 2000-02-29,Benchmark,S&P 500 index,into,1999-03-02,2000-02-29,0.11499,,False,,,
-2000-02-29,Benchmark,Average S&P 500 member,into,1999-03-02,2000-02-29,0.362765,332.0,False,,,
+2000-02-29,Benchmark,Average S&P 500 member,into,1999-03-02,2000-02-29,0.354284,330.0,False,,,
 2000-02-29,Industry,Agriculture,into,1999-03-02,2000-02-29,0.173592,,False,0.6711,0.247523,0.007469
 2000-02-29,Industry,Food products,into,1999-03-02,2000-02-29,-0.255087,,False,0.527,0.247523,-0.385532
 2000-02-29,Industry,Candy & soda,into,1999-03-02,2000-02-29,-0.264122,,False,0.6571,0.247523,-0.426764
@@ -330,7 +330,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2000-02-29,Theme,Semiconductors (PHLX SOX),into,1999-03-02,2000-02-29,2.371432,,False,1.4303,0.11499,2.206966
 2000-02-29,Theme,Gold & silver miners (XAU),into,1999-03-02,2000-02-29,-0.015486,,False,0.4072,0.11499,-0.06231
 2000-02-29,Benchmark,S&P 500 index,out,2000-02-29,2001-02-28,-0.092563,,False,,,
-2000-02-29,Benchmark,Average S&P 500 member,out,2000-02-29,2001-02-28,0.300198,344.0,False,,,
+2000-02-29,Benchmark,Average S&P 500 member,out,2000-02-29,2001-02-28,0.302199,342.0,False,,,
 2000-02-29,Industry,Agriculture,out,2000-02-29,2001-02-28,-0.044105,,False,0.4791,-0.157374,0.031296
 2000-02-29,Industry,Food products,out,2000-02-29,2001-02-28,0.422023,,False,0.411,-0.157374,0.486702
 2000-02-29,Industry,Candy & soda,out,2000-02-29,2001-02-28,0.26884,,False,0.6925,-0.157374,0.377822
@@ -396,7 +396,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2000-02-29,Theme,Semiconductors (PHLX SOX),out,2000-02-29,2001-02-28,-0.537592,,False,1.3018,-0.092563,-0.417092
 2000-02-29,Theme,Gold & silver miners (XAU),out,2000-02-29,2001-02-28,-0.121319,,False,0.0139,-0.092563,-0.120035
 2003-10-09,Benchmark,S&P 500 index,into,2002-10-09,2003-10-09,0.33726,,False,,,
-2003-10-09,Benchmark,Average S&P 500 member,into,2002-10-09,2003-10-09,0.79258,369.0,False,,,
+2003-10-09,Benchmark,Average S&P 500 member,into,2002-10-09,2003-10-09,0.779686,367.0,False,,,
 2003-10-09,Industry,Agriculture,into,2002-10-09,2003-10-09,0.354204,,False,0.5885,0.392609,0.123137
 2003-10-09,Industry,Food products,into,2002-10-09,2003-10-09,0.113211,,False,0.3728,0.392609,-0.033142
 2003-10-09,Industry,Candy & soda,into,2002-10-09,2003-10-09,-0.115632,,False,0.5562,0.392609,-0.333997
@@ -455,7 +455,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2003-10-09,Theme,Crude oil,into,2002-10-09,2003-10-09,0.056559,,False,0.1609,0.33726,0.002277
 2003-10-09,Theme,US dollar index,into,2002-10-09,2003-10-09,-0.139798,,False,0.0647,0.33726,-0.161616
 2003-10-09,Theme,Gold,into,2002-10-09,2003-10-09,0.155194,,False,-0.0283,0.33726,0.164724
-2003-10-09,Theme,Software (IGV),into,2002-10-09,2003-10-09,0.797702,,False,1.4493,0.33726,0.308914
+2003-10-09,Theme,Software (IGV),into,2002-10-09,2003-10-09,0.797702,,False,1.4493,0.33726,0.308915
 2003-10-09,Theme,Long Treasuries (TLT),into,2002-10-09,2003-10-09,-0.017776,,False,,0.33726,
 2003-10-09,Theme,Banks (KBW Bank),into,2002-10-09,2003-10-09,0.506153,,False,1.0487,0.33726,0.15247
 2003-10-09,Theme,Transports (Dow Transports),into,2002-10-09,2003-10-09,0.416146,,False,1.1122,0.33726,0.041056
@@ -466,7 +466,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2003-10-09,Theme,Semiconductors (PHLX SOX),into,2002-10-09,2003-10-09,1.157386,,False,1.9385,0.33726,0.503597
 2003-10-09,Theme,Gold & silver miners (XAU),into,2002-10-09,2003-10-09,0.477287,,False,-0.0469,0.33726,0.493118
 2003-10-09,Benchmark,S&P 500 index,out,2003-10-09,2004-10-11,0.082466,,False,,,
-2003-10-09,Benchmark,Average S&P 500 member,out,2003-10-09,2004-10-11,0.235498,372.0,False,,,
+2003-10-09,Benchmark,Average S&P 500 member,out,2003-10-09,2004-10-11,0.235444,370.0,False,,,
 2003-10-09,Industry,Agriculture,out,2003-10-09,2004-10-11,0.273445,,False,0.5094,0.094655,0.225224
 2003-10-09,Industry,Food products,out,2003-10-09,2004-10-11,0.124421,,False,0.5583,0.094655,0.071575
 2003-10-09,Industry,Candy & soda,out,2003-10-09,2004-10-11,0.146397,,False,0.7506,0.094655,0.075351
@@ -524,10 +524,10 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2003-10-09,Factor,Momentum: winners minus losers,out,2003-10-09,2004-10-11,-0.021861,,False,,,
 2003-10-09,Theme,Crude oil,out,2003-10-09,2004-10-11,0.729765,,False,-0.2066,0.082466,0.746799
 2003-10-09,Theme,US dollar index,out,2003-10-09,2004-10-11,-0.048375,,False,0.1415,0.082466,-0.060045
-2003-10-09,Theme,Emerging markets (EEM),out,2003-10-09,2004-10-11,0.216252,,False,,0.082466,
+2003-10-09,Theme,Emerging markets (EEM),out,2003-10-09,2004-10-11,0.216253,,False,,0.082466,
 2003-10-09,Theme,Gold,out,2003-10-09,2004-10-11,0.143012,,False,-0.2437,0.082466,0.163107
-2003-10-09,Theme,Software (IGV),out,2003-10-09,2004-10-11,0.001945,,False,1.4805,0.082466,-0.120148
-2003-10-09,Theme,Long Treasuries (TLT),out,2003-10-09,2004-10-11,0.100658,,False,-0.311,0.082466,0.126301
+2003-10-09,Theme,Software (IGV),out,2003-10-09,2004-10-11,0.001945,,False,1.4805,0.082466,-0.120149
+2003-10-09,Theme,Long Treasuries (TLT),out,2003-10-09,2004-10-11,0.100658,,False,-0.3109,0.082466,0.1263
 2003-10-09,Theme,Banks (KBW Bank),out,2003-10-09,2004-10-11,0.081005,,False,1.1609,0.082466,-0.014733
 2003-10-09,Theme,Transports (Dow Transports),out,2003-10-09,2004-10-11,0.170286,,False,0.9708,0.082466,0.090226
 2003-10-09,Theme,Utilities (Dow Utilities),out,2003-10-09,2004-10-11,0.183822,,False,0.5921,0.082466,0.134996
@@ -537,7 +537,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2003-10-09,Theme,Semiconductors (PHLX SOX),out,2003-10-09,2004-10-11,-0.152184,,False,1.9155,0.082466,-0.310146
 2003-10-09,Theme,Gold & silver miners (XAU),out,2003-10-09,2004-10-11,0.136723,,False,-0.3497,0.082466,0.165565
 2010-03-09,Benchmark,S&P 500 index,into,2009-03-09,2010-03-09,0.685734,,False,,,
-2010-03-09,Benchmark,Average S&P 500 member,into,2009-03-09,2010-03-09,1.182993,413.0,False,,,
+2010-03-09,Benchmark,Average S&P 500 member,into,2009-03-09,2010-03-09,1.184441,411.0,False,,,
 2010-03-09,Industry,Agriculture,into,2009-03-09,2010-03-09,0.02833,,False,1.1046,0.753639,-0.804164
 2010-03-09,Industry,Food products,into,2009-03-09,2010-03-09,0.524098,,False,0.6177,0.753639,0.058589
 2010-03-09,Industry,Candy & soda,into,2009-03-09,2010-03-09,1.245538,,False,0.9834,0.753639,0.504424
@@ -595,14 +595,14 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2010-03-09,Factor,Momentum: winners minus losers,into,2009-03-09,2010-03-09,-0.542529,,False,,,
 2010-03-09,Theme,Crude oil,into,2009-03-09,2010-03-09,0.731251,,False,0.5169,0.685734,0.376791
 2010-03-09,Theme,US dollar index,into,2009-03-09,2010-03-09,-0.094596,,False,-0.1275,0.685734,-0.007177
-2010-03-09,Theme,Emerging markets (EEM),into,2009-03-09,2010-03-09,1.024799,,False,1.3034,0.685734,0.130979
+2010-03-09,Theme,Emerging markets (EEM),into,2009-03-09,2010-03-09,1.024799,,False,1.3034,0.685734,0.13098
 2010-03-09,Theme,Gold,into,2009-03-09,2010-03-09,0.222622,,False,-0.1041,0.685734,0.294016
 2010-03-09,Theme,Clean energy (ICLN),into,2009-03-09,2010-03-09,0.406093,,False,,0.685734,
-2010-03-09,Theme,Software (IGV),into,2009-03-09,2010-03-09,0.749178,,False,0.8932,0.685734,0.136691
-2010-03-09,Theme,Regional banks (KRE),into,2009-03-09,2010-03-09,0.747488,,False,1.3937,0.685734,-0.208227
-2010-03-09,Theme,Long Treasuries (TLT),into,2009-03-09,2010-03-09,-0.099267,,False,-0.1534,0.685734,0.005944
-2010-03-09,Theme,REITs (VNQ),into,2009-03-09,2010-03-09,1.304865,,False,1.2755,0.685734,0.430222
-2010-03-09,Theme,Homebuilders (XHB),into,2009-03-09,2010-03-09,1.057307,,False,1.6323,0.685734,-0.062015
+2010-03-09,Theme,Software (IGV),into,2009-03-09,2010-03-09,0.749179,,False,0.8932,0.685734,0.136691
+2010-03-09,Theme,Regional banks (KRE),into,2009-03-09,2010-03-09,0.747487,,False,1.3937,0.685734,-0.208228
+2010-03-09,Theme,Long Treasuries (TLT),into,2009-03-09,2010-03-09,-0.099267,,False,-0.1534,0.685734,0.005945
+2010-03-09,Theme,REITs (VNQ),into,2009-03-09,2010-03-09,1.304866,,False,1.2755,0.685734,0.430223
+2010-03-09,Theme,Homebuilders (XHB),into,2009-03-09,2010-03-09,1.057306,,False,1.6323,0.685734,-0.062015
 2010-03-09,Theme,Banks (KBW Bank),into,2009-03-09,2010-03-09,1.5,,False,1.6437,0.685734,0.372866
 2010-03-09,Theme,Transports (Dow Transports),into,2009-03-09,2010-03-09,0.988532,,False,1.0572,0.685734,0.26357
 2010-03-09,Theme,Utilities (Dow Utilities),into,2009-03-09,2010-03-09,0.294929,,False,0.7914,0.685734,-0.247742
@@ -612,7 +612,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2010-03-09,Theme,Semiconductors (PHLX SOX),into,2009-03-09,2010-03-09,0.840027,,False,1.0059,0.685734,0.150243
 2010-03-09,Theme,Gold & silver miners (XAU),into,2009-03-09,2010-03-09,0.45645,,False,0.6063,0.685734,0.040695
 2010-03-09,Benchmark,S&P 500 index,out,2010-03-09,2011-03-08,0.159034,,False,,,
-2010-03-09,Benchmark,Average S&P 500 member,out,2010-03-09,2011-03-08,0.27553,420.0,False,,,
+2010-03-09,Benchmark,Average S&P 500 member,out,2010-03-09,2011-03-08,0.276112,418.0,False,,,
 2010-03-09,Industry,Agriculture,out,2010-03-09,2011-03-08,-0.006919,,False,0.9622,0.192934,-0.192559
 2010-03-09,Industry,Food products,out,2010-03-09,2011-03-08,0.128295,,False,0.5564,0.192934,0.020951
 2010-03-09,Industry,Candy & soda,out,2010-03-09,2011-03-08,0.342752,,False,0.9603,0.192934,0.15747
@@ -670,14 +670,14 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2010-03-09,Factor,Momentum: winners minus losers,out,2010-03-09,2011-03-08,0.070032,,False,,,
 2010-03-09,Theme,Crude oil,out,2010-03-09,2011-03-08,0.288747,,False,0.7356,0.159034,0.171755
 2010-03-09,Theme,US dollar index,out,2010-03-09,2011-03-08,-0.047028,,False,-0.1476,0.159034,-0.023547
-2010-03-09,Theme,Emerging markets (EEM),out,2010-03-09,2011-03-08,0.154219,,False,1.2473,0.159034,-0.044136
+2010-03-09,Theme,Emerging markets (EEM),out,2010-03-09,2011-03-08,0.154219,,False,1.2472,0.159034,-0.044136
 2010-03-09,Theme,Gold,out,2010-03-09,2011-03-08,0.271747,,False,-0.0464,0.159034,0.279132
 2010-03-09,Theme,Clean energy (ICLN),out,2010-03-09,2011-03-08,-0.076812,,False,1.7373,0.159034,-0.353105
 2010-03-09,Theme,Software (IGV),out,2010-03-09,2011-03-08,0.266959,,False,0.8737,0.159034,0.12801
 2010-03-09,Theme,Regional banks (KRE),out,2010-03-09,2011-03-08,0.09188,,False,1.4195,0.159034,-0.133876
-2010-03-09,Theme,Long Treasuries (TLT),out,2010-03-09,2011-03-08,0.039551,,False,-0.2065,0.159034,0.072385
+2010-03-09,Theme,Long Treasuries (TLT),out,2010-03-09,2011-03-08,0.039551,,False,-0.2065,0.159034,0.072386
 2010-03-09,Theme,REITs (VNQ),out,2010-03-09,2011-03-08,0.284858,,False,1.3959,0.159034,0.062865
-2010-03-09,Theme,Homebuilders (XHB),out,2010-03-09,2011-03-08,0.105684,,False,1.6043,0.159034,-0.149455
+2010-03-09,Theme,Homebuilders (XHB),out,2010-03-09,2011-03-08,0.105685,,False,1.6043,0.159034,-0.149455
 2010-03-09,Theme,Banks (KBW Bank),out,2010-03-09,2011-03-08,0.086939,,False,1.8781,0.159034,-0.211737
 2010-03-09,Theme,Transports (Dow Transports),out,2010-03-09,2011-03-08,0.205666,,False,1.1131,0.159034,0.028645
 2010-03-09,Theme,Utilities (Dow Utilities),out,2010-03-09,2011-03-08,0.108127,,False,0.7067,0.159034,-0.00427
@@ -687,7 +687,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2010-03-09,Theme,Semiconductors (PHLX SOX),out,2010-03-09,2011-03-08,0.278112,,False,1.0625,0.159034,0.109138
 2010-03-09,Theme,Gold & silver miners (XAU),out,2010-03-09,2011-03-08,0.260968,,False,0.6765,0.159034,0.153377
 2021-03-18,Benchmark,S&P 500 index,into,2020-03-18,2021-03-18,0.632734,,False,,,
-2021-03-18,Benchmark,Average S&P 500 member,into,2020-03-18,2021-03-18,1.050467,483.0,False,,,
+2021-03-18,Benchmark,Average S&P 500 member,into,2020-03-18,2021-03-18,1.048406,481.0,False,,,
 2021-03-18,Industry,Agriculture,into,2020-03-18,2021-03-18,1.09483,,False,0.7435,0.776913,0.517209
 2021-03-18,Industry,Food products,into,2020-03-18,2021-03-18,0.389559,,False,0.7129,0.776913,-0.164319
 2021-03-18,Industry,Candy & soda,into,2020-03-18,2021-03-18,0.248535,,False,0.6877,0.776913,-0.28573
@@ -743,18 +743,18 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2021-03-18,Factor,Profitability: robust minus weak,into,2020-03-18,2021-03-18,-0.001173,,False,,,
 2021-03-18,Factor,Investment: conservative minus aggressive,into,2020-03-18,2021-03-18,-0.023816,,False,,,
 2021-03-18,Factor,Momentum: winners minus losers,into,2020-03-18,2021-03-18,-0.309308,,False,,,
-2021-03-18,Theme,Speculative growth (ARKK),into,2020-03-18,2021-03-18,2.516605,,False,1.4674,0.632734,1.588142
+2021-03-18,Theme,Speculative growth (ARKK),into,2020-03-18,2021-03-18,2.516605,,False,1.4674,0.632734,1.588141
 2021-03-18,Theme,Bitcoin,into,2020-03-18,2021-03-18,10.04507,,False,0.7936,0.632734,9.542932
 2021-03-18,Theme,Crude oil,into,2020-03-18,2021-03-18,1.945508,,False,1.087,0.632734,1.257754
 2021-03-18,Theme,US dollar index,into,2020-03-18,2021-03-18,-0.092032,,False,-0.0112,0.632734,-0.084958
 2021-03-18,Theme,Emerging markets (EEM),into,2020-03-18,2021-03-18,0.757379,,False,0.7559,0.632734,0.279086
 2021-03-18,Theme,Gold,into,2020-03-18,2021-03-18,0.172748,,False,0.1495,0.632734,0.078151
-2021-03-18,Theme,Clean energy (ICLN),into,2020-03-18,2021-03-18,1.691862,,False,1.0115,0.632734,1.051866
+2021-03-18,Theme,Clean energy (ICLN),into,2020-03-18,2021-03-18,1.691863,,False,1.0115,0.632734,1.051866
 2021-03-18,Theme,Software (IGV),into,2020-03-18,2021-03-18,0.774125,,False,1.031,0.632734,0.121773
-2021-03-18,Theme,Regional banks (KRE),into,2020-03-18,2021-03-18,1.32348,,False,1.256,0.632734,0.528764
-2021-03-18,Theme,Long Treasuries (TLT),into,2020-03-18,2021-03-18,-0.059204,,False,-0.1671,0.632734,0.046548
+2021-03-18,Theme,Regional banks (KRE),into,2020-03-18,2021-03-18,1.323479,,False,1.256,0.632734,0.528763
+2021-03-18,Theme,Long Treasuries (TLT),into,2020-03-18,2021-03-18,-0.059205,,False,-0.1671,0.632734,0.046548
 2021-03-18,Theme,REITs (VNQ),into,2020-03-18,2021-03-18,0.515718,,False,0.7841,0.632734,0.019607
-2021-03-18,Theme,Homebuilders (XHB),into,2020-03-18,2021-03-18,1.641678,,False,1.0458,0.632734,0.979992
+2021-03-18,Theme,Homebuilders (XHB),into,2020-03-18,2021-03-18,1.641677,,False,1.0458,0.632734,0.979991
 2021-03-18,Theme,Banks (KBW Bank),into,2020-03-18,2021-03-18,1.030962,,False,1.2259,0.632734,0.25531
 2021-03-18,Theme,Transports (Dow Transports),into,2020-03-18,2021-03-18,1.029429,,False,1.1611,0.632734,0.294771
 2021-03-18,Theme,Utilities (Dow Utilities),into,2020-03-18,2021-03-18,0.147548,,False,0.6321,0.632734,-0.252414
@@ -764,7 +764,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2021-03-18,Theme,Semiconductors (PHLX SOX),into,2020-03-18,2021-03-18,1.312813,,False,1.2013,0.632734,0.552697
 2021-03-18,Theme,Gold & silver miners (XAU),into,2020-03-18,2021-03-18,0.923349,,False,0.6797,0.632734,0.493278
 2021-03-18,Benchmark,S&P 500 index,out,2021-03-18,2022-03-17,0.126731,,False,,,
-2021-03-18,Benchmark,Average S&P 500 member,out,2021-03-18,2022-03-17,0.145322,489.0,False,,,
+2021-03-18,Benchmark,Average S&P 500 member,out,2021-03-18,2022-03-17,0.145753,487.0,False,,,
 2021-03-18,Industry,Agriculture,out,2021-03-18,2022-03-17,0.174143,,False,0.8984,0.0867,0.096255
 2021-03-18,Industry,Food products,out,2021-03-18,2022-03-17,0.068287,,False,0.5877,0.0867,0.017332
 2021-03-18,Industry,Candy & soda,out,2021-03-18,2022-03-17,0.164238,,False,0.9374,0.0867,0.082968
@@ -829,8 +829,8 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2021-03-18,Theme,Clean energy (ICLN),out,2021-03-18,2022-03-17,-0.062481,,False,1.2299,0.126731,-0.218348
 2021-03-18,Theme,Software (IGV),out,2021-03-18,2022-03-17,-0.010307,,False,0.9136,0.126731,-0.126083
 2021-03-18,Theme,Regional banks (KRE),out,2021-03-18,2022-03-17,0.04902,,False,1.4059,0.126731,-0.129154
-2021-03-18,Theme,Long Treasuries (TLT),out,2021-03-18,2022-03-17,-6.9e-05,,False,-0.1734,0.126731,0.021904
-2021-03-18,Theme,REITs (VNQ),out,2021-03-18,2022-03-17,0.193272,,False,1.2743,0.126731,0.031772
+2021-03-18,Theme,Long Treasuries (TLT),out,2021-03-18,2022-03-17,-6.8e-05,,False,-0.1734,0.126731,0.021905
+2021-03-18,Theme,REITs (VNQ),out,2021-03-18,2022-03-17,0.193272,,False,1.2743,0.126731,0.031773
 2021-03-18,Theme,Homebuilders (XHB),out,2021-03-18,2022-03-17,0.062326,,False,1.5744,0.126731,-0.137196
 2021-03-18,Theme,Banks (KBW Bank),out,2021-03-18,2022-03-17,0.055384,,False,1.3961,0.126731,-0.121546
 2021-03-18,Theme,Transports (Dow Transports),out,2021-03-18,2022-03-17,0.172137,,False,1.1338,0.126731,0.028449
@@ -841,7 +841,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2021-03-18,Theme,Semiconductors (PHLX SOX),out,2021-03-18,2022-03-17,0.130478,,False,1.197,0.126731,-0.021222
 2021-03-18,Theme,Gold & silver miners (XAU),out,2021-03-18,2022-03-17,0.110993,,False,0.8649,0.126731,0.001384
 2026-06-03,Benchmark,S&P 500 index,into,2025-06-02,2026-06-03,0.272533,,False,,,
-2026-06-03,Benchmark,Average S&P 500 member,into,2025-06-02,2026-06-03,0.476606,499.0,False,,,
+2026-06-03,Benchmark,Average S&P 500 member,into,2025-06-02,2026-06-03,0.477373,497.0,False,,,
 2026-06-03,Industry,Agriculture,into,2025-06-02,2026-06-03,0.073323,,False,0.6713,0.292895,-0.123291
 2026-06-03,Industry,Food products,into,2025-06-02,2026-06-03,-0.089015,,False,0.1563,0.292895,-0.134798
 2026-06-03,Industry,Candy & soda,into,2025-06-02,2026-06-03,0.170367,,False,0.2112,0.292895,0.108506
@@ -908,7 +908,7 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2026-06-03,Theme,Regional banks (KRE),into,2025-06-02,2026-06-03,0.232771,,False,1.1394,0.272533,-0.077758
 2026-06-03,Theme,Long Treasuries (TLT),into,2025-06-02,2026-06-03,0.047451,,False,0.1515,0.272533,0.006166
 2026-06-03,Theme,REITs (VNQ),into,2025-06-02,2026-06-03,0.097547,,False,0.719,0.272533,-0.098398
-2026-06-03,Theme,Homebuilders (XHB),into,2025-06-02,2026-06-03,0.124069,,False,1.0658,0.272533,-0.166402
+2026-06-03,Theme,Homebuilders (XHB),into,2025-06-02,2026-06-03,0.124069,,False,1.0658,0.272533,-0.166403
 2026-06-03,Theme,Banks (KBW Bank),into,2025-06-02,2026-06-03,0.329274,,False,1.2076,0.272533,0.000171
 2026-06-03,Theme,Transports (Dow Transports),into,2025-06-02,2026-06-03,0.469559,,False,0.9765,0.272533,0.203436
 2026-06-03,Theme,Utilities (Dow Utilities),into,2025-06-02,2026-06-03,0.048981,,False,0.3293,0.272533,-0.040765
@@ -917,8 +917,8 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2026-06-03,Theme,Small caps (Russell 2000),into,2025-06-02,2026-06-03,0.397723,,False,1.0861,0.272533,0.101722
 2026-06-03,Theme,Semiconductors (PHLX SOX),into,2025-06-02,2026-06-03,1.879695,,False,1.9476,0.272533,1.348896
 2026-06-03,Theme,Gold & silver miners (XAU),into,2025-06-02,2026-06-03,0.755232,,False,0.7633,0.272533,0.547212
-2026-06-03,Benchmark,S&P 500 index,out,2026-06-03,2026-12-02,-0.020178,,True,,,
-2026-06-03,Benchmark,Average S&P 500 member,out,2026-06-03,2026-12-02,0.067561,501.0,True,,,
+2026-06-03,Benchmark,S&P 500 index,out,2026-06-03,2026-12-04,-0.033972,,True,,,
+2026-06-03,Benchmark,Average S&P 500 member,out,2026-06-03,2026-12-04,0.069063,499.0,True,,,
 2026-06-03,Industry,Agriculture,out,2026-06-03,2026-09-30,-0.011571,,True,0.5019,0.012202,-0.017696
 2026-06-03,Industry,Food products,out,2026-06-03,2026-09-30,-0.035088,,True,0.1094,0.012202,-0.036423
 2026-06-03,Industry,Candy & soda,out,2026-06-03,2026-09-30,0.064235,,True,0.1896,0.012202,0.061921
@@ -974,23 +974,23 @@ spike_peak,family,group,window,start,end,return,n,partial,beta,market_return,hed
 2026-06-03,Factor,Profitability: robust minus weak,out,2026-06-03,2026-09-30,-0.014305,,True,,,
 2026-06-03,Factor,Investment: conservative minus aggressive,out,2026-06-03,2026-09-30,0.028567,,True,,,
 2026-06-03,Factor,Momentum: winners minus losers,out,2026-06-03,2026-09-30,-0.07993,,True,,,
-2026-06-03,Theme,Speculative growth (ARKK),out,2026-06-03,2026-12-02,-0.043117,,True,1.9947,-0.020178,-0.002867
-2026-06-03,Theme,Bitcoin,out,2026-06-03,2026-12-02,-0.07902,,True,0.774,-0.020178,-0.063402
-2026-06-03,Theme,Crude oil,out,2026-06-03,2026-12-02,-0.090294,,True,-0.1376,-0.020178,-0.09307
-2026-06-03,Theme,US dollar index,out,2026-06-03,2026-12-02,0.053371,,True,-0.0557,-0.020178,0.052247
-2026-06-03,Theme,Emerging markets (EEM),out,2026-06-03,2026-12-02,-0.137991,,True,0.8298,-0.020178,-0.121246
-2026-06-03,Theme,Gold,out,2026-06-03,2026-12-02,-0.177506,,True,0.1527,-0.020178,-0.174425
-2026-06-03,Theme,Clean energy (ICLN),out,2026-06-03,2026-12-02,-0.333426,,True,0.5762,-0.020178,-0.3218
-2026-06-03,Theme,Software (IGV),out,2026-06-03,2026-12-02,0.002184,,True,1.3041,-0.020178,0.028498
-2026-06-03,Theme,Regional banks (KRE),out,2026-06-03,2026-12-02,0.020071,,True,1.0126,-0.020178,0.040503
-2026-06-03,Theme,Long Treasuries (TLT),out,2026-06-03,2026-12-02,-0.045929,,True,-0.026,-0.020178,-0.046454
-2026-06-03,Theme,REITs (VNQ),out,2026-06-03,2026-12-02,0.028449,,True,0.5328,-0.020178,0.0392
-2026-06-03,Theme,Homebuilders (XHB),out,2026-06-03,2026-12-02,-0.008369,,True,0.9005,-0.020178,0.0098
-2026-06-03,Theme,Banks (KBW Bank),out,2026-06-03,2026-12-02,-0.02244,,True,1.1838,-0.020178,0.001448
-2026-06-03,Theme,Transports (Dow Transports),out,2026-06-03,2026-12-02,-0.015838,,True,1.0007,-0.020178,0.004353
-2026-06-03,Theme,Utilities (Dow Utilities),out,2026-06-03,2026-12-02,0.032143,,True,0.1487,-0.020178,0.035144
-2026-06-03,Theme,Biotech (Nasdaq Biotech),out,2026-06-03,2026-12-02,0.32536,,True,0.8167,-0.020178,0.34184
-2026-06-03,Theme,Nasdaq-100,out,2026-06-03,2026-12-02,-0.104794,,True,1.2601,-0.020178,-0.079368
-2026-06-03,Theme,Small caps (Russell 2000),out,2026-06-03,2026-12-02,-0.038801,,True,1.0676,-0.020178,-0.017259
-2026-06-03,Theme,Semiconductors (PHLX SOX),out,2026-06-03,2026-12-02,-0.308269,,True,1.9688,-0.020178,-0.268541
-2026-06-03,Theme,Gold & silver miners (XAU),out,2026-06-03,2026-12-02,-0.114851,,True,0.9965,-0.020178,-0.094743
+2026-06-03,Theme,Speculative growth (ARKK),out,2026-06-03,2026-12-04,-0.078941,,True,1.9947,-0.033972,-0.011177
+2026-06-03,Theme,Bitcoin,out,2026-06-03,2026-12-04,-0.291436,,True,0.774,-0.033972,-0.265143
+2026-06-03,Theme,Crude oil,out,2026-06-03,2026-12-04,-0.134035,,True,-0.1376,-0.033972,-0.138709
+2026-06-03,Theme,US dollar index,out,2026-06-03,2026-12-04,0.053954,,True,-0.0557,-0.033972,0.052062
+2026-06-03,Theme,Emerging markets (EEM),out,2026-06-03,2026-12-04,-0.149924,,True,0.8298,-0.033972,-0.121733
+2026-06-03,Theme,Gold,out,2026-06-03,2026-12-04,-0.153037,,True,0.1527,-0.033972,-0.14785
+2026-06-03,Theme,Clean energy (ICLN),out,2026-06-03,2026-12-04,-0.341242,,True,0.5762,-0.033972,-0.321669
+2026-06-03,Theme,Software (IGV),out,2026-06-03,2026-12-04,0.007374,,True,1.3041,-0.033972,0.051677
+2026-06-03,Theme,Regional banks (KRE),out,2026-06-03,2026-12-04,-0.004965,,True,1.0126,-0.033972,0.029434
+2026-06-03,Theme,Long Treasuries (TLT),out,2026-06-03,2026-12-04,-0.037441,,True,-0.026,-0.033972,-0.038325
+2026-06-03,Theme,REITs (VNQ),out,2026-06-03,2026-12-04,0.041599,,True,0.5328,-0.033972,0.059699
+2026-06-03,Theme,Homebuilders (XHB),out,2026-06-03,2026-12-04,-0.001681,,True,0.9005,-0.033972,0.028909
+2026-06-03,Theme,Banks (KBW Bank),out,2026-06-03,2026-12-04,-0.048703,,True,1.1838,-0.033972,-0.008486
+2026-06-03,Theme,Transports (Dow Transports),out,2026-06-03,2026-12-04,-0.014199,,True,1.0007,-0.033972,0.019795
+2026-06-03,Theme,Utilities (Dow Utilities),out,2026-06-03,2026-12-04,0.033815,,True,0.1487,-0.033972,0.038866
+2026-06-03,Theme,Biotech (Nasdaq Biotech),out,2026-06-03,2026-12-04,0.338677,,True,0.8167,-0.033972,0.366421
+2026-06-03,Theme,Nasdaq-100,out,2026-06-03,2026-12-04,-0.120239,,True,1.2601,-0.033972,-0.077432
+2026-06-03,Theme,Small caps (Russell 2000),out,2026-06-03,2026-12-04,-0.04168,,True,1.0676,-0.033972,-0.005413
+2026-06-03,Theme,Semiconductors (PHLX SOX),out,2026-06-03,2026-12-04,-0.327261,,True,1.9688,-0.033972,-0.260377
+2026-06-03,Theme,Gold & silver miners (XAU),out,2026-06-03,2026-12-04,-0.076511,,True,0.9965,-0.033972,-0.042657

@@ -1,3 +1,2 @@
 ticker,date,prev_price,price,move,status,detail
-JBL,2026-12-16,237.56,287.42,0.2099,latest day,can't be checked for a reversal until the next run
 FDXF,2026-05-28,151.0,185.0,0.2252,reversed,gave back most of it 2 trading day(s) later
